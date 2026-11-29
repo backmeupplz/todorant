@@ -23,6 +23,7 @@ import { HeroModel } from '@/models/hero'
 import { TagModel } from '@/models/tag'
 import { TodoModel } from '@/models/todo'
 import { URL } from 'url'
+import { app } from '@/app'
 import { UserModel } from '@/models/user'
 import { createHash, createHmac } from 'crypto'
 import { facebookApiSpy } from '@/__tests__/testUtils'
@@ -339,6 +340,23 @@ describe('v2 delegation and accounts', () => {
       email: 'owner@example.com',
       password: 'correct horse',
     }).expect(429)
+    const other = (header: string) =>
+      request(server)
+        .post('/v2/auth/password')
+        .set(header, '198.51.100.1')
+        .send({ email: 'other@example.com', password: 'correct horse' })
+    const proxyIpHeader = app.proxyIpHeader
+    try {
+      // By default the limit keys on the last X-Forwarded-For hop, so a made-up X-Real-IP does not reset it
+      app.proxyIpHeader = 'X-Forwarded-For'
+      await other('x-real-ip').expect(429)
+      // With PROXY_IP_HEADER=X-Real-IP (Tugport) it keys on that header, so a made-up X-Forwarded-For does not
+      app.proxyIpHeader = 'X-Real-IP'
+      await other('x-forwarded-for').expect(429)
+      await other('x-real-ip').expect(401)
+    } finally {
+      app.proxyIpHeader = proxyIpHeader
+    }
   })
 
   it('creates an email + password account only once the emailed link is opened', async () => {

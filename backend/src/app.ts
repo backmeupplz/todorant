@@ -23,10 +23,13 @@ import { handleMongoErrors } from '@/middlewares/handleMongoErrors'
 import { v2 } from '@/v2/http'
 
 export const app = new Koa()
-// ctx.ip is the client's (the per-IP sign-in and sign-up limits), not the reverse proxy's: the last
-// X-Forwarded-For hop is the one the proxy added. ponytail: without a proxy a client can pick its own IP
-// there, leaving the per-address limits; add a TRUST_PROXY switch if bare-port servers need it
+// ctx.ip is the client's (the per-IP sign-in and sign-up limits), not the reverse proxy's: by default the last
+// X-Forwarded-For hop, the one the proxy added. PROXY_IP_HEADER=X-Real-IP reads that header instead, for proxies
+// that overwrite it on every request: Tugport does, also behind Cloudflare, whose edge is the last XFF hop there.
+// ponytail: without a proxy a client can pick its own IP, leaving the per-address limits; add a TRUST_PROXY
+// switch if bare-port servers need it
 app.proxy = true
+app.proxyIpHeader = process.env.PROXY_IP_HEADER?.trim() || 'X-Forwarded-For'
 app.maxIpsCount = 1
 ;(async () => {
   try {

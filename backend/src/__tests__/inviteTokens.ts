@@ -9,6 +9,9 @@ import {
 import { dropMongo } from '@/__tests__/testUtils'
 import { runMongo, stopMongo } from '@/models/index'
 
+// Connecting and building the indexes can outlast jest's 5 s on a busy CI runner, as in v2Harness
+jest.setTimeout(60000)
+
 describe('Delegate invite tokens', () => {
   beforeAll(async () => {
     const mongoServer = new MongoMemoryServer()

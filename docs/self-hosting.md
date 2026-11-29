@@ -53,6 +53,8 @@ api.todo.example.com {
 
 Any proxy works as long as it passes WebSocket upgrades on `/v2/ws`, which is how the apps sync live. Caddy and Traefik do that out of the box; nginx needs `proxy_http_version 1.1` plus the `Upgrade` and `Connection` headers.
 
+The backend limits sign-in and sign-up attempts per address, and it reads the visitor's address from the last `X-Forwarded-For` entry, the one your proxy adds. Caddy and Traefik add it by themselves, nginx needs `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` and HAProxy `option forwardfor`. If your proxy sets `X-Real-IP` on every request instead, set `PROXY_IP_HEADER=X-Real-IP` in `.env`, but only then: otherwise visitors can send that header themselves and pick their own address.
+
 With a proxy in front, publish the ports on localhost only so that nobody can skip it: in `docker-compose.yml`, change `1337:1337` to `127.0.0.1:1337:1337` and `8080:80` to `127.0.0.1:8080:80`.
 
 ## Configuration
