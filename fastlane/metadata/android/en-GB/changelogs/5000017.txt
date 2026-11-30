@@ -1,0 +1,1 @@
+Better on big screens: on tablets and unfolded foldables, todos open for editing right next to your list. Plus fixes in the edit form.
