@@ -37,6 +37,7 @@
   "saveTodo": "To-do speichern!",
   "planningText": "Sieht so aus, als gäbe es etwas zu planen! Bitte verteile die offenen Aufgaben unten neu, um den Tab „Aktuell“ freizuschalten und weiter produktiv zu bleiben. Viel Erfolg!",
   "editTodo": "To-do bearbeiten",
+  "copyTodo": "Text kopieren",
   "anonymousText": "Alle deine Daten sind im Moment nur auf deinem Gerät gespeichert. Um sie mit den Todorant-Servern zu synchronisieren, musst du dich anmelden.",
   "nameLabel": "Name",
   "email": "E-Mail",

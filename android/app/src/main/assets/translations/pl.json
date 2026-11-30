@@ -37,6 +37,7 @@
   "saveTodo": "Zapisz zadanie!",
   "planningText": "Wygląda na to, że czas coś zaplanować! Rozłóż zaległe zadania poniżej na inne dni, żeby odblokować kartę „Bieżące” i dalej działać produktywnie. Powodzenia!",
   "editTodo": "Edytuj zadanie",
+  "copyTodo": "Kopiuj tekst",
   "anonymousText": "Na razie wszystkie twoje dane są przechowywane na tym urządzeniu. Żeby zacząć synchronizację z serwerami Todorant, musisz się zalogować.",
   "nameLabel": "Imię",
   "email": "E-mail",

@@ -198,6 +198,7 @@
   "cancel": "Avbryt",
   "save": "Spara",
   "delete": "Radera",
+  "copyTodo": "Kopiera text",
   "deleteHeadline": "Är du säker på att du vill radera ”{name}”?",
   "current": "Aktuellt",
   "planning": "Planering",

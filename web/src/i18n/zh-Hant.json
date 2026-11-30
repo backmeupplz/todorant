@@ -198,6 +198,7 @@
   "cancel": "取消",
   "save": "儲存",
   "delete": "刪除",
+  "copyTodo": "複製文字",
   "deleteHeadline": "確定要刪除「{name}」嗎？",
   "current": "目前",
   "planning": "規劃",

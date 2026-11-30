@@ -37,6 +37,7 @@
   "saveTodo": "Simpan tugas!",
   "planningText": "Sepertinya ada yang perlu kamu rencanakan! Silakan atur ulang tugas-tugas yang tertunda di bawah untuk membuka tab \"Sekarang\" dan tetap produktif. Semangat!",
   "editTodo": "Edit tugas",
+  "copyTodo": "Salin teks",
   "anonymousText": "Saat ini semua datamu tersimpan di perangkat. Untuk mulai sinkronisasi dengan server Todorant, kamu perlu masuk.",
   "nameLabel": "Nama",
   "email": "Email",

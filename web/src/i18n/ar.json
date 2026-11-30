@@ -198,6 +198,7 @@
   "cancel": "إلغاء",
   "save": "حفظ",
   "delete": "حذف",
+  "copyTodo": "نسخ النص",
   "deleteHeadline": "هل أنت متأكد من أنك تريد حذف «{name}»؟",
   "current": "الحالية",
   "planning": "التخطيط",

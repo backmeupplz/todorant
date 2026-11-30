@@ -198,6 +198,7 @@
   "cancel": "取消",
   "save": "保存",
   "delete": "删除",
+  "copyTodo": "复制文本",
   "deleteHeadline": "确定要删除“{name}”吗？",
   "current": "当前",
   "planning": "计划",

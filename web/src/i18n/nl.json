@@ -198,6 +198,7 @@
   "cancel": "Annuleren",
   "save": "Opslaan",
   "delete": "Verwijderen",
+  "copyTodo": "Tekst kopiëren",
   "deleteHeadline": "Weet je zeker dat je \"{name}\" wilt verwijderen?",
   "current": "Nu",
   "planning": "Planning",

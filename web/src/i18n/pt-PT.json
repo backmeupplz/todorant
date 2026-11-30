@@ -198,6 +198,7 @@
   "cancel": "Cancelar",
   "save": "Guardar",
   "delete": "Eliminar",
+  "copyTodo": "Copiar texto",
   "deleteHeadline": "Tens a certeza de que queres eliminar «{name}»?",
   "current": "Atual",
   "planning": "Planeamento",

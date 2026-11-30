@@ -37,6 +37,7 @@
   "saveTodo": "Save todo!",
   "planningText": "Looks like you have some planning to do! Please, redistribute the outstanding tasks below to unlock the \"Current\" tab and to keep being productive. Cheers!",
   "editTodo": "Edit todo",
+  "copyTodo": "Copy text",
   "anonymousText": "All your data is stored on your device at the moment. To start syncronizing with Todorant servers you need to login.",
   "nameLabel": "Name",
   "email": "Email",

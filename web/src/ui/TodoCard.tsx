@@ -9,7 +9,7 @@ import { useSignal } from '../lib/state'
 import * as todos from '../logic/todos'
 import { IconButton } from './kit'
 import { filterByTag } from './router'
-import { breakdownTodo, completeTodo, deleteTodo, editTodo } from './actions'
+import { breakdownTodo, completeTodo, copyTodo, deleteTodo, editTodo } from './actions'
 
 export type CardType = 'current' | 'planning' | 'done' | 'delegatedToMe' | 'delegatedByMe'
 
@@ -58,6 +58,7 @@ function Actions({ todo, type }: { todo: Todo; type: CardType }) {
       {type === 'planning' && !old && todos.titleOf(todo) > todayTitle() && <IconButton icon="moveToToday" title={t('moveUp')} size={size} onClick={() => todos.moveToToday(todo)} />}
       {type === 'current' && todos.isSkippable(todo) && <IconButton icon="skip" title={t('skipped')} size={size} onClick={() => todos.skip(todo)} />}
       {editable && <IconButton icon="edit" title={t('edit')} size={size} onClick={() => editTodo(todo)} />}
+      {!todos.unreadable(todo) && <IconButton icon="content_copy" title={t('copyTodo')} size={size} onClick={() => copyTodo(todo)} />}
       {!delegated && type !== 'done' && <IconButton icon="breakdown" title={t('breakdownInfo')} size={size} onClick={() => breakdownTodo(todo)} />}
       {(type === 'current' || type === 'planning') && <IconButton icon="complete" title={t('completed')} color="var(--green)" size={size} onClick={() => completeTodo(todo)} />}
       {type === 'done' && <IconButton icon="repeat" title={t('completed')} size={size} onClick={() => update('todo', todo.id, { completed: false })} />}

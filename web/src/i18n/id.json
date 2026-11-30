@@ -198,6 +198,7 @@
   "cancel": "Batal",
   "save": "Simpan",
   "delete": "Hapus",
+  "copyTodo": "Salin teks",
   "deleteHeadline": "Kamu yakin ingin menghapus \"{name}\"?",
   "current": "Sekarang",
   "planning": "Perencanaan",
