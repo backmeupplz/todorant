@@ -1,0 +1,1 @@
+Mới: sao chép nội dung công việc chỉ với một chạm, bằng nút cạnh Sửa hoặc trên màn hình chia nhỏ.

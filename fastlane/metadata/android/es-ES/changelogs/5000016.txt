@@ -1,0 +1,1 @@
+Nuevo: copia el texto de una tarea con un toque, desde el botón junto a Editar o en la pantalla de desglose.

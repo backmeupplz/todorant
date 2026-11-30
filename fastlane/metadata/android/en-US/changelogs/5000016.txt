@@ -1,0 +1,1 @@
+New: copy a todo's text in one tap, from the button next to Edit or on the Breakdown screen.
