@@ -81,6 +81,22 @@ final class LogicTests: XCTestCase {
         XCTAssertNotEqual(a.dropFirst(8).prefix(10), b.dropFirst(8).prefix(10))
     }
 
+    func testEditSaveHelpers() {
+        let todo = Todo(id: "a", monthAndYear: "2026-11", date: "")
+        XCTAssertFalse(isMoved(todo, "2026-11", nil))
+        XCTAssertTrue(isMoved(todo, "2026-11", "05"))
+        XCTAssertTrue(isMoved(todo, "2026-12", nil))
+        let inbox = Todo(id: "b", delegatorId: "boss")
+        XCTAssertTrue(acceptsOnSave(inbox, inbox, "me", "2026-11"))
+        XCTAssertFalse(acceptsOnSave(inbox, Todo(id: "b", delegateAccepted: true, delegatorId: "boss"), "me", "2026-11"))
+        XCTAssertFalse(acceptsOnSave(Todo(id: "b", delegatorId: "me"), inbox, "me", "2026-11"))
+        XCTAssertFalse(acceptsOnSave(Todo(id: "b"), inbox, "me", "2026-11"))
+        XCTAssertFalse(acceptsOnSave(Todo(id: "b", monthAndYear: "2026-11", delegatorId: "boss"), inbox, "me", "2026-11"))
+        XCTAssertFalse(acceptsOnSave(inbox, inbox, "me", ""))
+        XCTAssertTrue(acceptsOnSave(Todo(id: "b", monthAndYear: "", date: "", delegatorId: "boss"), inbox, "me", "2026-11"))
+        XCTAssertFalse(acceptsOnSave(inbox, inbox, nil, "2026-11"))
+    }
+
     func testApplyTag() {
         XCTAssertTrue(applyTagText("buy milk", 8, "home") == ("buy milk #home ", 15))
         XCTAssertTrue(applyTagText("buy #ho", 7, "home") == ("buy #home ", 10))

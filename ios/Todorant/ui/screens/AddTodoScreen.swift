@@ -55,7 +55,7 @@ final class TodoVM: Identifiable {
         text = todo.text
         completed = todo.completed
         frog = todo.frog
-        monthAndYear = todo.monthAndYear
+        monthAndYear = (todo.monthAndYear ?? "").isEmpty ? nil : todo.monthAndYear // a stored "" (RN migration) is no month, like the web
         date = todo.date
         time = todo.time
         delegateAccepted = todo.delegateAccepted
@@ -66,6 +66,18 @@ final class TodoVM: Identifiable {
 
     /// The cursor isn't readable on iOS 17, so tags go at the end of the text
     func applyTag(_ tag: String) { text = applyTagText(text, text.count, tag).0 }
+}
+
+/// Whether the form moved `edited`: a stored "" date (the RN app's) is the same as none
+func isMoved(_ edited: Todo, _ monthAndYear: String, _ date: String?) -> Bool {
+    (date ?? "") != (edited.date ?? "") || monthAndYear != edited.monthAndYear
+}
+
+/// Saving a todo delegated to `me` that `Todos.accept` opened the form for (no date or month yet) accepts it, like the
+/// web's accepting form. The edit button on such a todo in the inbox gets the same.
+func acceptsOnSave(_ edited: Todo, _ fresh: Todo, _ me: String?, _ monthAndYear: String) -> Bool {
+    !monthAndYear.isEmpty && (edited.date ?? "").isEmpty && (edited.monthAndYear ?? "").isEmpty && me != nil && edited.delegatorId != nil &&
+        edited.delegatorId != me && fresh.delegateAccepted != true
 }
 
 /**
@@ -195,7 +207,7 @@ struct AddTodoScreen: View {
     private func isDirty() -> Bool {
         for vm in vms {
             if let e = vm.editedTodo {
-                if e.text != vm.text || e.completed != vm.completed || e.frog != vm.frog || e.monthAndYear != vm.monthAndYear ||
+                if e.text != vm.text || e.completed != vm.completed || e.frog != vm.frog || (e.monthAndYear ?? "") != (vm.monthAndYear ?? "") ||
                     e.date != vm.date || e.time != vm.time || e.repetitive != vm.repetitive { return true }
             } else if !vm.text.isEmpty || vm.addOnTop || vm.completed || vm.frog || vm.monthAndYear != nil || vm.date != nil || vm.time != nil || vm.repetitive {
                 if !(!vm.text.isEmpty || vm.completed || vm.frog || vm.time != nil || vm.repetitive) &&
@@ -224,22 +236,27 @@ struct AddTodoScreen: View {
         let me = Session.user?.id
         for (i, vm) in vms.enumerated() {
             if let edited = vm.editedTodo {
-                let oldTitle = edited.title
-                let newMonth = vm.monthAndYear ?? currentMonth
-                if edited.frogFails > 2 && (edited.monthAndYear != newMonth || edited.date != vm.date) {
-                    // The RN app left the screen stuck in "saving" here
-                    saving = false
-                    return Todos.requestBreakdown(edited) { Nav.closeEditor() }
-                }
-                let failed = isTodoOld(edited.monthAndYear, edited.date) && (edited.date != vm.date || edited.monthAndYear != vm.monthAndYear) && !edited.completed
                 // Fresh copy, and only the fields this form changed: a sync, or the list next to the side column, may
                 // have changed the others while it was open
                 let todo = Db.shared.todo(edited.id) ?? edited
-                if vm.completed && !edited.completed && !todo.completed { completedAtCreation.append(vm.text) }
+                if todo.deleted { continue }
+                let oldTitle = todo.title
+                let newMonth = vm.monthAndYear ?? currentMonth
+                let moved = isMoved(edited, newMonth, vm.date)
+                let accepting = acceptsOnSave(edited, todo, me, newMonth)
+                if moved && todo.frogFails > 2 && (todo.monthAndYear != newMonth || todo.date != vm.date) {
+                    // The RN app left the screen stuck in "saving" here
+                    saving = false
+                    return Todos.requestBreakdown(todo) { Nav.closeEditor() }
+                }
+                let failed = moved && isTodoOld(todo.monthAndYear, todo.date) && (todo.date != vm.date || todo.monthAndYear != vm.monthAndYear) && !todo.completed
                 if vm.text != edited.text { todo.text = vm.text }
-                if vm.completed != edited.completed { todo.completed = vm.completed }
+                if vm.completed != edited.completed {
+                    if vm.completed && !todo.completed { completedAtCreation.append(vm.text) }
+                    todo.completed = vm.completed
+                }
                 if vm.frog != edited.frog { todo.frog = vm.frog }
-                if vm.monthAndYear != edited.monthAndYear || vm.date != edited.date {
+                if moved {
                     todo.monthAndYear = newMonth
                     todo.date = vm.date
                 }
@@ -250,6 +267,7 @@ struct AddTodoScreen: View {
                     if todo.frogFails > 1 { todo.frog = true }
                 }
                 if vm.delegateAccepted != edited.delegateAccepted { todo.delegateAccepted = vm.delegateAccepted }
+                if accepting { todo.delegateAccepted = true }
                 toSave.append(todo)
                 titles += [oldTitle, todo.title]
             } else {
@@ -270,22 +288,25 @@ struct AddTodoScreen: View {
             Tags.incrementEpicPoints(text)
             Hero.points += 1
         }
+        var brokenDown = false
         if let breakdownTodo {
             let original = Db.shared.todo(breakdownTodo.id) ?? breakdownTodo
             // The list next to the side column may have completed or deleted it already: no second points or confetti
             if !original.completed && !original.deleted {
                 Todos.markCompleted(original)
                 Effects.confetti()
+                brokenDown = true
+                titles.append(original.title)
             }
-            titles.append(original.title)
         }
-        let hasCompleted = breakdownTodo != nil || vms.contains { $0.editedTodo?.completed == true || $0.completed }
+        // What this save completed: one already completed (next to the list, meanwhile) doesn't sound again
+        let hasCompleted = brokenDown || !completedAtCreation.isEmpty
         let hasFrog = breakdownTodo?.frog == true || vms.contains { $0.editedTodo?.frog == true || $0.frog }
         if hasCompleted && !initiallyCompleted { if hasFrog { Sounds.frogComplete() } else { Sounds.taskComplete() } }
         Nav.closeEditor()
         Tags.addTags(vms.map(\.text))
         Todos.fixOrder(titles, addTodosOnTop: onTop, addTodosToBottom: toBottom, timeTodosToYield: toSave)
-        if breakdownTodo != nil && !dayCompletedInitially { Todos.checkDayCompletion() }
+        if brokenDown && !dayCompletedInitially { Todos.checkDayCompletion() }
         if Onboarding.active { Onboarding.nextStep() }
         focused = nil
     }
@@ -622,8 +643,10 @@ private struct TodoForm: View {
                         return
                     }
                     vm.completed = value
-                    if Session.user != nil && vm.editedTodo?.delegatorId != me && vm.editedTodo?.delegateAccepted != true {
-                        vm.delegateAccepted = value
+                    // Only a todo delegated to me: on my own one, switching it back off would leave it hidden
+                    if Session.user != nil, let delegator = vm.editedTodo?.delegatorId, delegator != me, vm.editedTodo?.delegateAccepted != true {
+                        // Off again restores it, so a todo accepted meanwhile elsewhere stays accepted
+                        vm.delegateAccepted = value ? true : vm.editedTodo?.delegateAccepted
                     }
                 }
                 .onboardingTarget(OnboardingTarget.completedRow)

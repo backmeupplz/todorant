@@ -197,7 +197,7 @@ class TodoVM {
         text = todo.text
         completed = todo.completed
         frog = todo.frog
-        monthAndYear = todo.monthAndYear
+        monthAndYear = todo.monthAndYear?.ifEmpty { null } // a stored "" (RN migration) is no month, like the web
         date = todo.date
         time = todo.time
         delegateAccepted = todo.delegateAccepted
@@ -210,6 +210,18 @@ class TodoVM {
         value = TextFieldValue(newText, TextRange(cursor))
     }
 }
+
+/** Whether the form moved [edited]: a stored "" date (the RN app's) is the same as none */
+internal fun isMoved(edited: Todo, monthAndYear: String, date: String?) =
+    date.orEmpty() != edited.date.orEmpty() || monthAndYear != edited.monthAndYear
+
+/**
+ * Saving a todo delegated to [me] that [Todos.accept] opened the form for (no date or month yet) accepts it, like the
+ * web's accepting form. The edit button on such a todo in the inbox gets the same.
+ */
+internal fun acceptsOnSave(edited: Todo, fresh: Todo, me: String?, monthAndYear: String) =
+    monthAndYear.isNotEmpty() && edited.date.isNullOrEmpty() && edited.monthAndYear.isNullOrEmpty() && me != null && edited.delegatorId != null &&
+        edited.delegatorId != me && fresh.delegateAccepted != true
 
 /**
  * TodoVM.applyTag: inserts "#tag" at the cursor, completing a hashtag being typed at the end of the text.
@@ -291,7 +303,7 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?, 
         for (vm in vms) {
             val e = vm.editedTodo
             if (e != null) {
-                if (e.text != vm.text || e.completed != vm.completed || e.frog != vm.frog || e.monthAndYear != vm.monthAndYear ||
+                if (e.text != vm.text || e.completed != vm.completed || e.frog != vm.frog || e.monthAndYear.orEmpty() != vm.monthAndYear.orEmpty() ||
                     e.date != vm.date || e.time != vm.time || e.repetitive != vm.repetitive
                 ) return true
             } else if (vm.text.isNotEmpty() || vm.addOnTop || vm.completed || vm.frog || vm.monthAndYear != null || vm.date != null ||
@@ -349,7 +361,8 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?, 
                 if (todo.deleted) continue
                 val oldTitle = todo.title
                 val newMonth = vm.monthAndYear ?: currentMonth
-                val moved = vm.date != edited.date || newMonth != edited.monthAndYear
+                val moved = isMoved(edited, newMonth, vm.date)
+                val accepting = acceptsOnSave(edited, todo, me, newMonth)
                 if (moved && todo.frogFails > 2 && (todo.monthAndYear != newMonth || todo.date != vm.date)) {
                     // The RN app left the screen stuck in "saving" here
                     saving = false
@@ -374,6 +387,7 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?, 
                     if (todo.frogFails > 1) todo.frog = true
                 }
                 if (vm.delegateAccepted != edited.delegateAccepted) todo.delegateAccepted = vm.delegateAccepted
+                if (accepting) todo.delegateAccepted = true
                 toSave.add(todo)
                 titles.add(oldTitle)
                 titles.add(todo.title)
@@ -713,8 +727,11 @@ private fun TodoForm(vm: TodoVM, delete: (() -> Unit)?, showCross: Boolean) {
                     return@SwitchRow
                 }
                 vm.completed = value
-                if (Session.user != null && vm.editedTodo?.delegatorId != me && vm.editedTodo?.delegateAccepted != true) {
-                    vm.delegateAccepted = value
+                // Only a todo delegated to me: on my own one, switching it back off would leave it hidden
+                val delegator = vm.editedTodo?.delegatorId
+                if (Session.user != null && delegator != null && delegator != me && vm.editedTodo?.delegateAccepted != true) {
+                    // Off again restores it, so a todo accepted meanwhile elsewhere stays accepted
+                    vm.delegateAccepted = if (value) true else vm.editedTodo?.delegateAccepted
                 }
             }
         }
