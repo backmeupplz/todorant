@@ -37,6 +37,7 @@
   "saveTodo": "Görevi kaydet!",
   "planningText": "Görünüşe göre biraz planlama yapman gerekiyor! “Şimdi” sekmesinin kilidini açmak ve üretken kalmaya devam etmek için lütfen aşağıdaki bekleyen görevleri yeniden dağıt. Kolay gelsin!",
   "editTodo": "Görevi düzenle",
+  "copyTodo": "Metni kopyala",
   "anonymousText": "Şu anda bütün verilerin yalnızca cihazında saklanıyor. Todorant sunucularıyla senkronize etmeye başlamak için giriş yapman gerekiyor.",
   "nameLabel": "Ad",
   "email": "E-posta",

@@ -198,6 +198,7 @@
   "cancel": "취소",
   "save": "저장",
   "delete": "삭제",
+  "copyTodo": "텍스트 복사",
   "deleteHeadline": "“{name}”을(를) 삭제할까요?",
   "current": "현재",
   "planning": "계획",

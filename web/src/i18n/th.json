@@ -198,6 +198,7 @@
   "cancel": "ยกเลิก",
   "save": "บันทึก",
   "delete": "ลบ",
+  "copyTodo": "คัดลอกข้อความ",
   "deleteHeadline": "แน่ใจไหมว่าต้องการลบ “{name}”?",
   "current": "ปัจจุบัน",
   "planning": "วางแผน",

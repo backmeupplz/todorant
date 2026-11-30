@@ -198,6 +198,7 @@
   "cancel": "Cancel",
   "save": "Save",
   "delete": "Delete",
+  "copyTodo": "Copy text",
   "deleteHeadline": "Are you sure you want to delete \"{name}\"?",
   "current": "Current",
   "planning": "Planning",

@@ -37,6 +37,7 @@
   "saveTodo": "Spara uppgift!",
   "planningText": "Det ser ut som att du har lite planering att göra! Fördela om de kvarvarande uppgifterna nedan för att låsa upp fliken ”Aktuellt” och fortsätta vara produktiv. Heja!",
   "editTodo": "Redigera uppgift",
+  "copyTodo": "Kopiera text",
   "anonymousText": "Just nu lagras all din data på din enhet. För att börja synka med Todorants servrar behöver du logga in.",
   "nameLabel": "Namn",
   "email": "E-post",

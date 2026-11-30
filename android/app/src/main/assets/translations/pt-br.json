@@ -37,6 +37,7 @@
   "saveTodo": "Salvar tarefa!",
   "planningText": "Parece que vc tem um planejamento a ser feito. Distribua as tarefas pendentes abaixo para desbloquear a guia \"Atual\" e continuar produtivo. Felicidades!",
   "editTodo": "Editar tarefa",
+  "copyTodo": "Copiar texto",
   "anonymousText": "Todos os seus dados estão armazenados no seu dispositivo no momento. Para começar a sincronizar com os servidores Todorant, você precisa fazer o login.",
   "nameLabel": "Nome",
   "email": "Email",

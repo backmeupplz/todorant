@@ -198,6 +198,7 @@
   "cancel": "Vazgeç",
   "save": "Kaydet",
   "delete": "Sil",
+  "copyTodo": "Metni kopyala",
   "deleteHeadline": "“{name}” görevini silmek istediğinden emin misin?",
   "current": "Şimdi",
   "planning": "Planlama",

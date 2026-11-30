@@ -2,7 +2,7 @@ import { prefs, update, type Todo } from '../data/store'
 import { t } from '../i18n'
 import { ellipsize } from '../lib/text'
 import * as todos from '../logic/todos'
-import { Button, confetti, confirm, DialogCard, open, playComplete } from './kit'
+import { Button, confetti, confirm, DialogCard, open, playComplete, showError, toast } from './kit'
 
 const form = () => import('../views/TodoForm')
 
@@ -24,6 +24,9 @@ export const requestBreakdown = (todo: Todo) =>
       }
     />
   ))
+
+export const copyTodo = (todo: Todo) =>
+  navigator.clipboard.writeText(todo.text).then(() => toast(`"${ellipsize(todo.text, 40)}" ${t('m.copied')}`), showError)
 
 export async function deleteTodo(todo: Todo) {
   if (!prefs.value.askBeforeDelete || (await confirm(t('deleteHeadline', { name: ellipsize(todo.text, 50) }), t('delete'), true)))

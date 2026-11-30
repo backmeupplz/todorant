@@ -37,6 +37,7 @@
   "saveTodo": "Enregistrer !",
   "planningText": "On dirait que vous avez un peu de planification à faire ! Répartissez les tâches en attente ci-dessous pour débloquer l'onglet « En cours » et rester productif. À vous de jouer !",
   "editTodo": "Modifier la tâche",
+  "copyTodo": "Copier le texte",
   "anonymousText": "Pour le moment, toutes vos données sont stockées sur votre appareil. Pour les synchroniser avec les serveurs de Todorant, vous devez vous connecter.",
   "nameLabel": "Nom",
   "email": "E-mail",

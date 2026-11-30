@@ -2,6 +2,7 @@ package com.todorant.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.material.icons.Icons as MaterialIcons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.VpnKey
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
@@ -29,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -106,6 +109,7 @@ fun TodoCard(todo: Todo, type: CardType, modifier: Modifier = Modifier, dragModi
                     TodoCardActions(todo, type)
                 }
                 if (type == CardType.delegation) DelegateCardActions(todo)
+                if (type == CardType.breakdown) BreakdownCardActions(todo)
             }
         }
         if (showDivider && type != CardType.current) Divider(Colors.divider, vertical = 0.dp)
@@ -188,6 +192,7 @@ private fun TodoCardActions(todo: Todo, type: CardType) {
                 IconBtn("reply_outline_28-1") { Todos.moveToToday(todo) }
             }
             IconBtn("edit_outline_28", disabled = locked) { Nav.go(Route.edit(todo.id)) }
+            CopyBtn(todo)
             if (type == CardType.current && skippable) {
                 IconBtn("arrow_right_outline_28--forward", disabled = locked) { Ui.launch { Todos.skip(todo) } }
             }
@@ -203,6 +208,20 @@ private fun TodoCardActions(todo: Todo, type: CardType) {
                 IconBtn("done_outline_28--check", Colors.success, fullColor = true, disabled = locked) { Todos.breakdownOrComplete(todo) }
             }
         }
+    }
+}
+
+/** The icon font has no copy glyph: Material's, sized and tinted like the glyph buttons around it */
+@Composable
+private fun CopyBtn(todo: Todo) {
+    MIcon(MaterialIcons.Outlined.ContentCopy, Colors.defaultIcon, 24.dp, Modifier.padding(horizontal = 8.dp).alpha(0.8f)) { Ui.copy(todo.text) }
+}
+
+/** The todo being broken down: its text can be copied to reuse in the new todos */
+@Composable
+private fun BreakdownCardActions(todo: Todo) {
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
+        CopyBtn(todo)
     }
 }
 

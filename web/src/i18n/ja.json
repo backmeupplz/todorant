@@ -198,6 +198,7 @@
   "cancel": "キャンセル",
   "save": "保存",
   "delete": "削除",
+  "copyTodo": "テキストをコピー",
   "deleteHeadline": "「{name}」を削除してもよろしいですか？",
   "current": "現在",
   "planning": "計画",

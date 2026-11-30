@@ -37,6 +37,7 @@
   "saveTodo": "Salva attività!",
   "planningText": "Sembra che tu abbia qualche programmazione da fare! Per favore, ridistribuisci i compiti in sospeso qui sotto per sbloccare la scheda \"Corrente\" e continuare ad essere produttivo. Buona fortuna!",
   "editTodo": "Modifica attività",
+  "copyTodo": "Copia testo",
   "anonymousText": "Tutti i vostri dati sono memorizzati sul vostro dispositivo al momento. Per iniziare la sincronizzazione con i server Todorant è necessario effettuare il login.",
   "nameLabel": "Nome",
   "email": "Email",

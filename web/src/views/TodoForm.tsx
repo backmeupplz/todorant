@@ -138,7 +138,7 @@ function TodoForm({ mode, todo, title, text, accepting, close }: { mode: Mode; t
     >
       {mode === 'breakdown' && todo && (
         <div class="breakdown-original">
-          <TodoCard todo={todo} type="done" />
+          <TodoCard todo={todo} type="breakdown" />
         </div>
       )}
       {slots.value.map((s, i) => (

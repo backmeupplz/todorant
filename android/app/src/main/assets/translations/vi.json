@@ -37,6 +37,7 @@
   "saveTodo": "Lưu việc!",
   "planningText": "Có vẻ bạn cần lên kế hoạch rồi! Hãy phân bổ lại các việc còn tồn bên dưới để mở khóa tab “Hiện tại” và tiếp tục làm việc hiệu quả nhé. Cố lên!",
   "editTodo": "Sửa việc",
+  "copyTodo": "Sao chép văn bản",
   "anonymousText": "Hiện tại toàn bộ dữ liệu của bạn được lưu trên thiết bị. Để bắt đầu đồng bộ với máy chủ Todorant, bạn cần đăng nhập.",
   "nameLabel": "Tên",
   "email": "Email",

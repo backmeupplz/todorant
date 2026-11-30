@@ -23,6 +23,10 @@ struct TodoCard: View {
                 TodoCardBody(todo: todo, type: type) { expanded.toggle() }
                 if type != .breakdown && type != .delegation && (expanded || type == .current) { TodoCardActions(todo: todo, type: type) }
                 if type == .delegation { DelegateCardActions(todo: todo) }
+                if type == .breakdown {
+                    // The todo being broken down: its text can be copied to reuse in the new todos
+                    HStack(spacing: 0) { Spacer(); CopyBtn(todo: todo) }.padding(.top, 6).padding(.horizontal, 16)
+                }
             }
             .padding(.vertical, 10)
             if showDivider && type != .current { Divider(color: Colors.divider, vertical: 0) }
@@ -188,6 +192,7 @@ private struct TodoCardActions: View {
                     IconBtn(name: "reply_outline_28-1", label: "Move to today") { Todos.moveToToday(todo) }
                 }
                 IconBtn(name: "edit_outline_28", disabled: locked, label: t("editTodo")) { Nav.go(.edit(todo.id)) }
+                CopyBtn(todo: todo)
                 if type == .current && skippable {
                     IconBtn(name: "arrow_right_outline_28--forward", disabled: locked, label: t("skipped")) { Todos.skip(todo) }
                 }
@@ -208,6 +213,19 @@ private struct TodoCardActions: View {
             .onboardingTarget(OnboardingTarget.todoActions)
         }
         .padding(.top, 6).padding(.horizontal, 16)
+    }
+}
+
+/// The icon font has no copy glyph: an SF Symbol, sized and tinted like the glyph buttons around it
+private struct CopyBtn: View {
+    let todo: Todo
+
+    var body: some View {
+        Button { Ui.copy(todo.text) } label: {
+            Image(systemName: "doc.on.doc").font(.system(size: 20)).foregroundStyle(Colors.defaultIcon)
+                .opacity(0.8).padding(.horizontal, 8).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityLabel(t("copyTodo"))
     }
 }
 

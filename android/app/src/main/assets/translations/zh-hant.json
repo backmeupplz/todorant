@@ -37,6 +37,7 @@
   "saveTodo": "儲存待辦！",
   "planningText": "看來你有些規劃要做！請重新安排下方尚未完成的任務，就能解鎖「目前」分頁，繼續保持高效率。加油！",
   "editTodo": "編輯待辦",
+  "copyTodo": "複製文字",
   "anonymousText": "目前你的所有資料都只儲存在這部裝置上。登入後才能開始與 Todorant 伺服器同步。",
   "nameLabel": "名稱",
   "email": "電子郵件",
