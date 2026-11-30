@@ -17,6 +17,25 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.key
+import androidx.compose.runtime.SideEffect
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.input.pointer.pointerInput
+import com.todorant.ui.windowLayout
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -82,7 +101,6 @@ import com.todorant.ui.Ui
 import com.todorant.ui.dbState
 import com.todorant.ui.onboardingTarget
 import com.todorant.ui.screens.AddEpicScreen
-import com.todorant.ui.screens.AddMode
 import com.todorant.ui.screens.AddTodoScreen
 import com.todorant.ui.screens.ChangeTextScreen
 import com.todorant.ui.screens.CurrentScreen
@@ -109,6 +127,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Recreated activities and launches from Recents carry the old intent; handling it again would e.g. add a todo twice
         if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) pendingIntent = intent
+        // The editor lives in Nav, which outlasts a finished activity: a fresh one starts on the tabs like its NavHost
+        if (savedInstanceState == null) Nav.closeEditor()
         setContent {
             Settings.systemDark = isSystemInDarkTheme()
             LaunchedEffect(Settings.isDark) {
@@ -157,10 +177,6 @@ private fun Root(intent: Intent?, onIntentHandled: () -> Unit) {
         planningRequired -> Route.tabs - Route.CURRENT
         else -> Route.tabs
     }
-    LaunchedEffect(route, tabs) {
-        // Checked when it runs: a link opened at launch may already have pushed a screen above the hidden tab
-        if (route in Route.tabs && route !in tabs) Nav.go(tabs.first()) { Nav.currentRoute() == route }
-    }
     LaunchedEffect(intent, route) {
         if (intent != null && route != null) {
             onIntentHandled()
@@ -170,39 +186,76 @@ private fun Root(intent: Intent?, onIntentHandled: () -> Unit) {
     // The in-app language can differ from the system one, so the layout direction follows it, not the system
     val direction = if (I18n.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalTagColors provides tagColors, LocalLayoutDirection provides direction) {
-        Box(Modifier.fillMaxSize().background(Colors.background)) {
-            Column(Modifier.fillMaxSize()) {
-                NavHost(nav, Route.CURRENT, Modifier.weight(1f)) {
-                    composable(Route.CURRENT) { CurrentScreen() }
-                    composable(Route.PLANNING) { PlanningScreen() }
-                    composable(Route.DELEGATION) { DelegationScreen() }
-                    composable(Route.SETTINGS) { SettingsScreen() }
-                    composable(
-                        Route.ADD,
-                        listOf(navArgument("date") { nullable = true; type = NavType.StringType }, navArgument("text") { nullable = true; type = NavType.StringType })
-                    ) {
-                        AddTodoScreen(AddMode.add, null, it.arguments?.getString("date")?.ifEmpty { null }, it.arguments?.getString("text")?.ifEmpty { null })
-                    }
-                    composable(Route.EDIT) { AddTodoScreen(AddMode.edit, it.arguments?.getString("id"), null, null) }
-                    composable(Route.BREAKDOWN) { AddTodoScreen(AddMode.breakdown, it.arguments?.getString("id"), null, null) }
-                    composable(Route.LOGIN, listOf(navArgument("wall") { type = NavType.BoolType; defaultValue = false })) {
-                        LoginScreen(it.arguments?.getBoolean("wall") == true)
-                    }
-                    composable(Route.TERMS) { WebPageScreen(t("termsOfUse"), "https://todorant.com/terms") }
-                    composable(Route.PRIVACY) { WebPageScreen(t("privacyPolicy"), "https://todorant.com/privacy") }
-                    composable(Route.TELEGRAM) { TelegramLoginScreen() }
-                    composable(Route.HERO) { HeroScreen() }
-                    composable(Route.RULES) { RulesScreen() }
-                    composable(Route.SOCKETS) { SocketsScreen() }
-                    composable(Route.DATA) { DataScreen() }
-                    composable(Route.TAGS) { TagsScreen() }
-                    composable(Route.ADD_EPIC) { AddEpicScreen(it.arguments?.getString("id")!!) }
-                    composable(Route.CHANGE_TEXT) { ChangeTextScreen(it.arguments?.getString("id")!!) }
-                    composable(Route.SECURITY) { SecurityScreen() }
-                    composable(Route.DELEGATORS) { DelegationUsersScreen(delegators = true) }
-                    composable(Route.DELEGATES) { DelegationUsersScreen(delegators = false) }
+        BoxWithConstraints(Modifier.fillMaxSize().background(Colors.background)) {
+            val layout = windowLayout(maxWidth, maxHeight, Onboarding.active)
+            val editor = Nav.editor
+            val inline = editor != null && layout.editorColumn > 0.dp
+            SideEffect { Nav.editorInline = layout.editorColumn > 0.dp }
+            // Switching tabs closes the full-screen editor, so a hidden tab under it waits for it to close
+            val editorAbove = editor != null && !inline
+            LaunchedEffect(route, tabs, editorAbove) {
+                // Checked when it runs: a link opened at launch may already have pushed a screen above the hidden tab
+                // and again when it navigates: an editor a link opened in the meantime stays
+                if (route in Route.tabs && route !in tabs && !editorAbove) {
+                    Nav.go(tabs.first()) { Nav.currentRoute() == route && (Nav.editor == null || Nav.editorInline) }
                 }
-                if (route in Route.tabs) BottomBar(tabs, route, delegatedToMe > 0)
+            }
+            val tabBar = route in Route.tabs
+            // Under the full-screen editor the tabs are out of reach for TalkBack and keyboard focus too
+            val hidden = if (editorAbove) Modifier.clearAndSetSemantics {}.focusProperties { onEnter = { cancelFocusChange() } }.focusGroup() else Modifier
+            Row(Modifier.fillMaxSize().padding(end = if (inline) layout.editorColumn else 0.dp).then(hidden)) {
+                if (layout.rail && tabBar) {
+                    Rail(tabs, route, delegatedToMe > 0)
+                    VerticalDivider(thickness = 0.5.dp, color = Colors.border)
+                }
+                Column(Modifier.weight(1f)) {
+                    // Wide windows keep the screens to a readable column; without the bottom bar the tabs clear the navigation bar
+                    val insets = if (layout.rail && tabBar) {
+                        // The column covers the end edge when it shows
+                        val sides = if (inline) WindowInsetsSides.Bottom else WindowInsetsSides.End + WindowInsetsSides.Bottom
+                        Modifier.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(sides))
+                    } else Modifier
+                    Box(Modifier.weight(1f).fillMaxWidth().then(insets), Alignment.TopCenter) {
+                        NavHost(nav, Route.CURRENT, Modifier.widthIn(max = 720.dp).fillMaxSize()) {
+                            composable(Route.CURRENT) { CurrentScreen() }
+                            composable(Route.PLANNING) { PlanningScreen() }
+                            composable(Route.DELEGATION) { DelegationScreen() }
+                            composable(Route.SETTINGS) { SettingsScreen() }
+                            composable(Route.LOGIN, listOf(navArgument("wall") { type = NavType.BoolType; defaultValue = false })) {
+                                LoginScreen(it.arguments?.getBoolean("wall") == true)
+                            }
+                            composable(Route.TERMS) { WebPageScreen(t("termsOfUse"), "https://todorant.com/terms") }
+                            composable(Route.PRIVACY) { WebPageScreen(t("privacyPolicy"), "https://todorant.com/privacy") }
+                            composable(Route.TELEGRAM) { TelegramLoginScreen() }
+                            composable(Route.HERO) { HeroScreen() }
+                            composable(Route.RULES) { RulesScreen() }
+                            composable(Route.SOCKETS) { SocketsScreen() }
+                            composable(Route.DATA) { DataScreen() }
+                            composable(Route.TAGS) { TagsScreen() }
+                            composable(Route.ADD_EPIC) { AddEpicScreen(it.arguments?.getString("id")!!) }
+                            composable(Route.CHANGE_TEXT) { ChangeTextScreen(it.arguments?.getString("id")!!) }
+                            composable(Route.SECURITY) { SecurityScreen() }
+                            composable(Route.DELEGATORS) { DelegationUsersScreen(delegators = true) }
+                            composable(Route.DELEGATES) { DelegationUsersScreen(delegators = false) }
+                        }
+                    }
+                    if (!layout.rail && tabBar) BottomBar(tabs, route, delegatedToMe > 0)
+                }
+            }
+            // One call site whether it's full screen or a column, so folding keeps the forms; a new editor starts fresh
+            if (editor != null) key(editor.serial) {
+                Row(
+                    Modifier.align(Alignment.TopEnd).then(if (inline) Modifier.width(layout.editorColumn).fillMaxHeight() else Modifier.fillMaxSize())
+                        // Taps on the editor's empty space don't reach the tabs under it
+                        .background(Colors.background).pointerInput(Unit) {},
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    if (inline) VerticalDivider(thickness = 0.5.dp, color = Colors.border)
+                    // Full screen on a wide window (the tutorial, a landscape phone) it keeps to the screens' readable column
+                    Box(Modifier.weight(1f, fill = inline).widthIn(max = if (inline) Dp.Infinity else 720.dp).fillMaxHeight()) {
+                        AddTodoScreen(editor.mode, editor.id, editor.date, editor.text, backEnabled = !inline || tabBar)
+                    }
+                }
             }
             EffectsLayer()
             OnboardingOverlay()
@@ -215,28 +268,44 @@ private fun Root(intent: Intent?, onIntentHandled: () -> Unit) {
 private fun BottomBar(tabs: List<String>, route: String?, delegatedToMe: Boolean) {
     HorizontalDivider(thickness = 0.5.dp, color = Colors.border)
     Row(Modifier.fillMaxWidth().background(Colors.background).windowInsetsPadding(WindowInsets.navigationBars)) {
-        for (tab in tabs) {
-            val focused = tab == route
-            val title = when (tab) {
-                Route.CURRENT -> t("current"); Route.PLANNING -> t("planning"); Route.DELEGATION -> t("delegate.title"); else -> t("settings")
-            }
-            val angle = if (tab == Route.SETTINGS && Sync.isSyncing) {
-                rememberInfiniteTransition("sync").animateFloat(0f, 360f, infiniteRepeatable(tween(3000, easing = LinearEasing), RepeatMode.Restart), "spin").value
-            } else 0f
-            Column(
-                Modifier.weight(1f).clickable(enabled = !Onboarding.active) { Nav.go(tab) }.padding(top = 6.dp, bottom = 4.dp)
-                    .let { m -> when (tab) { Route.PLANNING -> m.onboardingTarget(Target.TAB_PLANNING); Route.SETTINGS -> m.onboardingTarget(Target.TAB_SETTINGS); else -> m } },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Box {
-                    val (icon, active) = tabIcons.getValue(tab)
-                    Icon(painterResource(if (focused) active else icon), title, Modifier.size(28.dp).rotate(angle), tint = Color.Unspecified)
-                    val badge = (tab == Route.SETTINGS && Session.user == null) || (tab == Route.DELEGATION && delegatedToMe)
-                    if (badge) Box(Modifier.align(Alignment.TopEnd).offset(x = 5.dp).size(6.dp).background(Color.Red, CircleShape))
-                }
-                Text(title, fontSize = 10.sp, fontFamily = Fonts.textRegular, color = if (focused) Colors.primary else Color.Gray, maxLines = 1)
-            }
+        for (tab in tabs) TabItem(tab, route, delegatedToMe, Modifier.weight(1f).padding(top = 6.dp, bottom = 4.dp))
+    }
+}
+
+/** The tabs on wide windows: a navigation rail down the start side */
+@Composable
+private fun Rail(tabs: List<String>, route: String?, delegatedToMe: Boolean) {
+    Column(
+        Modifier.fillMaxHeight().width(80.dp).background(Colors.background)
+            .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+            .padding(top = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        for (tab in tabs) TabItem(tab, route, delegatedToMe, Modifier.fillMaxWidth().padding(vertical = 6.dp))
+    }
+}
+
+@Composable
+private fun TabItem(tab: String, route: String?, delegatedToMe: Boolean, modifier: Modifier) {
+    val focused = tab == route
+    val title = when (tab) {
+        Route.CURRENT -> t("current"); Route.PLANNING -> t("planning"); Route.DELEGATION -> t("delegate.title"); else -> t("settings")
+    }
+    val angle = if (tab == Route.SETTINGS && Sync.isSyncing) {
+        rememberInfiniteTransition("sync").animateFloat(0f, 360f, infiniteRepeatable(tween(3000, easing = LinearEasing), RepeatMode.Restart), "spin").value
+    } else 0f
+    Column(
+        Modifier.clickable(enabled = !Onboarding.active) { Nav.go(tab) }.then(modifier)
+            .let { m -> when (tab) { Route.PLANNING -> m.onboardingTarget(Target.TAB_PLANNING); Route.SETTINGS -> m.onboardingTarget(Target.TAB_SETTINGS); else -> m } },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box {
+            val (icon, active) = tabIcons.getValue(tab)
+            Icon(painterResource(if (focused) active else icon), title, Modifier.size(28.dp).rotate(angle), tint = Color.Unspecified)
+            val badge = (tab == Route.SETTINGS && Session.user == null) || (tab == Route.DELEGATION && delegatedToMe)
+            if (badge) Box(Modifier.align(Alignment.TopEnd).offset(x = 5.dp).size(6.dp).background(Color.Red, CircleShape))
         }
+        Text(title, fontSize = 10.sp, fontFamily = Fonts.textRegular, color = if (focused) Colors.primary else Color.Gray, maxLines = 1)
     }
 }
 

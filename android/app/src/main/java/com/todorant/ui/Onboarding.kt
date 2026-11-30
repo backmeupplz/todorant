@@ -119,7 +119,7 @@ object Onboarding {
     private fun changeScreen(route: String) {
         screen = route
         if (route == Route.ADD) {
-            if (Nav.currentRoute() != Route.ADD) Nav.go(Route.add())
+            if (Nav.editor == null) Nav.go(Route.add())
         } else Nav.go(route)
     }
 

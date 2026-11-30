@@ -24,9 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.todorant.App
@@ -34,10 +36,12 @@ import com.todorant.BuildConfig
 import com.todorant.R
 import com.todorant.data.Settings
 import com.todorant.t
+import com.todorant.ui.screens.AddMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.net.URLDecoder
 import kotlin.random.Random
 
 /** One alert or action sheet. Buttons run after the dialog closes. */
@@ -201,14 +205,58 @@ object Route {
     fun changeText(id: String) = "changeText/$id"
 }
 
+/** The add, edit or breakdown screen: [Nav] keeps it outside the NavHost, so its forms survive moving between full screen
+ * and the side column when a foldable folds or a window is resized. Equal ones are the same screen; [serial] tells reopened
+ * ones apart. */
+data class Editor(val mode: AddMode, val id: String? = null, val date: String? = null, val text: String? = null) {
+    val serial = next++
+
+    private companion object { var next = 0 }
+}
+
+/** The editor a route string ([Route.add], [Route.edit], [Route.breakdown]) opens, or null for any other route */
+fun editorFor(route: String): Editor? {
+    val path = route.substringBefore('?')
+    val args = route.substringAfter('?', "").split('&').filter { '=' in it }
+        .associate { it.substringBefore('=') to URLDecoder.decode(it.substringAfter('='), "UTF-8").ifEmpty { null } }
+    return when {
+        path == "add" -> Editor(AddMode.add, date = args["date"], text = args["text"])
+        path.startsWith("edit/") -> Editor(AddMode.edit, path.removePrefix("edit/"))
+        path.startsWith("breakdown/") -> Editor(AddMode.breakdown, path.removePrefix("breakdown/"))
+        else -> null
+    }
+}
+
 object Nav {
     var controller: NavHostController? = null
+
+    /** The open editor, shown above the tabs or, on a wide window, as a column next to them ([editorInline]) */
+    var editor by mutableStateOf<Editor?>(null)
+        private set
+    var editorInline = false
+
+    /** Set by the open editor: closes it like its back button (asking about unsaved changes), then opens the next one */
+    var requestClose: ((next: Editor) -> Unit)? = null
+
+    /** Closes the editor, opening [next] in its place */
+    fun closeEditor(next: Editor? = null) {
+        editor = next
+    }
 
     /** [onlyIf] is evaluated right before navigating */
     fun go(route: String, onlyIf: () -> Boolean = { true }) = App.scope.launch(Dispatchers.Main) {
         val c = controller ?: return@launch
         if (!onlyIf()) return@launch
+        val next = editorFor(route)
+        if (next != null) {
+            val open = editor
+            // One editor at a time: another one replaces it once it's closed like its back button would
+            if (open == null) editor = next else if (open != next) requestClose?.invoke(next) ?: closeEditor(next)
+            return@launch
+        }
         if (route in Route.tabs) {
+            // Next to the tabs the editor isn't above them, so it stays; the tutorial runs without one
+            if (!editorInline || Onboarding.active) editor = null
             // Pushed screens (add, settings pages…) sit above the tabs like RN's root stack: close them first,
             // otherwise they'd be saved into the tab's state and come back with it
             while (c.currentBackStackEntry?.destination?.route !in Route.tabs && c.previousBackStackEntry != null) c.popBackStack()
@@ -223,6 +271,22 @@ object Nav {
     fun back() = App.scope.launch(Dispatchers.Main) { controller?.popBackStack() }
 
     fun currentRoute() = controller?.currentBackStackEntry?.destination?.route
+}
+
+/** How the root lays out a window: the tabs as a rail on the side instead of the bottom bar, and the editor as a column
+ * of [editorColumn] next to them (zero: above them, full screen) */
+data class WindowLayout(val rail: Boolean, val editorColumn: Dp)
+
+/** Medium width and up (600 dp, an unfolded foldable, a tablet, a landscape phone) gets the rail. The editor's column also
+ * needs a window that isn't short (a landscape phone's), and stays off during the tutorial, written for the full-screen one.
+ * It takes half the window up to 440 dp, so on a book-style foldable held open (Pixel Fold) it starts at the hinge, as long
+ * as the list keeps 320 dp: from a portrait 10" tablet up, not a 7" one or a foldable held upright. */
+fun windowLayout(width: Dp, height: Dp, onboarding: Boolean): WindowLayout {
+    val rail = width >= 600.dp
+    val column = minOf(width / 2, 440.dp)
+    // The list keeps a small phone's width next to the rail, or a todo's action buttons get squeezed
+    val fits = width - 80.dp - column >= 320.dp
+    return WindowLayout(rail, if (rail && fits && height >= 480.dp && !onboarding) column else 0.dp)
 }
 
 /** Confetti and the "mission passed" overlay */

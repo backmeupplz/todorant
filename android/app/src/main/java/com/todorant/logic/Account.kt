@@ -1,5 +1,6 @@
 package com.todorant.logic
 
+import com.todorant.ui.Nav
 import com.todorant.BuildConfig
 import com.todorant.data.Db
 import com.todorant.data.Hero
@@ -29,6 +30,8 @@ object Account {
 
     fun logout() {
         Session.loggingOut = true
+        // A column next to the tabs stays open while Settings logs out; its todo is gone with the data
+        Nav.closeEditor()
         try {
             Sync.logout()
             Session.setUser(null)

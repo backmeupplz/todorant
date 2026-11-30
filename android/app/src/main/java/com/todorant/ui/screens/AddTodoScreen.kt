@@ -102,6 +102,7 @@ import com.todorant.t
 import com.todorant.ui.CardType
 import com.todorant.ui.Colors
 import com.todorant.ui.DialogSpec
+import com.todorant.ui.Editor
 import com.todorant.ui.Divider
 import com.todorant.ui.Effects
 import com.todorant.ui.Fonts
@@ -232,7 +233,7 @@ internal fun applyTagText(text: String, cursor: Int, tag: String): Pair<String, 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) {
+fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?, backEnabled: Boolean = true) {
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val baseTodo = remember { todoId?.let { Db.todo(it) } }
@@ -242,9 +243,14 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) 
     val vms = remember { mutableStateListOf<TodoVM>() }
     var saving by remember { mutableStateOf(false) }
     var buttonShake by remember { mutableIntStateOf(0) }
+    // The unsaved-changes prompt while it shows: more editors opened from the list meanwhile don't stack more of them
+    var prompt by remember { mutableStateOf<DialogSpec?>(null) }
+    // What opens once the prompt is answered; the latest request wins
+    var pendingNext by remember { mutableStateOf<Editor?>(null) }
     val listState = rememberLazyListState()
     val isEdit = editedTodo != null
-    val isValid = vms.all { it.isValid }
+    // A function: Nav.requestClose and the tutorial keep the first composition's closures, which must not see stale values
+    fun isValid() = vms.all { it.isValid }
 
     fun addTodo() {
         vms.forEach { it.collapsed = true }
@@ -300,7 +306,7 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) 
         return false
     }
 
-    suspend fun saveTodo() {
+    suspend fun saveTodo(next: Editor? = null) {
         if (saving) {
             Ui.toast("🤔")
             return
@@ -337,30 +343,37 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) 
                 titles.add(todo.title)
                 if (vm.addOnTop) onTop.add(todo) else toBottom.add(todo)
             } else {
-                val oldTitle = edited.title
+                // Fresh copy, and only what the form changed: fields synced, or changed in the list next to the editor,
+                // while editing aren't overwritten
+                val todo = Db.todo(edited.id) ?: edited
+                if (todo.deleted) continue
+                val oldTitle = todo.title
                 val newMonth = vm.monthAndYear ?: currentMonth
-                if (edited.frogFails > 2 && (edited.monthAndYear != newMonth || edited.date != vm.date)) {
+                val moved = vm.date != edited.date || newMonth != edited.monthAndYear
+                if (moved && todo.frogFails > 2 && (todo.monthAndYear != newMonth || todo.date != vm.date)) {
                     // The RN app left the screen stuck in "saving" here
                     saving = false
-                    Todos.requestBreakdown(edited) { Nav.back() }
+                    Todos.requestBreakdown(todo) { Nav.closeEditor() }
                     return
                 }
-                val failed = isTodoOld(edited.monthAndYear, edited.date) && (edited.date != vm.date || edited.monthAndYear != vm.monthAndYear) && !edited.completed
-                if (vm.completed && !edited.completed) completedAtCreation.add(vm.text)
-                // Fresh copy so fields synced while editing aren't overwritten
-                val todo = Db.todo(edited.id) ?: edited
-                todo.text = vm.text
-                todo.completed = vm.completed
-                todo.frog = vm.frog
-                todo.monthAndYear = newMonth
-                todo.date = vm.date
-                todo.time = vm.time
-                todo.repetitive = vm.repetitive
+                val failed = moved && isTodoOld(todo.monthAndYear, todo.date) && (todo.date != vm.date || todo.monthAndYear != vm.monthAndYear) && !todo.completed
+                if (vm.text != edited.text) todo.text = vm.text
+                if (vm.completed != edited.completed) {
+                    if (vm.completed && !todo.completed) completedAtCreation.add(vm.text)
+                    todo.completed = vm.completed
+                }
+                if (vm.frog != edited.frog) todo.frog = vm.frog
+                if (moved) {
+                    todo.monthAndYear = newMonth
+                    todo.date = vm.date
+                }
+                if (vm.time != edited.time) todo.time = vm.time
+                if (vm.repetitive != edited.repetitive) todo.repetitive = vm.repetitive
                 if (failed && !todo.date.isNullOrEmpty()) {
                     todo.frogFails++
                     if (todo.frogFails > 1) todo.frog = true
                 }
-                todo.delegateAccepted = vm.delegateAccepted
+                if (vm.delegateAccepted != edited.delegateAccepted) todo.delegateAccepted = vm.delegateAccepted
                 toSave.add(todo)
                 titles.add(oldTitle)
                 titles.add(todo.title)
@@ -371,33 +384,36 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) 
             Tags.incrementEpicPoints(it)
             Hero.points++
         }
-        if (breakdownTodo != null) {
-            val original = Db.todo(breakdownTodo.id) ?: breakdownTodo
-            Todos.markCompleted(original)
-            titles.add(original.title)
+        // Next to the list it may have been completed or deleted while broken down: then it doesn't count again
+        val brokenDown = breakdownTodo?.let { Db.todo(it.id) ?: it }?.takeIf { !it.completed && !it.deleted }
+        if (brokenDown != null) {
+            Todos.markCompleted(brokenDown)
+            titles.add(brokenDown.title)
             Effects.confetti()
         }
-        val hasCompleted = breakdownTodo != null || vms.any { it.editedTodo?.completed == true || it.completed }
+        // What this save completed: one already completed (next to the list, meanwhile) doesn't sound again
+        val hasCompleted = brokenDown != null || completedAtCreation.isNotEmpty()
         val hasFrog = breakdownTodo?.frog == true || vms.any { it.editedTodo?.frog == true || it.frog }
         if (hasCompleted && !initiallyCompleted) {
             if (hasFrog) Sounds.frogComplete() else Sounds.taskComplete()
         }
-        Nav.back()
+        Nav.closeEditor(next)
         Tags.addTags(vms.map { it.text })
         Todos.fixOrder(titles, onTop, toBottom, toSave)
-        if (breakdownTodo != null && !dayCompletedInitially) Todos.checkDayCompletion()
+        if (brokenDown != null && !dayCompletedInitially) Todos.checkDayCompletion()
         if (Onboarding.active) Onboarding.nextStep()
         focusManager.clearFocus()
     }
 
     fun trySave() {
-        if (!isValid || saving) {
+        if (!isValid() || saving) {
             vms.forEach { if (!it.isValid) { it.collapsed = false; it.shake++ } }
             buttonShake++
         } else scope.launch { saveTodo() }
     }
 
-    fun onBackPress() {
+    /** Closes the screen, asking first about unsaved changes; [next] opens in its place */
+    fun onBackPress(next: Editor? = null) {
         if (Onboarding.active) {
             val step = Onboarding.step
             Onboarding.nextStep(
@@ -406,26 +422,32 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) 
             focusManager.clearFocus()
             return
         }
+        pendingNext = next
+        if (prompt in Ui.dialogs) return
         // The RN app ignored the hardware back button here when nothing was entered
         if (!isDirty()) {
-            Nav.back()
+            Nav.closeEditor(next)
             return
         }
         val plural = vms.size > 1
         fun s(key: String) = t(if (plural) key else "${key}Singular")
-        val title = s(if (isValid) "dirtyValidSave" else "dirtyInvalidSave")
+        val valid = isValid()
+        val title = s(if (valid) "dirtyValidSave" else "dirtyInvalidSave")
         val buttons = ArrayList<Pair<String, () -> Unit>>()
-        if (isValid) buttons.add(s("saveTasks") to { scope.launch { saveTodo() }; Unit })
-        buttons.add(s("dissmissTasks") to { Nav.back(); Unit })
-        buttons.add(s(if (isValid) "changeTasks" else "fixTasks") to {})
-        Ui.dialogs.add(DialogSpec(title, null, buttons, destructive = setOf(if (isValid) 1 else 0), cancelable = true, sheet = true))
+        if (valid) buttons.add(s("saveTasks") to { scope.launch { saveTodo(pendingNext) }; Unit })
+        buttons.add(s("dissmissTasks") to { Nav.closeEditor(pendingNext); Unit })
+        buttons.add(s(if (valid) "changeTasks" else "fixTasks") to {})
+        prompt = DialogSpec(title, null, buttons, destructive = setOf(if (valid) 1 else 0), cancelable = true, sheet = true).also { Ui.dialogs.add(it) }
     }
 
-    BackHandler { onBackPress() }
+    // Next to a pushed screen (Settings' pages), back is that screen's
+    BackHandler(backEnabled) { onBackPress() }
     DisposableEffect(Unit) {
         AddTodoActions.save = { trySave() }
+        Nav.requestClose = { onBackPress(it) }
         onDispose {
             AddTodoActions.save = {}
+            Nav.requestClose = null
         }
     }
 
@@ -447,7 +469,7 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) 
     StackScreen(
         title,
         // Only the add screen's header back asks about unsaved changes in RN; hardware back always does
-        onBack = { if (mode == AddMode.add) onBackPress() else Nav.back() },
+        onBack = { if (mode == AddMode.add) onBackPress() else Nav.closeEditor() },
         actions = {
             if (!isEdit) {
                 val enabled = mode == AddMode.breakdown || !Onboarding.active
@@ -487,7 +509,7 @@ fun AddTodoScreen(mode: AddMode, todoId: String?, date: String?, text: String?) 
                     }
                 }
             }
-            SaveRow(isEdit, plural = vms.size > 1, enabled = isValid && !saving, shake = buttonShake, onSave = { trySave() }, onAdd = { addTodo() }, editedTodo = editedTodo)
+            SaveRow(isEdit, plural = vms.size > 1, enabled = isValid() && !saving, shake = buttonShake, onSave = { trySave() }, onAdd = { addTodo() }, editedTodo = editedTodo)
         }
     }
 }
