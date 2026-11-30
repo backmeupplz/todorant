@@ -11,7 +11,8 @@ import { IconButton } from './kit'
 import { filterByTag } from './router'
 import { breakdownTodo, completeTodo, copyTodo, deleteTodo, editTodo } from './actions'
 
-export type CardType = 'current' | 'planning' | 'done' | 'delegatedToMe' | 'delegatedByMe'
+/** 'breakdown': the todo being broken down, at the top of the breakdown form */
+export type CardType = 'current' | 'planning' | 'done' | 'delegatedToMe' | 'delegatedByMe' | 'breakdown'
 
 const overdue = (todo: Todo, type: CardType) => !todo.completed && type !== 'delegatedByMe' && isOld(todo.monthAndYear, todo.date)
 
@@ -52,6 +53,8 @@ function Actions({ todo, type }: { todo: Todo; type: CardType }) {
   const old = overdue(todo, type)
   const editable = type !== 'delegatedByMe' || !todo.delegateAccepted
   const delegated = type === 'delegatedToMe' || type === 'delegatedByMe'
+  if (type === 'breakdown')
+    return <div class="actions">{!todos.unreadable(todo) && <IconButton icon="content_copy" title={t('copyTodo')} size={size} onClick={() => copyTodo(todo)} />}</div>
   return (
     <div class="actions">
       {editable && type !== 'delegatedToMe' && <IconButton icon="delete" title={t('delete')} color="var(--red)" size={size} onClick={() => deleteTodo(todo)} />}
@@ -82,7 +85,7 @@ export function TodoCard(p: { todo: Todo; type: CardType; drag?: JSX.HTMLAttribu
   const toggle = () => (expanded.value = !expanded.value)
   return (
     <div
-      class={`todo-row${old ? ' old' : ''}${expanded.value || delegated ? ' expanded' : ''}${p.dragging ? ' dragging' : ''}`}
+      class={`todo-row${old ? ' old' : ''}${expanded.value || delegated || type === 'breakdown' ? ' expanded' : ''}${p.dragging ? ' dragging' : ''}`}
       style={color ? { background: `color-mix(in srgb, ${color} 7%, var(--bg))` } : undefined}
       tabIndex={0}
       aria-expanded={expanded.value}
