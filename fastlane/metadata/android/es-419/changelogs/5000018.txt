@@ -1,0 +1,1 @@
+El selector de fecha ahora muestra los días del mes anterior y del siguiente, así que mover una tarea del 30 de noviembre al 1 de diciembre es un solo toque. Además, corregimos que algunas de tus tareas no aparecieran en la vista del día.

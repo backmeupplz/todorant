@@ -1,0 +1,1 @@
+Le sélecteur de date affiche désormais les jours du mois précédent et du mois suivant : déplacer une tâche du 30 novembre au 1er décembre se fait en un seul geste. Corrigé aussi : certaines de vos tâches pouvaient manquer dans la vue du jour.

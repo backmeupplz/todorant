@@ -1,0 +1,1 @@
+Bộ chọn ngày giờ đây hiển thị cả các ngày của tháng trước và tháng sau, nên chuyển một việc từ 30 tháng 11 sang 1 tháng 12 chỉ cần một chạm. Ngoài ra, đã sửa lỗi một số việc của bạn không hiện trong chế độ xem theo ngày.

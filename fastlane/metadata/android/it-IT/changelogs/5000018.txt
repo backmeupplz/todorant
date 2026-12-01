@@ -1,0 +1,1 @@
+Il selettore della data ora mostra anche i giorni del mese precedente e di quello successivo, quindi spostare un'attività dal 30 novembre al 1º dicembre richiede un solo tocco. Inoltre abbiamo corretto un problema per cui alcune tue attività non comparivano nella vista del giorno.

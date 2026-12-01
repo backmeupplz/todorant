@@ -1,0 +1,1 @@
+Datumväljaren visar nu även dagarna i föregående och nästa månad, så att flytta en uppgift från 30 november till 1 december tar ett enda tryck. Dessutom har vi rättat ett fel där en del av dina uppgifter saknades i dagsvyn.

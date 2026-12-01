@@ -1,0 +1,1 @@
+O seletor de data mostra agora os dias do mês anterior e do seguinte, por isso mudar uma tarefa de 30 de novembro para 1 de dezembro é um só toque. Corrigimos também um problema em que algumas das suas tarefas não apareciam na vista do dia.

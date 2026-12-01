@@ -1,0 +1,1 @@
+The date picker now shows the days of the previous and next months, so moving a todo from November 30 to December 1 takes one tap. Also fixed: some of your todos could be missing from the day view.

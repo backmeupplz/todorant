@@ -1,0 +1,1 @@
+Wybór daty pokazuje teraz także dni poprzedniego i następnego miesiąca, więc przeniesienie zadania z 30 listopada na 1 grudnia to jedno dotknięcie. Naprawiliśmy też błąd, przez który niektóre zadania znikały z widoku dnia.

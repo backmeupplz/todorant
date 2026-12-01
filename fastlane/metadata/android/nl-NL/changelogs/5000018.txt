@@ -1,0 +1,1 @@
+De datumkiezer toont nu ook de dagen van de vorige en volgende maand, dus een taak van 30 november naar 1 december verplaatsen kost één tik. Ook opgelost: sommige van je taken ontbraken in de dagweergave.

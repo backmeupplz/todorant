@@ -1,0 +1,1 @@
+Die Datumsauswahl zeigt jetzt auch die Tage des vorigen und nächsten Monats, sodass du eine Aufgabe mit einem Tipp vom 30. November auf den 1. Dezember verschieben kannst. Außerdem behoben: Manche deiner Aufgaben fehlten in der Tagesansicht.

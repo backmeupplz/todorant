@@ -1,0 +1,1 @@
+Tarih seçici artık önceki ve sonraki ayın günlerini de gösteriyor; bir görevi 30 Kasım'dan 1 Aralık'a taşımak tek dokunuş. Ayrıca bazı görevlerinin gün görünümünde görünmemesi sorununu düzelttik.

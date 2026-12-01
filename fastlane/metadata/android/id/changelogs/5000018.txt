@@ -1,0 +1,1 @@
+Pemilih tanggal kini menampilkan hari-hari dari bulan sebelum dan sesudahnya, jadi memindahkan tugas dari 30 November ke 1 Desember cukup sekali ketuk. Juga diperbaiki: beberapa tugasmu bisa hilang dari tampilan hari.
