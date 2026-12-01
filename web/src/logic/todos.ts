@@ -36,7 +36,7 @@ const onDay = (t: Todo, title: string) => t.monthAndYear === title.slice(0, 7) &
 
 /** Own todos and accepted todos delegated to me (what the user plans and completes) */
 export const isMine = (t: Todo) =>
-  !t.deleted && t.delegateAccepted !== false && knownDelegator(t) && (!t.delegator ? true : t.delegateAccepted === true && t.delegator !== me())
+  !t.deleted && knownDelegator(t) && (!t.delegator ? true : t.delegateAccepted === true && t.delegator !== me())
 
 export const forDay = cached('forDay', (title: string, completed: boolean) =>
   live().filter((t) => isMine(t) && t.completed === completed && onDay(t, title)).sort(frogFirst),
@@ -44,7 +44,7 @@ export const forDay = cached('forDay', (title: string, completed: boolean) =>
 
 /** Everything on a day, for ordering */
 export const allForDay = cached('allForDay', (title: string, completed?: boolean) =>
-  live().filter((t) => t.delegateAccepted !== false && onDay(t, title) && (completed === undefined || t.completed === completed)).sort(byOrder),
+  live().filter((t) => (!t.delegator || t.delegateAccepted === true) && onDay(t, title) && (completed === undefined || t.completed === completed)).sort(byOrder),
 )
 
 /** Planning / completed lists grouped by day or month, overdue first */

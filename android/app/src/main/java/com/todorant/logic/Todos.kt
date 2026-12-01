@@ -32,14 +32,14 @@ object Todos {
 
     /** Own todos and accepted todos delegated to me for a day (getTodos) */
     fun forDay(title: String, completed: Boolean): List<Todo> = Db.todos(
-        "${Db.UNDELETED} AND delegateAccepted IS NOT 0 AND completed = ? AND monthAndYear = ? AND ${dateWhere(title)} AND " +
+        "${Db.UNDELETED} AND completed = ? AND monthAndYear = ? AND ${dateWhere(title)} AND " +
             "((delegateAccepted IS NOT 1 AND delegator IS NULL) OR (delegateAccepted = 1 AND delegator IS NOT ?)) AND $KNOWN_DELEGATOR",
         arrayOf(if (completed) "1" else "0", title.take(7)) + dateArgs(title) + arrayOf(me, me), "frog DESC, \"order\" ASC"
     )
 
     /** todosForDate: everything on a day, used for ordering */
     fun allForDay(title: String, completed: Boolean? = null): List<Todo> = Db.todos(
-        "${Db.UNDELETED} AND delegateAccepted IS NOT 0 AND monthAndYear = ? AND ${dateWhere(title)}" +
+        "${Db.UNDELETED} AND (delegator IS NULL OR delegateAccepted = 1) AND monthAndYear = ? AND ${dateWhere(title)}" +
             (completed?.let { " AND completed = ${if (it) 1 else 0}" } ?: ""),
         arrayOf(title.take(7)) + dateArgs(title), "\"order\" ASC"
     )

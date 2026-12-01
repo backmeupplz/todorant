@@ -16,7 +16,7 @@ enum Todos {
     /// Own todos and accepted todos delegated to me for a day (getTodos)
     static func forDay(_ title: String, _ completed: Bool) -> [Todo] {
         db.todos(
-            "\(Db.UNDELETED) AND delegateAccepted IS NOT 0 AND completed = ? AND monthAndYear = ? AND \(dateWhere(title)) AND " +
+            "\(Db.UNDELETED) AND completed = ? AND monthAndYear = ? AND \(dateWhere(title)) AND " +
                 "((delegateAccepted IS NOT 1 AND delegator IS NULL) OR (delegateAccepted = 1 AND delegator IS NOT ?)) AND \(KNOWN_DELEGATOR)",
             [completed, String(title.prefix(7))] + dateArgs(title) + [me, me], orderBy: "frog DESC, \"order\" ASC"
         )
@@ -25,7 +25,7 @@ enum Todos {
     /// todosForDate: everything on a day, used for ordering
     static func allForDay(_ title: String, _ completed: Bool? = nil) -> [Todo] {
         db.todos(
-            "\(Db.UNDELETED) AND delegateAccepted IS NOT 0 AND monthAndYear = ? AND \(dateWhere(title))" +
+            "\(Db.UNDELETED) AND (delegator IS NULL OR delegateAccepted = 1) AND monthAndYear = ? AND \(dateWhere(title))" +
                 (completed.map { " AND completed = \($0 ? 1 : 0)" } ?? ""),
             [String(title.prefix(7))] + dateArgs(title), orderBy: "\"order\" ASC"
         )

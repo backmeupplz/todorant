@@ -126,6 +126,19 @@ final class LogicTests: XCTestCase {
         XCTAssertEqual(Todos.allForDay(day, false).map(\.order), [0, 1, 2, 3])
     }
 
+    func testOwnTodoWithDelegateAcceptedFalseStaysOnTheDay() {
+        // Older edit forms wrote false on own todos (#1135); unaccepted delegated todos (false, or null from v1) stay off the day
+        let day = "2030-01-03"
+        Db.shared.replaceUsers([], [DelegationUser(id: "someone", name: "Someone", isDelegator: true)])
+        Db.shared.saveTodos([
+            Todo(text: "own", monthAndYear: "2030-01", date: "03", delegateAccepted: false),
+            Todo(text: "delegated", order: 1, monthAndYear: "2030-01", date: "03", delegateAccepted: false, delegatorId: "someone"),
+            Todo(text: "v1 delegated", order: 2, monthAndYear: "2030-01", date: "03", delegatorId: "someone"),
+        ])
+        XCTAssertEqual(Todos.forDay(day, false).map(\.text), ["own"])
+        XCTAssertEqual(Todos.allForDay(day, false).map(\.text), ["own"])
+    }
+
     func testSkipMovesTodoBelowNextOne() {
         let day = "2030-01-02"
         let todos = save(day, ["a", "b", "c"])
