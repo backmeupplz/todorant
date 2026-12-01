@@ -72,29 +72,28 @@ fun MonthCalendar(
         }
         val first = month.atDay(1)
         val offset = (first.dayOfWeek.value - firstDay.value + 7) % 7
-        val cells = offset + month.lengthOfMonth()
         val today = LocalDate.now()
-        for (week in 0 until (cells + 6) / 7) {
+        // Always six weeks, padded with the neighbouring months' (dimmed, still tappable) days:
+        // the turn of a month is one tap away and the grid keeps its height between months
+        for (week in 0 until 6) {
             Row(Modifier.fillMaxWidth()) {
                 for (d in 0 until 7) {
-                    val dayNumber = week * 7 + d - offset + 1
+                    val day = first.plusDays((week * 7 + d - offset).toLong())
+                    val outside = YearMonth.from(day) != month
                     Box(Modifier.weight(1f).aspectRatio(1.2f), contentAlignment = Alignment.Center) {
-                        if (dayNumber in 1..month.lengthOfMonth()) {
-                            val day = month.atDay(dayNumber)
-                            val enabled = minDate == null || !day.isBefore(minDate)
-                            val isSelected = day == selected
-                            Box(
-                                Modifier.padding(2.dp).aspectRatio(1f).clip(CircleShape)
-                                    .background(if (isSelected) Color(0xFF1E90FF) else Color.Transparent)
-                                    .clickable(enabled = enabled) { onDayClick(day) },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    "$dayNumber",
-                                    color = when { isSelected -> Color.White; day == today -> Color(0xFF1E90FF); else -> Colors.text },
-                                    modifier = Modifier.alpha(if (enabled) 1f else 0.35f),
-                                )
-                            }
+                        val enabled = minDate == null || !day.isBefore(minDate)
+                        val isSelected = day == selected
+                        Box(
+                            Modifier.padding(2.dp).aspectRatio(1f).clip(CircleShape)
+                                .background(if (isSelected) Color(0xFF1E90FF) else Color.Transparent)
+                                .clickable(enabled = enabled) { onDayClick(day) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                "${day.dayOfMonth}",
+                                color = when { isSelected -> Color.White; day == today -> Color(0xFF1E90FF); outside -> Colors.text.copy(alpha = 0.4f); else -> Colors.text },
+                                modifier = Modifier.alpha(if (enabled) 1f else 0.35f),
+                            )
                         }
                     }
                 }

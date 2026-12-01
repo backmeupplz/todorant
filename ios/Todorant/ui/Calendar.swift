@@ -29,7 +29,6 @@ struct MonthCalendar: View {
             f.locale = I18n.locale
             return f.shortStandaloneWeekdaySymbols
         }()
-        let days = calendar.range(of: .day, in: .month, for: start)!.count
         let weekday = calendar.component(.weekday, from: start) - 1 // 0 = Sunday
         let offset = (weekday - firstDay + 7) % 7
         let today = Date().startOfDay
@@ -48,25 +47,26 @@ struct MonthCalendar: View {
                     Text(symbols[(firstDay + i) % 7]).font(.system(size: 12)).foregroundStyle(Colors.text.opacity(0.6)).frame(maxWidth: .infinity)
                 }
             }
-            ForEach(0..<((offset + days + 6) / 7), id: \.self) { week in
+            // Always six weeks, padded with the neighbouring months' (dimmed, still tappable) days:
+            // the turn of a month is one tap away and the grid keeps its height between months
+            ForEach(0..<6, id: \.self) { week in
                 HStack(spacing: 0) {
                     ForEach(0..<7, id: \.self) { d in
-                        let number = week * 7 + d - offset + 1
+                        let day = start.plusDays(week * 7 + d - offset)
+                        let outside = !calendar.isDate(day, equalTo: start, toGranularity: .month)
+                        let enabled = minDate.map { day >= $0.startOfDay } ?? true
+                        let isSelected = selected.map { calendar.isDate($0, inSameDayAs: day) } ?? false
+                        let color: Color = isSelected ? .white : day == today ? Colors.link : outside ? Colors.text.opacity(0.4) : Colors.text
                         ZStack {
-                            if (1...days).contains(number) {
-                                let day = start.plusDays(number - 1)
-                                let enabled = minDate.map { day >= $0.startOfDay } ?? true
-                                let isSelected = selected.map { calendar.isDate($0, inSameDayAs: day) } ?? false
-                                Button { onDayClick(day) } label: {
-                                    Text("\(number)")
-                                        .foregroundStyle(isSelected ? .white : day == today ? Colors.link : Colors.text)
-                                        .frame(width: 36, height: 36)
-                                        .background(isSelected ? Colors.link : .clear, in: Circle())
-                                        .opacity(enabled ? 1 : 0.35)
-                                }
-                                .buttonStyle(.plain).disabled(!enabled)
-                                .accessibilityLabel(day.dateString)
+                            Button { onDayClick(day) } label: {
+                                Text("\(calendar.component(.day, from: day))")
+                                    .foregroundStyle(color)
+                                    .frame(width: 36, height: 36)
+                                    .background(isSelected ? Colors.link : .clear, in: Circle())
+                                    .opacity(enabled ? 1 : 0.35)
                             }
+                            .buttonStyle(.plain).disabled(!enabled)
+                            .accessibilityLabel(day.dateString)
                         }
                         .frame(maxWidth: .infinity).frame(height: 42)
                     }

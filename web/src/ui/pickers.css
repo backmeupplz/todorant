@@ -15,6 +15,7 @@
 .picker-grid button:active:not(:disabled) { transform: scale(0.94); }
 .picker-grid button:disabled { color: var(--muted); opacity: 0.45; cursor: default; }
 .picker-grid button[aria-pressed='true'] { background: var(--orange); color: #fff; }
+.picker-grid button.outside:not([aria-pressed='true']) { color: var(--muted); }
 .picker-grid button.today:not([aria-pressed='true']) { color: var(--orange); font-weight: 700; }
 .picker-grid.days { grid-template-columns: repeat(7, 1fr); }
 .picker-grid.days { gap: 2px; }
