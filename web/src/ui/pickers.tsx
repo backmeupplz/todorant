@@ -38,13 +38,16 @@ function Header({ label, onPrev, onNext, prevDisabled }: { label: string; onPrev
   )
 }
 
-/** A month of days; `value` and `min` are YYYY-MM-DD */
+/**
+ * A month of days; `value` and `min` are YYYY-MM-DD. Always six weeks, padded with the
+ * neighbouring months' days, so the days around the turn of a month are one tap away
+ * (Nov 30 → Dec 1 without the arrow) and the grid doesn't change height between months.
+ */
 export function DayPicker({ value, min, onPick }: { value?: string | null; min: string; onPick: (day: string) => void }) {
   const start = value ?? dateString(today())
   const shown = useSignal(new Date(+start.slice(0, 4), +start.slice(5, 7) - 1, 1))
   const month = shown.value
   const lead = (month.getDay() - firstDay() + 7) % 7
-  const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
   const todayString = dateString(today())
   const move = (n: number) => (shown.value = new Date(month.getFullYear(), month.getMonth() + n, 1))
   return (
@@ -54,12 +57,13 @@ export function DayPicker({ value, min, onPick }: { value?: string | null; min: 
         {Array.from({ length: 7 }, (_, i) => (
           <span key={`w${i}`} class="weekday">{fmt(new Date(2024, 0, 7 + ((firstDay() + i) % 7)), { weekday: 'narrow' })}</span>
         ))}
-        {Array.from({ length: lead }, (_, i) => <span key={`b${i}`} />)}
-        {Array.from({ length: days }, (_, i) => {
-          const day = dateString(new Date(month.getFullYear(), month.getMonth(), i + 1))
+        {Array.from({ length: 42 }, (_, i) => {
+          const date = new Date(month.getFullYear(), month.getMonth(), i - lead + 1)
+          const day = dateString(date)
+          const cls = [date.getMonth() !== month.getMonth() && 'outside', day === todayString && 'today'].filter(Boolean).join(' ')
           return (
-            <button key={day} type="button" disabled={day < min} aria-pressed={day === value} class={day === todayString ? 'today' : undefined} onClick={() => onPick(day)}>
-              {i + 1}
+            <button key={day} type="button" disabled={day < min} aria-pressed={day === value} class={cls || undefined} onClick={() => onPick(day)}>
+              {date.getDate()}
             </button>
           )
         })}
