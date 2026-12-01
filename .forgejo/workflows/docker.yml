@@ -56,8 +56,8 @@ jobs:
           (umask 077 && printf '%s\n' "$DIND_KEY" > key.pem)
       - uses: actions/checkout@v4
       # No setup-qemu-action: every heavy RUN executes on the build platform (--platform=$BUILDPLATFORM).
-      # The only emulated step is backend's trivial `rm` of npm in its final stage; the runner's binfmt
-      # sidecar registers qemu for it.
+      # The only emulated steps are in backend's final stage (`apt-get upgrade` for Debian security fixes,
+      # `rm` of npm); the runner's binfmt sidecar registers qemu for them.
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:

@@ -33,6 +33,9 @@ RUN cd /docs && mkdocs build --quiet
 FROM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 WORKDIR /app
 ENV NODE_ENV=production
+# Debian security fixes land in bookworm-security days or weeks before a new base image ships them.
+# This layer stays cached until the base digest changes: to pull a newer fix, deploy with no_cache.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 # The server only runs `node`; the bundled npm (and its own vulnerable deps) is dead weight in prod
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=prod-deps /app/node_modules node_modules
