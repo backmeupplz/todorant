@@ -2608,16 +2608,16 @@ engine.io-parser@~2.2.0:
     has-binary2 "~1.0.2"
 
 engine.io@~3.6.0:
-  version "3.6.2"
-  resolved "https://registry.yarnpkg.com/engine.io/-/engine.io-3.6.2.tgz#b5d0fffafdd8525dbcd10b3ab5d8337271c3c36b"
-  integrity sha512-C4JjGQZLY3kWlIDx0BQNKizbrfpb7NahxDztGdN5jrPK2ghmXiNDN+E/t0JzDeNRZxPVaszxEng42Pmj27X/0w==
+  version "3.6.3"
+  resolved "https://registry.yarnpkg.com/engine.io/-/engine.io-3.6.3.tgz#38d6c082ffb2e8e8bab8db43106f59e19b930ac5"
+  integrity sha512-C0QNbVixOcPDHW5moQOJubTxAQRVtMBU9vFOYH/C1CZqP8ST31EdN5X0xjbjJWepM1DsO7OMhu9rIbS+fm7EKA==
   dependencies:
     accepts "~1.3.4"
     base64id "2.0.0"
     cookie "~0.4.1"
     debug "~4.1.0"
     engine.io-parser "~2.2.0"
-    ws "~7.5.10"
+    ws "~7.5.14"
 
 enquirer@^2.3.5:
   version "2.3.6"
@@ -6664,15 +6664,10 @@ write-file-atomic@^4.0.2:
     imurmurhash "^0.1.4"
     signal-exit "^3.0.7"
 
-ws@7.5.14:
+ws@7.5.14, ws@~7.5.10, ws@~7.5.14:
   version "7.5.14"
   resolved "https://registry.yarnpkg.com/ws/-/ws-7.5.14.tgz#b98527f7f986756dc9507b293e3be8ac2309c356"
   integrity sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==
-
-ws@~7.5.10:
-  version "7.5.13"
-  resolved "https://registry.yarnpkg.com/ws/-/ws-7.5.13.tgz#12aa507eaca76c295c278b1aebf4698ab2c1845f"
-  integrity sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==
 
 xdg-basedir@^4.0.0:
   version "4.0.0"
