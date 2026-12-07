@@ -1,8 +1,10 @@
 package com.todorant
 
+import android.app.UiModeManager
 import android.content.Intent
 import android.graphics.Color as AndroidColor
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -73,6 +75,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.todorant.data.AppState
+import com.todorant.data.ColorMode
 import com.todorant.data.Db
 import com.todorant.data.Session
 import com.todorant.data.Settings
@@ -135,6 +138,16 @@ class MainActivity : ComponentActivity() {
                 val style = if (Settings.isDark) SystemBarStyle.dark(AndroidColor.TRANSPARENT)
                 else SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
                 enableEdgeToEdge(style, style)
+            }
+            // Android 12+ remembers the app's own night mode, so the next launch screen matches the in-app color mode too
+            LaunchedEffect(Settings.colorMode) {
+                if (Build.VERSION.SDK_INT >= 31) getSystemService(UiModeManager::class.java).setApplicationNightMode(
+                    when (Settings.colorMode) {
+                        ColorMode.auto -> UiModeManager.MODE_NIGHT_AUTO
+                        ColorMode.dark -> UiModeManager.MODE_NIGHT_YES
+                        ColorMode.light -> UiModeManager.MODE_NIGHT_NO
+                    }
+                )
             }
             TodorantTheme { Root(pendingIntent) { pendingIntent = null } }
         }

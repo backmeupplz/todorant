@@ -1,0 +1,1 @@
+Nytt i inställningarna: Textstorlek, för att göra allt mindre eller större. Startskärmen är nu mörk i mörkt läge i stället för att blända med en ljus logga.

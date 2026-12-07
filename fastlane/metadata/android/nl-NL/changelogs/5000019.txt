@@ -1,0 +1,1 @@
+Nieuw in Instellingen: Tekstgrootte, om alles kleiner of groter te maken. Het opstartscherm blijft in de donkere modus nu donker in plaats van te verblinden met een fel logo.

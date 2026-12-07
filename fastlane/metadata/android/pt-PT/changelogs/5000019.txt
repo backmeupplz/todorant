@@ -1,0 +1,1 @@
+Novo nas Definições: Tamanho do texto, para tornar tudo mais pequeno ou maior. O ecrã de arranque fica agora escuro no modo escuro em vez de encandear com um logótipo claro.

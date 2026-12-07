@@ -1,0 +1,1 @@
+Novità nelle impostazioni: Dimensione testo, per rendere tutto più piccolo o più grande. La schermata di avvio ora resta scura in modalità scura invece di abbagliare con un logo luminoso.

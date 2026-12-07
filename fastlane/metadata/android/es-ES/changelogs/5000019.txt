@@ -1,0 +1,1 @@
+Nuevo en Ajustes: Tamaño del texto, para hacerlo todo más pequeño o más grande. La pantalla de inicio ahora se queda oscura en modo oscuro en lugar de deslumbrar con un logo brillante.

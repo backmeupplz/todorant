@@ -1,0 +1,1 @@
+Novo nos Ajustes: Tamanho do texto, para deixar tudo menor ou maior. A tela de abertura agora fica escura no modo escuro em vez de ofuscar com um logo claro.

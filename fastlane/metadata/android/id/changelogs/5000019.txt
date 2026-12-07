@@ -1,0 +1,1 @@
+Baru di Pengaturan: Ukuran teks, untuk membuat semuanya lebih kecil atau lebih besar. Layar pembuka kini tetap gelap di mode gelap, bukan menyilaukan dengan logo terang.

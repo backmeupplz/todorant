@@ -1,0 +1,1 @@
+Ayarlarda yeni: Metin boyutu ile her şeyi küçültebilir veya büyütebilirsiniz. Açılış ekranı artık karanlık modda parlak bir logoyla göz kamaştırmak yerine karanlık kalıyor.

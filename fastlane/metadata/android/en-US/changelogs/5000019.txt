@@ -1,0 +1,1 @@
+New in Settings: Text size, to make everything smaller or larger. The launch screen now stays dark in dark mode instead of flashing a bright logo.

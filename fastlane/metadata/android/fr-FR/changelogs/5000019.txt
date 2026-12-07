@@ -1,0 +1,1 @@
+Nouveau dans les réglages : Taille du texte, pour tout afficher plus petit ou plus grand. L’écran de démarrage reste désormais sombre en mode sombre au lieu d’éblouir avec un logo lumineux.

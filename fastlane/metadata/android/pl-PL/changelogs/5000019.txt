@@ -1,0 +1,1 @@
+Nowość w ustawieniach: Rozmiar tekstu, by wszystko było mniejsze lub większe. Ekran startowy w trybie ciemnym jest teraz ciemny i nie oślepia jasnym logo.

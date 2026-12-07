@@ -1,0 +1,1 @@
+Neu in den Einstellungen: Textgröße, um alles kleiner oder größer zu machen. Der Startbildschirm bleibt im dunklen Modus jetzt dunkel, statt mit einem hellen Logo zu blenden.

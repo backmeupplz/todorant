@@ -62,8 +62,6 @@ struct RootView: View {
     @State private var width: CGFloat = 0
     private var nav: Nav { Nav.shared }
     private var layoutDirection: LayoutDirection { I18n.rtl ? .rightToLeft : .leftToRight }
-    /// Settings → Text size for system-styled text; an environment transform keeps the view tree (and navigation) when it changes
-    private func textSize(_ size: DynamicTypeSize?) -> (inout DynamicTypeSize) -> Void { { if let size { $0 = size } } }
 
     private var sizeClass: UserInterfaceSizeClass? {
         #if DEBUG || QA
@@ -126,12 +124,12 @@ struct RootView: View {
                 .modifier(DialogHost())
                 .preferredColorScheme(colorScheme)
                 .environment(\.layoutDirection, layoutDirection)
-                .transformEnvironment(\.dynamicTypeSize, transform: textSize(Fonts.dynamicTypeSize))
+                .transformEnvironment(\.dynamicTypeSize, transform: Fonts.dynamicType(Settings.textSize))
         }
         .tint(Colors.primary)
         // The in-app language can differ from the system one, so the layout direction follows it, not the system
         .environment(\.layoutDirection, layoutDirection)
-        .transformEnvironment(\.dynamicTypeSize, transform: textSize(Fonts.dynamicTypeSize))
+        .transformEnvironment(\.dynamicTypeSize, transform: Fonts.dynamicType(Settings.textSize))
         .preferredColorScheme(colorScheme)
         .onAppear { Settings.systemDark = systemScheme == .dark; Onboarding.restore() }
         .onChange(of: systemScheme) { _, s in Settings.systemDark = s == .dark }
