@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch window before Compose draws: Colors.background, so starting up doesn't flash white in dark mode -->
+    <style name="Theme.Todorant" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launchBackground</item>
+    </style>
+    <color name="launchBackground">#FCFCFE</color>
+</resources>

@@ -178,9 +178,9 @@ struct Placeholder: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text(emoji).font(.system(size: 32)).padding(.bottom, 12)
+            Text(emoji).font(Fonts.text(32)).padding(.bottom, 12)
             if let title {
-                Text(title).font(.system(size: 28, weight: .bold)).foregroundStyle(Colors.text.opacity(0.9))
+                Text(title).font(Fonts.text(28, .bold)).foregroundStyle(Colors.text.opacity(0.9))
                     .multilineTextAlignment(.center).padding(.bottom, 16)
             }
             Text(text).font(Fonts.text()).foregroundStyle(Colors.text.opacity(0.8)).multilineTextAlignment(.center)
@@ -199,7 +199,7 @@ struct PrimaryButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text(text).font(.system(size: 16, weight: .medium)).foregroundStyle(.white).multilineTextAlignment(.center)
+            Text(text).font(Fonts.text(16, .medium)).foregroundStyle(.white).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity).padding(.vertical, 14).padding(.horizontal, 16)
                 .background(enabled ? color : .gray, in: RoundedRectangle(cornerRadius: 10))
         }

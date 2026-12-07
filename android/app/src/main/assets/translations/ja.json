@@ -166,6 +166,7 @@
   "changeColor": "色を変更",
   "changeColorToDefault": "色をリセット",
   "colorMode": "カラーモード",
+  "textSize": "文字サイズ",
   "dark": "ダーク",
   "light": "ライト",
   "loadingData": "データを読み込んでいます...",

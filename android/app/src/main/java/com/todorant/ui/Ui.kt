@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -28,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -60,6 +62,9 @@ suspend fun <T> io(block: () -> T) = withContext(Dispatchers.IO) { block() }
 
 /** Alerts, action sheets and toasts — Alert.alert / ActionSheet / Toast from the RN app */
 object Ui {
+    /** Native (time picker) dialogs follow the in-app color mode, not the activity theme that follows the system */
+    val dialogTheme get() = if (Settings.isDark) android.R.style.Theme_Material_Dialog_Alert else android.R.style.Theme_Material_Light_Dialog_Alert
+
     val dialogs = mutableStateListOf<DialogSpec>()
 
     fun launch(block: suspend CoroutineScope.() -> Unit) = App.scope.launch(Dispatchers.Main, block = block)
@@ -129,11 +134,14 @@ object Ui {
 fun DialogHost() {
     val spec = Ui.dialogs.firstOrNull() ?: return
     fun close(action: () -> Unit) { Ui.dialogs.remove(spec); action() }
+    // Dialogs and sheets are windows of their own, which reset LocalDensity: bring Settings → Text size along
+    val density = LocalDensity.current
+    @Composable fun scaled(content: @Composable () -> Unit) = CompositionLocalProvider(LocalDensity provides density, content = content)
     if (spec.sheet) {
         ModalBottomSheet(
             onDismissRequest = { Ui.dialogs.remove(spec) }, containerColor = Colors.cardBackground,
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        ) {
+        ) { scaled {
             // Scrolls: the language list is taller than small phones
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 8.dp)) {
                 spec.title?.let { Text(it, color = Colors.placeholder, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) }
@@ -144,14 +152,14 @@ fun DialogHost() {
                     )
                 }
             }
-        }
+        } }
         return
     }
     AlertDialog(
         onDismissRequest = { if (spec.cancelable) Ui.dialogs.remove(spec) },
         containerColor = Colors.cardBackground,
-        title = spec.title?.let { { Text(it, color = Colors.text) } },
-        text = spec.message?.let { { Text(it, color = Colors.text, modifier = Modifier.verticalScroll(rememberScrollState())) } },
+        title = spec.title?.let { { scaled { Text(it, color = Colors.text) } } },
+        text = spec.message?.let { { scaled { Text(it, color = Colors.text, modifier = Modifier.verticalScroll(rememberScrollState())) } } },
         confirmButton = {
             val buttons = @Composable {
                 spec.buttons.forEachIndexed { i, (label, action) ->
@@ -160,10 +168,12 @@ fun DialogHost() {
                     }
                 }
             }
-            if (spec.buttons.size <= 2) buttons()
-            else {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                    buttons()
+            scaled {
+                if (spec.buttons.size <= 2) buttons()
+                else {
+                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                        buttons()
+                    }
                 }
             }
         },

@@ -39,7 +39,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/Theme.Todorant">
         <meta-data
             android:name="com.google.android.actions"
             android:resource="@xml/actions" />

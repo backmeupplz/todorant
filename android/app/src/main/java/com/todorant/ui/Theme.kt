@@ -4,7 +4,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.font.DeviceFontFamilyName
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -105,5 +108,9 @@ fun TodorantTheme(content: @Composable () -> Unit) {
         primary = Colors.primary, background = Colors.background, surface = Colors.background,
         onBackground = Colors.text, onSurface = Colors.text, surfaceContainerHigh = Colors.cardBackground,
     )
-    MaterialTheme(colorScheme = colors, content = content)
+    // Settings → Text size scales every sp on top of the system font size
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * Settings.textSize / 100f)) {
+        MaterialTheme(colorScheme = colors, content = content)
+    }
 }

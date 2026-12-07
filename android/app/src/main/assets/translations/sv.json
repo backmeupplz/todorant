@@ -166,6 +166,7 @@
   "changeColor": "Ändra färg",
   "changeColorToDefault": "Återställ färg",
   "colorMode": "Färgläge",
+  "textSize": "Textstorlek",
   "dark": "Mörkt",
   "light": "Ljust",
   "loadingData": "Läser in din data...",

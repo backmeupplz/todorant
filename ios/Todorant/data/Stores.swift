@@ -189,6 +189,9 @@ enum Settings {
     static var badgeIconCurrentCount: Bool { get { Prefs.bool("badgeIconCurrentCount", false) } set { Prefs.shared.set("badgeIconCurrentCount", newValue) } }
     static var planningReminderTime: String? { get { Prefs.string("planningReminderTime") } set { Prefs.shared.set("planningReminderTime", newValue) } }
     static var swipeActions: Bool { get { Prefs.bool("swipeActions", true) } set { Prefs.shared.set("swipeActions", newValue) } }
+    /// Percent of the default font sizes, one of [textSizes]
+    static var textSize: Int { get { Prefs.int("textSize", 100) } set { Prefs.shared.set("textSize", newValue) } }
+    static let textSizes = [80, 90, 100, 110, 120]
     /// "auto" or a language code picked by the user
     static var languageSelect: String? { get { Prefs.string("languageSelect") } set { Prefs.shared.set("languageSelect", newValue) } }
 

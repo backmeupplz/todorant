@@ -450,7 +450,7 @@ private struct SaveRow: View {
         let addAllowed = !Onboarding.active || step == .BreakdownTodoAction
         HStack(spacing: 10) {
             Button(action: onSave) {
-                Text(t(isEdit ? "saveTodo" : plural ? "addTodoPlural" : "addTodoSingular")).font(.system(size: 16)).foregroundStyle(.white)
+                Text(t(isEdit ? "saveTodo" : plural ? "addTodoPlural" : "addTodoSingular")).font(Fonts.text(16)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(enabled ? Colors.primary : .gray, in: RoundedRectangle(cornerRadius: 10))
             }
@@ -496,9 +496,9 @@ private struct CollapsedTodo: View {
             if let delete { IconBtn(name: "delete_outline_28-iOS", color: Colors.destruct, label: t("delete"), action: delete) }
             VStack(alignment: .leading, spacing: 2) {
                 Text((vm.frog ? "🐸 " : "") + (vm.time.map { "\($0) " } ?? "") + (vm.text.isEmpty ? t("todo.create.placeholder") : vm.text))
-                    .font(.system(size: FONT_SIZE, weight: .medium)).foregroundStyle(Colors.text).lineLimit(1)
+                    .font(Fonts.text(FONT_SIZE, .medium)).foregroundStyle(Colors.text).lineLimit(1)
                 if let m = vm.monthAndYear {
-                    Text("\(m)\((vm.date ?? "").isEmpty ? "" : "-\(vm.date!)")").font(.system(size: 13)).foregroundStyle(Colors.placeholder)
+                    Text("\(m)\((vm.date ?? "").isEmpty ? "" : "-\(vm.date!)")").font(Fonts.text(13)).foregroundStyle(Colors.placeholder)
                 }
             }
             .padding(.horizontal, 8)
@@ -524,7 +524,7 @@ private struct FormRow: View {
         HStack(spacing: 4) {
             Button(action: action) {
                 HStack {
-                    Text(text).font(.system(size: FONT_SIZE)).foregroundStyle(color).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(text).font(Fonts.text(FONT_SIZE)).foregroundStyle(color).frame(maxWidth: .infinity, alignment: .leading)
                     if onClear == nil { TIcon(name: "chevron_right_outline_28", size: 24, color: chevronColor) }
                 }
                 .contentShape(Rectangle())
@@ -545,7 +545,7 @@ private struct SwitchRow: View {
     let onChange: (Bool) -> Void
 
     var body: some View {
-        Toggle(isOn: Binding(get: { value }, set: onChange)) { Text(name).font(.system(size: FONT_SIZE)).foregroundStyle(Colors.text) }
+        Toggle(isOn: Binding(get: { value }, set: onChange)) { Text(name).font(Fonts.text(FONT_SIZE)).foregroundStyle(Colors.text) }
             .tint(Colors.primary)
             .padding(.vertical, verticalSpacing)
     }
@@ -679,7 +679,7 @@ private struct TimeRow: View {
     var body: some View {
         if let time = vm.time, let (h, m) = parseTime(time) {
             HStack {
-                Text(t("addTodoTime")).font(.system(size: FONT_SIZE)).foregroundStyle(Colors.text)
+                Text(t("addTodoTime")).font(Fonts.text(FONT_SIZE)).foregroundStyle(Colors.text)
                 Spacer()
                 DatePicker("", selection: Binding(get: { calendar.date(bySettingHour: h, minute: m, second: 0, of: Date())! }, set: { d in
                     let c = calendar.dateComponents([.hour, .minute], from: d)
@@ -709,7 +709,7 @@ private struct TextRow: View {
         let locked = vm.editedTodo?.encrypted == true && Session.encryptionKey == nil
         HStack(spacing: 0) {
             TextField(t("todo.create.text"), text: $vm.text, axis: tutorial ? .horizontal : .vertical)
-                .font(.system(size: FONT_SIZE)).foregroundStyle(Colors.text)
+                .font(Fonts.text(FONT_SIZE)).foregroundStyle(Colors.text)
                 .focused(focused, equals: vm.key)
                 .disabled(locked)
                 .submitLabel(tutorial ? .done : .return)

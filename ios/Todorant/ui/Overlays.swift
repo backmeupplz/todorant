@@ -68,7 +68,7 @@ private struct DayCompleteOverlay: View {
             Text(t("missionPassed")).foregroundStyle(Color(red: 153 / 255, green: 126 / 255, blue: 40 / 255))
             Text(t("respect")).foregroundStyle(.white)
         }
-        .font(.system(size: 40)).multilineTextAlignment(.center)
+        .font(Fonts.text(40)).multilineTextAlignment(.center)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black.opacity(0.7))
         .opacity(opacity)

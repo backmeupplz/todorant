@@ -137,7 +137,7 @@ private struct TagTitle: View {
     let tag: Tag?
     let color: Color?
     var body: some View {
-        Text("#\(tag?.tag ?? "")").font(.system(size: 32)).foregroundStyle(color ?? tag?.color.flatMap { $0.isEmpty ? nil : hex($0) } ?? Colors.link)
+        Text("#\(tag?.tag ?? "")").font(Fonts.text(32)).foregroundStyle(color ?? tag?.color.flatMap { $0.isEmpty ? nil : hex($0) } ?? Colors.link)
             .multilineTextAlignment(.center).frame(maxWidth: .infinity)
     }
 }

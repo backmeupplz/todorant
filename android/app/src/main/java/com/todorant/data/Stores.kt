@@ -156,12 +156,15 @@ object Settings {
     var badgeIconCurrentCount by boolPref("badgeIconCurrentCount", false)
     var planningReminderTime by optStringPref("planningReminderTime")
     var swipeActions by boolPref("swipeActions", true)
+    /** Percent of the system font size, one of [textSizes] */
+    var textSize by intPref("textSize", 100)
     /** "auto" or a language code picked by the user */
     var languageSelect by optStringPref("languageSelect")
 
     /** Updated by the activity from the system configuration */
     var systemDark by mutableStateOf(false)
     val isDark get() = if (colorMode == ColorMode.auto) systemDark else colorMode == ColorMode.dark
+    val textSizes = listOf(80, 90, 100, 110, 120)
 
     val firstDayOfWeekSafe get() = firstDayOfWeek ?: if (language == "en") 0 else 1
     val startTimeOfDaySafe get() = startTimeOfDay ?: "00:00"

@@ -44,7 +44,7 @@ struct MonthCalendar: View {
             .buttonStyle(.plain).foregroundStyle(Colors.text).padding(.vertical, 8)
             HStack(spacing: 0) {
                 ForEach(0..<7, id: \.self) { i in
-                    Text(symbols[(firstDay + i) % 7]).font(.system(size: 12)).foregroundStyle(Colors.text.opacity(0.6)).frame(maxWidth: .infinity)
+                    Text(symbols[(firstDay + i) % 7]).font(Fonts.text(12)).foregroundStyle(Colors.text.opacity(0.6)).frame(maxWidth: .infinity)
                 }
             }
             // Always six weeks, padded with the neighbouring months' (dimmed, still tappable) days:

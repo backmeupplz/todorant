@@ -230,7 +230,7 @@ private fun LoginLogoutButtons() {
 private fun TimePickerRow(title: String, value: String, pickerValue: LocalTime, showClear: Boolean, onClear: () -> Unit, onSet: (String) -> Unit) {
     val context = LocalContext.current
     TableItem(onClick = {
-        TimePickerDialog(context, { _, h, m -> onSet(LocalTime.of(h, m).hhmm()) }, pickerValue.hour, pickerValue.minute, true).show()
+        TimePickerDialog(context, Ui.dialogTheme, { _, h, m -> onSet(LocalTime.of(h, m).hhmm()) }, pickerValue.hour, pickerValue.minute, true).show()
     }) {
         TableText(t(title), Modifier.weight(1f))
         TableText(value)
@@ -317,6 +317,9 @@ private fun LanguageAndColorMode() {
     val modes = listOf(ColorMode.auto to "languageAuto", ColorMode.dark to "dark", ColorMode.light to "light")
     ValueRow(t("colorMode"), t(modes.first { it.first == Settings.colorMode }.second)) {
         Ui.actionSheet(null, modes.map { t(it.second) }) { Settings.colorMode = modes[it].first }
+    }
+    ValueRow(t("textSize"), "${Settings.textSize}%") {
+        Ui.actionSheet(null, Settings.textSizes.map { "$it%" }) { Settings.textSize = Settings.textSizes[it] }
     }
 }
 

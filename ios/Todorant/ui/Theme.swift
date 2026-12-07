@@ -72,10 +72,13 @@ enum Colors {
     static func forRank(_ rankIndex: Int) -> [Color] { rankIndex >= 0 ? colorSchemes[rankIndex % colorSchemes.count] : colorSchemes.last! }
 }
 
-/// The RN app's fonts are SF Pro, the system font here
+/// The RN app's fonts are SF Pro, the system font here. Text sizes follow Settings → Text size, icons don't
 enum Fonts {
-    static func rounded(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font { .system(size: size, weight: weight, design: .rounded) }
-    static func text(_ size: CGFloat = 17) -> Font { .system(size: size) }
+    static var scale: CGFloat { CGFloat(Settings.textSize) / 100 }
+    /// Text without a font of its own is Dynamic Type: the nearest size to the setting (body 14/15/17/19/21 pt), the system one at 100%
+    static var dynamicTypeSize: DynamicTypeSize? { [80: .xSmall, 90: .small, 110: .xLarge, 120: .xxLarge][Settings.textSize] }
+    static func rounded(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font { .system(size: size * scale, weight: weight, design: .rounded) }
+    static func text(_ size: CGFloat = 17, _ weight: Font.Weight = .regular) -> Font { .system(size: size * scale, weight: weight) }
     static func icons(_ size: CGFloat) -> Font { .custom("icomoon", fixedSize: size) }
 }
 

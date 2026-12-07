@@ -166,6 +166,7 @@
   "changeColor": "색상 변경",
   "changeColorToDefault": "색상 초기화",
   "colorMode": "색상 모드",
+  "textSize": "글자 크기",
   "dark": "다크",
   "light": "라이트",
   "loadingData": "데이터를 불러오는 중...",

@@ -360,6 +360,9 @@ private struct LanguageAndColorMode: View {
         Picker(selection: Binding(get: { Settings.colorMode }, set: { Settings.colorMode = $0 })) {
             ForEach(modes, id: \.0) { Text(t($0.1)).tag($0.0) }
         } label: { TableText(t("colorMode")) }
+        Picker(selection: Binding(get: { Settings.textSize }, set: { Settings.textSize = $0 })) {
+            ForEach(Settings.textSizes, id: \.self) { Text("\($0)%").tag($0) }
+        } label: { TableText(t("textSize")) }
     }
 }
 

@@ -695,7 +695,7 @@ private fun TodoForm(vm: TodoVM, delete: (() -> Unit)?, showCross: Boolean) {
             ) {
                 val initial = parseTime(vm.time) ?: LocalTime.now()
                 // The RN app set the time to "now" even when the picker was cancelled
-                TimePickerDialog(context, { _, h, m ->
+                TimePickerDialog(context, Ui.dialogTheme, { _, h, m ->
                     vm.time = LocalTime.of(h, m).hhmm()
                     if (vm.monthAndYear == null) vm.setDatePickerValue(LocalDate.now())
                 }, initial.hour, initial.minute, android.text.format.DateFormat.is24HourFormat(context)).show()

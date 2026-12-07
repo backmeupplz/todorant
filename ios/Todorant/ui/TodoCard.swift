@@ -80,9 +80,9 @@ private struct TodoCardText: View {
         let parts = linkify(todo.text)
         let tagColors = Tags.colorMap()
         let text = NSMutableAttributedString()
-        let font = UIFont.systemFont(ofSize: 17)
+        let font = UIFont.systemFont(ofSize: 17 * Fonts.scale)
         let style = NSMutableParagraphStyle()
-        style.minimumLineHeight = 22
+        style.minimumLineHeight = 22 * Fonts.scale
         func add(_ s: String, _ color: UIColor, link: String? = nil) {
             var attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color, .paragraphStyle: style]
             if let link { attributes[.link] = link }
@@ -184,7 +184,7 @@ private struct TodoCardActions: View {
                 if todo.skipped { Image(systemName: "arrow.right") }
                 if todo.repetitive { Image(systemName: "repeat").accessibilityLabel(t("breakdownMessage.title")) }
             }
-            .font(.system(size: 12)).foregroundStyle(.gray)
+            .font(Fonts.text(12)).foregroundStyle(.gray)
             Spacer()
             HStack(spacing: 0) {
                 IconBtn(name: "delete_outline_28-iOS", color: Colors.destruct, disabled: locked, label: t("delete")) { Todos.delete(todo) }
