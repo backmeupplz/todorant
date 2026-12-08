@@ -29,4 +29,8 @@
 .more-row { color: var(--orange); }
 .sheet-footer .add-slot { flex: none; width: 48px; padding: 0; display: grid; place-items: center; }
 .breakdown-original { margin: 8px 16px 4px; border-radius: 12px; background: var(--hover); }
-.breakdown-original .todo-row { border: 0; }
+.breakdown-original .todo-row { border: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; padding-right: 8px; }
+/* The copy button sits beside the text, not on a line of its own */
+.breakdown-original .todo-row > * { flex-basis: 100%; }
+.breakdown-original .todo-row > :not(.actions, .bubbles, .from) { flex: 1; min-width: 0; }
+.breakdown-original .todo-row > .actions { flex: none; margin: 0; }
