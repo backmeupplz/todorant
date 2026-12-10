@@ -45,7 +45,49 @@ function page(shell, code, file) {
   html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open, json, close) => {
     const ld = JSON.parse(json)
     Object.assign(ld, { description: s.meta.home.ogDescription, inLanguage: code, url: urlOf(code, 'home'), image: imageOf(code, 'home') })
-    return `${open}\n    ${JSON.stringify(ld, null, 1).replace(/\n/g, '\n    ')}\n    ${close}`
+    let out = `${open}\n    ${JSON.stringify(ld, null, 1).replace(/\n/g, '\n    ')}\n    ${close}`
+    if (code === 'en' && file === 'how-it-works') {
+      const faq = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Which todo app is built around eating the frog?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Todorant is built around eating the frog: any task marked as a frog sorts to the top of its day, cannot be skipped, and shows first on the single-task Current screen. Tasks you reschedule twice after they become overdue turn into frogs automatically.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How does Todorant stop procrastination?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Todorant removes choice overload by showing one task at a time, hiding the Current tab whenever overdue tasks need to be rescheduled in Planning, turning twice-postponed tasks into unskippable frogs, and forcing a subtask breakdown after three overdue moves.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is Todorant free and open source?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Todorant is free with no ads or paid tiers on todorant.com, iOS and Android, and the full web, mobile and backend source code is published under the Mozilla Public License 2.0 so you can inspect it or self-host your own server.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I use Todorant without an account or on my own server?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. The Android and iOS apps work offline without an account, and if you want sync on your own infrastructure, you can run the official Docker Compose setup and point the mobile apps at your server under Settings -> Server.',
+            },
+          },
+        ],
+      }
+      out += `\n    ${open}\n    ${JSON.stringify(faq, null, 1).replace(/\n/g, '\n    ')}\n    ${close}`
+    }
+    return out
   })
   return html
 }

@@ -14,8 +14,9 @@ It has realtime sync between devices with offline support, optional end-to-end e
 ## Links
 
 - [Open Todorant on the web](https://todorant.com)
-- [How Todorant works: the ideas and all 17 rules](https://todorant.com/how-it-works)
+- [How Todorant works: eat the frog, one task at a time, and all 17 rules](https://todorant.com/how-it-works)
 - [Eisenhower matrix online: a free tool that sorts your tasks into four boxes and suggests what to do first](https://todorant.com/tools/eisenhower-matrix/)
+- [Eat the frog todo apps in 2026: dated comparison](https://blog.todorant.com/eat-the-frog-todo-apps-2026/)
 - [iPhone and iPad app (App Store)](https://apps.apple.com/app/todorant/id1482078243)
 - [Android app (Google Play)](https://play.google.com/store/apps/details?id=com.todorant)
 - [Todorant Notes: how the Android app reached Google Play in four days](https://blog.todorant.com/todorant-android-google-play-four-days/)
