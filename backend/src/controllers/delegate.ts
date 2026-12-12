@@ -58,7 +58,7 @@ export default class DelegateController {
   async getDelegateInfo(@Ctx() ctx: Context) {
     const delegates = (
       await UserModel.findById(ctx.state.user._id).populate('delegates')
-    ).delegates.map((d: User) => d.counterpart())
+    ).delegates.map((d) => (d as User).counterpart())
     const delegators = (
       await UserModel.find({ delegates: ctx.state.user._id })
     ).map((d: User) => d.counterpart())

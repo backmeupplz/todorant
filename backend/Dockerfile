@@ -8,8 +8,6 @@
 # If a dependency with a native addon is ever added, drop --platform from prod-deps.
 FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS deps
 WORKDIR /app
-# mongodb-memory-server (tests only) would download a MongoDB binary on install
-ENV MONGOMS_DISABLE_POSTINSTALL=1
 COPY package.json yarn.lock ./
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked yarn install --frozen-lockfile --ignore-engines --network-timeout 600000
 
@@ -21,7 +19,6 @@ RUN yarn build-ts
 # Independent of deps, so both installs run in parallel
 FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS prod-deps
 WORKDIR /app
-ENV MONGOMS_DISABLE_POSTINSTALL=1
 COPY package.json yarn.lock ./
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked yarn install --frozen-lockfile --ignore-engines --production --network-timeout 600000
 

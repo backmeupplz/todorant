@@ -2,7 +2,6 @@ import '@/sockets'
 import * as randToken from 'rand-token'
 import * as request from 'supertest'
 import { AddressInfo } from 'net'
-import { MongoMemoryServer } from 'mongodb-memory-server'
 import { Server } from 'http'
 import { UserModel } from '@/models/user'
 import { apiVersion } from '@/sockets/apiVersion'
@@ -12,6 +11,7 @@ import { omit } from 'lodash'
 import { runMongo, stopMongo } from '@/models/index'
 import { sign } from '@/helpers/jwt'
 import { socketServer } from '@/sockets/io'
+import { testMongoUri } from '@/__tests__/testMongo'
 
 // socket.io 2.5.1 pins it as its own dependency (and ships no typings for it)
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -33,8 +33,7 @@ describe('v1 user push and delegate privacy', () => {
   const clients: Client[] = []
 
   beforeAll(async () => {
-    const mongoServer = new MongoMemoryServer()
-    await runMongo(await mongoServer.getUri())
+    await runMongo(testMongoUri())
     await new Promise<void>((res) =>
       socketServer.listen(0, '127.0.0.1', () => res())
     )

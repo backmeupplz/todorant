@@ -1,5 +1,4 @@
 import { DocumentType, Ref } from '@typegoose/typegoose'
-import { FilterQuery } from 'mongoose'
 import { Hero, HeroModel, getOrCreateHero } from '@/models/hero'
 import { Settings, User, UserModel, storedInviteToken } from '@/models/user'
 import { Tag, TagModel, createWMDBTag, updateWMDBTag } from '@/models/tag'
@@ -25,7 +24,7 @@ async function getUpdatedOrCreatedItems(
   model: typeof TodoModel | typeof TagModel,
   delegator = false
 ) {
-  const query = {} as FilterQuery<typeof model>
+  const query: Record<string, unknown> = {}
   if (delegator) {
     query.$or = [{ delegator: userId }, { user: userId }]
   } else {

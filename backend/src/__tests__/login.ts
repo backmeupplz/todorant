@@ -1,5 +1,4 @@
 import * as request from 'supertest'
-import { MongoMemoryServer } from 'mongodb-memory-server'
 import { QrLoginModel } from '@/models/QrLoginModel'
 import { Server } from 'http'
 import { User, UserModel, getOrCreateUser } from '@/models/user'
@@ -21,6 +20,7 @@ import { app } from '@/app'
 import { createHash } from 'crypto'
 import { runMongo, stopMongo } from '@/models/index'
 import { telegramLoginRequests } from '@/controllers/login'
+import { testMongoUri } from '@/__tests__/testMongo'
 import { v4 as uuid } from 'uuid'
 import MockAdapter from 'axios-mock-adapter'
 import axios from 'axios'
@@ -30,8 +30,7 @@ describe('Login endpoint', () => {
   let server: Server
 
   beforeAll(async () => {
-    const mongoServer = new MongoMemoryServer()
-    await runMongo(await mongoServer.getUri())
+    await runMongo(testMongoUri())
     server = await startKoa(app)
   })
 

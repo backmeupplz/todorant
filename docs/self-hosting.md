@@ -118,11 +118,11 @@ Running the backup daily from cron and keeping copies on another machine is a go
 
 ## Running without Docker
 
-**Backend**: Node 16 and MongoDB.
+**Backend**: Node 22 (20.19 at least) and MongoDB 4.4 or newer.
 
 ```sh
 cd backend
-MONGOMS_DISABLE_POSTINSTALL=1 yarn install --frozen-lockfile --ignore-engines
+yarn install --frozen-lockfile --ignore-engines
 yarn build-ts
 MONGO=mongodb://localhost:27017/todorant JWT=your-secret node dist/server.js
 ```

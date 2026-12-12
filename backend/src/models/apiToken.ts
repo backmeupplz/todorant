@@ -18,7 +18,7 @@ const LAST_USED_EVERY = 10 * 60 * 1000
  */
 export class ApiToken {
   @prop({ required: true, ref: User, index: true })
-  user: Ref<User>
+  user: Ref<User, mongoose.Types.ObjectId>
   @prop({ required: true })
   name: string
   /** sha256 of the token (hex): tokens are 256 random bits, so no salt or slow hash is needed */

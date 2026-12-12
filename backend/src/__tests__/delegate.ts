@@ -1,6 +1,5 @@
 import * as randToken from 'rand-token'
 import * as request from 'supertest'
-import { MongoMemoryServer } from 'mongodb-memory-server'
 import { Server } from 'http'
 import { TodoModel } from '@/models/todo'
 import { UserModel } from '@/models/user'
@@ -14,6 +13,7 @@ import {
 } from '@/__tests__/testUtils'
 import { runMongo, stopMongo } from '@/models/index'
 import { sign } from '@/helpers/jwt'
+import { testMongoUri } from '@/__tests__/testMongo'
 import MockAdapter from 'axios-mock-adapter'
 import axios from 'axios'
 
@@ -25,8 +25,7 @@ describe('Testing delegate controller', () => {
   let todo
 
   beforeAll(async () => {
-    const mongoServer = new MongoMemoryServer()
-    await runMongo(await mongoServer.getUri())
+    await runMongo(testMongoUri())
     server = await startKoa(app)
   })
 
@@ -97,7 +96,7 @@ describe('Testing delegate controller', () => {
     // Accounts from before invites have no token
     const tokenless = await UserModel.create({ name: 'Old', token: 'old' })
     await UserModel.collection.updateOne(
-      { _id: tokenless._id },
+      { _id: tokenless._id } as Record<string, unknown>,
       { $unset: { delegateInviteToken: 1 } }
     )
     for (const body of [{}, { token: null }]) {

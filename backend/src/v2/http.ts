@@ -222,7 +222,7 @@ v2.patch('/me', auth, (ctx) =>
 async function touched(...users: unknown[]) {
   const now = new Date()
   await UserModel.collection.updateMany(
-    { _id: { $in: users } },
+    { _id: { $in: users } } as Record<string, unknown>,
     { $set: { delegatesUpdatedAt: now } }
   )
   // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -258,7 +258,7 @@ v2.delete('/delegation/delegates/:id', auth, async (ctx) => {
   const other = new ObjectId(ctx.params.id)
   const { modifiedCount } = await UserModel.collection.updateOne(
     { _id: uid(ctx) },
-    { $pull: { delegates: other } }
+    { $pull: { delegates: other } } as Record<string, unknown>
   )
   if (modifiedCount) await touched(uid(ctx), other)
   ctx.status = 204
@@ -268,7 +268,7 @@ v2.delete('/delegation/delegators/:id', auth, async (ctx) => {
   const other = new ObjectId(ctx.params.id)
   const { modifiedCount } = await UserModel.collection.updateOne(
     { _id: other },
-    { $pull: { delegates: uid(ctx) } }
+    { $pull: { delegates: uid(ctx) } } as Record<string, unknown>
   )
   if (modifiedCount) await touched(uid(ctx), other)
   ctx.status = 204

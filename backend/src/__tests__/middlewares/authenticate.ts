@@ -1,4 +1,3 @@
-import { MongoMemoryServer } from 'mongodb-memory-server'
 import { Server } from 'http'
 import { UserModel } from '@/models/user'
 import { app } from '@/app'
@@ -6,13 +5,13 @@ import { authenticate } from '@/middlewares/authenticate'
 import { dropMongo, startKoa, stopServer } from '@/__tests__/testUtils'
 import { runMongo, stopMongo } from '@/models/index'
 import { sign } from '@/helpers/jwt'
+import { testMongoUri } from '@/__tests__/testMongo'
 
 describe('Authenticate', () => {
   let server: Server
 
   beforeAll(async () => {
-    const mongoServer = new MongoMemoryServer()
-    await runMongo(await mongoServer.getUri())
+    await runMongo(testMongoUri())
     server = await startKoa(app)
   })
 

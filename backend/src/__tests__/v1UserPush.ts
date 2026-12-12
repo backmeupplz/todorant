@@ -1,7 +1,6 @@
 import '@/sockets'
 import * as randToken from 'rand-token'
 import { AddressInfo } from 'net'
-import { MongoMemoryServer } from 'mongodb-memory-server'
 import { Types } from 'mongoose'
 import { UserModel } from '@/models/user'
 import { apiVersion } from '@/sockets/apiVersion'
@@ -10,6 +9,7 @@ import { dropMongo } from '@/__tests__/testUtils'
 import { runMongo, stopMongo } from '@/models/index'
 import { sign } from '@/helpers/jwt'
 import { socketServer } from '@/sockets/io'
+import { testMongoUri } from '@/__tests__/testMongo'
 
 // socket.io 2.5.1 pins it as its own dependency (and ships no typings for it)
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -27,8 +27,7 @@ describe('v1 user push', () => {
   let client: Client | undefined
 
   beforeAll(async () => {
-    const mongoServer = new MongoMemoryServer()
-    await runMongo(await mongoServer.getUri())
+    await runMongo(testMongoUri())
     await new Promise<void>((res) =>
       socketServer.listen(0, '127.0.0.1', () => res())
     )
@@ -93,7 +92,9 @@ describe('v1 user push', () => {
 
     expect(pushed.name).toBe('Renamed')
     expect(pushed.delegateInviteToken).toBe(user.delegateInviteToken)
-    const stored = await UserModel.collection.findOne({ _id: user._id })
+    const stored = await UserModel.collection.findOne({
+      _id: user._id,
+    } as Record<string, unknown>)
     expect(stored.name).toBe('Renamed')
     expect(stored.delegateInviteToken).toBe(user.delegateInviteToken)
   })
@@ -109,8 +110,12 @@ describe('v1 user push', () => {
       })
       expect(pushed.delegateInviteToken).toBe(user.delegateInviteToken)
       expect(
-        (await UserModel.collection.findOne({ _id: user._id }))
-          .delegateInviteToken
+        (
+          await UserModel.collection.findOne({ _id: user._id } as Record<
+            string,
+            unknown
+          >)
+        ).delegateInviteToken
       ).toBe(user.delegateInviteToken)
     }
   })

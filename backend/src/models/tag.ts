@@ -1,4 +1,3 @@
-import { Document } from 'mongoose'
 import {
   DocumentType,
   Ref,
@@ -132,7 +131,7 @@ export async function createWMDBTag(
   ).save()
   pushBackTags.push({
     ...tagFromSql,
-    ...(newTag as Document & { _doc: any })._doc,
+    ...newTag._doc,
   })
 }
 

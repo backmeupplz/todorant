@@ -1,4 +1,3 @@
-import { Document } from 'mongoose'
 import { Ref, getModelForClass } from '@typegoose/typegoose'
 import { Todo } from '@/models/todo/Todo'
 import { User, sanitizeDelegation } from '@/models/user'
@@ -50,7 +49,7 @@ export async function createWMDBTodo(
   ).save()
   pushBackTodos.push({
     ...todoFromSql,
-    ...(mongoTodo as Document & { _doc: any })._doc,
+    ...mongoTodo._doc,
   })
 }
 

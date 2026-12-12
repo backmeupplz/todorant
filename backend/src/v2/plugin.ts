@@ -40,12 +40,7 @@ export function v2Sync(
     if (collection === 'todo' && doc.delegator) publish(doc.delegator, message)
   })
 
-  for (const op of [
-    'updateOne',
-    'updateMany',
-    'findOneAndUpdate',
-    'update',
-  ] as const) {
+  for (const op of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
     schema.pre(op, function (this: mongoose.Query<unknown, unknown>) {
       const update = this.getUpdate() as Record<string, any>
       if (!update) return

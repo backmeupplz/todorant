@@ -379,7 +379,7 @@ export async function push(userId: string, ops: Op[], origin?: WebSocket) {
       },
       { upsert: true, returnDocument: 'after' }
     )
-    acks.push({ c: 'hero', u: now, fix: { points: result.value?.points } })
+    acks.push({ c: 'hero', u: now, fix: { points: result?.points } })
   }
   const name = of('user')
     .map((o) => o.set?.name)

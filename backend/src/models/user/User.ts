@@ -1,4 +1,5 @@
 import * as randToken from 'rand-token'
+import { Document } from 'mongoose'
 import { Ref, prop } from '@typegoose/typegoose'
 import { omit } from 'lodash'
 
@@ -70,9 +71,11 @@ export class User {
   // null). ensureIndexes builds this same index in production
   @prop({
     index: { unique: true, partialFilterExpression: inviteTokenIndexFilter },
-    // No document for an upsert's insert defaults: that's a new account too
-    default: function (this: { isNew?: boolean } | null) {
-      return !this || this.isNew ? randToken.generate(16) : undefined
+    // An upsert's insert defaults run on the Query (no document): that's a new account too
+    default: function (this: unknown) {
+      return this instanceof Document && !this.isNew
+        ? undefined
+        : randToken.generate(16)
     },
   })
   delegateInviteToken?: string

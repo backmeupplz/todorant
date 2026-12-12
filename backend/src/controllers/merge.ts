@@ -38,7 +38,7 @@ export default class MergeController {
         await todo.save()
       }
       // Remove existing user
-      await existingUser.remove()
+      await existingUser.deleteOne()
     }
     // Save it
     await originalUser.save()
@@ -76,7 +76,7 @@ export default class MergeController {
       // Change created at
       originalUser.createdAt = existingUser.createdAt
       // Remove existing user
-      await existingUser.remove()
+      await existingUser.deleteOne()
     }
     // Save it
     await originalUser.save()
@@ -115,7 +115,7 @@ export default class MergeController {
         await todo.save()
       }
       // Remove existing user
-      await existingUser.remove()
+      await existingUser.deleteOne()
     }
     // Save it
     await originalUser.save()

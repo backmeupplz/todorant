@@ -15,7 +15,7 @@ Everything else is optional: each integration (Telegram bots, Facebook sign-in, 
 ## Tests
 
 ```sh
-TEST_MONGO=mongodb://localhost:27017 JWT=test yarn jest --forceExit
+TEST_MONGO=mongodb://localhost:27017 JWT=test yarn test
 ```
 
 ## Deploys

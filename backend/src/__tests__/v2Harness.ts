@@ -3,7 +3,6 @@ import * as WebSocket from 'ws'
 import * as randToken from 'rand-token'
 import * as request from 'supertest'
 import { AddressInfo } from 'net'
-import { MongoMemoryServer } from 'mongodb-memory-server'
 import { ObjectId } from 'mongodb'
 import { Server } from 'http'
 import { UserModel } from '@/models/user'
@@ -14,6 +13,7 @@ import { ensureIndexes } from '@/v2/indexes'
 import { generateKeyPairSync } from 'crypto'
 import { runMongo, stopMongo } from '@/models/index'
 import { sign } from '@/helpers/jwt'
+import { testMongoUri } from '@/__tests__/testMongo'
 import MockAdapter from 'axios-mock-adapter'
 import axios from 'axios'
 
@@ -95,8 +95,7 @@ export const axiosMock = new MockAdapter(axios)
 /** The server, database and two users every v2 test file starts from */
 export function setupV2() {
   beforeAll(async () => {
-    const mongo = new MongoMemoryServer()
-    await runMongo(await mongo.getUri())
+    await runMongo(testMongoUri())
     server = await startKoa(app)
     attachWebSocket(server)
   })

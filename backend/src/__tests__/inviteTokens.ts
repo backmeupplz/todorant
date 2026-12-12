@@ -1,4 +1,3 @@
-import { MongoMemoryServer } from 'mongodb-memory-server'
 import { ObjectId } from 'mongodb'
 import { UserModel } from '@/models/user'
 import {
@@ -8,14 +7,14 @@ import {
 } from '@/v2/indexes'
 import { dropMongo } from '@/__tests__/testUtils'
 import { runMongo, stopMongo } from '@/models/index'
+import { testMongoUri } from '@/__tests__/testMongo'
 
 // Connecting and building the indexes can outlast jest's 5 s on a busy CI runner, as in v2Harness
 jest.setTimeout(60000)
 
 describe('Delegate invite tokens', () => {
   beforeAll(async () => {
-    const mongoServer = new MongoMemoryServer()
-    await runMongo(await mongoServer.getUri())
+    await runMongo(testMongoUri())
     // Wait for mongoose's own index build so dropping it below can't race it
     await UserModel.init()
   })

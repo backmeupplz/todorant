@@ -19,7 +19,6 @@ jobs:
       run:
         working-directory: backend
     env:
-      MONGOMS_DISABLE_POSTINSTALL: 1
       JWT: test
       # Production's MongoDB version
       MONGO_VERSION: 8.0.34
@@ -119,5 +118,6 @@ jobs:
             kill -0 $mongod 2>/dev/null || { cat "$RUNNER_TEMP/mongod.log"; exit 1; }
             sleep 0.1
           done
-          TEST_MONGO=mongodb://127.0.0.1:$port yarn -s jest --forceExit & jest=$!
+          # Driver 7 loads `os` with a dynamic import(), which jest's CommonJS sandbox only runs with VM modules on
+          NODE_OPTIONS=--experimental-vm-modules TEST_MONGO=mongodb://127.0.0.1:$port yarn -s jest --forceExit & jest=$!
           for job in $prettier $eslint $tsc $jest; do wait $job || exit 1; done

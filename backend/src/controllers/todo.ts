@@ -741,18 +741,29 @@ function monthAndYearPlus(monthAndYear: string, numberOfMonths: number) {
 }
 
 export async function addEpicPoints(user: User, tags: string[]) {
-  const epics = (await TagModel.find({ user: user, deleted: false, tag: tags }))
+  const epics = (
+    await TagModel.find({
+      user: user._id,
+      deleted: false,
+      tag: { $in: tags },
+    })
+  )
     .filter((tag) => tag.epic)
     .filter((epic) => epic.epicPoints < epic.epicGoal)
     .map((epic) => epic.tag)
   // epicPoints !== null
   await TagModel.updateMany(
-    { user: user, tag: epics, deleted: false, epicPoints: { $ne: null } },
+    {
+      user: user._id,
+      tag: { $in: epics },
+      deleted: false,
+      epicPoints: { $ne: null },
+    },
     { $inc: { epicPoints: 1 } }
   )
   // epicPoints === null
   await TagModel.updateMany(
-    { user: user, tag: epics, deleted: false, epicPoints: null },
+    { user: user._id, tag: { $in: epics }, deleted: false, epicPoints: null },
     { epicPoints: 1 }
   )
 }
