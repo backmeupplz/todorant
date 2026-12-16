@@ -16,6 +16,7 @@ import { User, UserModel } from '@/models/user'
 import { _d } from '@/helpers/encryption'
 import { authenticate } from '@/middlewares/authenticate'
 import { errors } from '@/helpers/errors'
+import { first } from '@/helpers/first'
 import { fixOrder } from '@/helpers/fixOrder'
 import { getPoints } from '@/controllers/hero'
 import { getStateBody } from '@/controllers/state'
@@ -35,7 +36,7 @@ export default class TodoController {
       ctx.request.body = ctx.request.body.todos
     }
     // Check the password
-    const password = ctx.headers.password
+    const password = first(ctx.headers.password)
     if (password) {
       const todos = await TodoModel.find({
         user: ctx.state.user._id,
@@ -190,7 +191,7 @@ export default class TodoController {
     } else {
       todo.repetitive = repetitive
     }
-    const timenow = ctx.query.time
+    const timenow = first(ctx.query.time)
     const startTimeOfDay = ctx.state.user.settings.startTimeOfDay
     if (
       isTodoOld(todo, today, timenow, startTimeOfDay) &&
@@ -242,10 +243,11 @@ export default class TodoController {
       requestSync(todo.delegator.toString())
     }
     // Check incomplete frogs
+    const queryDate = first(ctx.query.date)
     const incompleteFrogs = await TodoModel.find({
       user: ctx.state.user._id,
-      monthAndYear: ctx.query.date ? ctx.query.date.substr(0, 7) : undefined,
-      date: ctx.query.date ? ctx.query.date.substr(8) : undefined,
+      monthAndYear: queryDate ? queryDate.substr(0, 7) : undefined,
+      date: queryDate ? queryDate.substr(8) : undefined,
       completed: false,
       frog: true,
       deleted: false,
@@ -285,10 +287,11 @@ export default class TodoController {
       requestSync(todo.delegator.toString())
     }
     // Check incomplete frogs
+    const queryDate = first(ctx.query.date)
     const incompleteFrogs = await TodoModel.find({
       user: ctx.state.user._id,
-      monthAndYear: ctx.query.date ? ctx.query.date.substr(0, 7) : undefined,
-      date: ctx.query.date ? ctx.query.date.substr(8) : undefined,
+      monthAndYear: queryDate ? queryDate.substr(0, 7) : undefined,
+      date: queryDate ? queryDate.substr(8) : undefined,
       completed: false,
       frog: true,
       deleted: false,
@@ -423,7 +426,7 @@ export default class TodoController {
   @Flow(authenticate)
   async getCurrent(@Ctx() ctx: Context) {
     // Parameters
-    const date = ctx.query.date
+    const date = first(ctx.query.date)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       ctx.throw(403, errors.invalidFormat)
     }
@@ -441,15 +444,13 @@ export default class TodoController {
       }
     )
     // Decrypt if we can
+    const passwordToDecrypt = first(ctx.headers['password-to-decrypt'])
     if (
       !!incompleteTodos.length &&
       incompleteTodos[0].encrypted &&
-      !!ctx.headers['password-to-decrypt']
+      !!passwordToDecrypt
     ) {
-      const decryptedText = _d(
-        incompleteTodos[0].text,
-        ctx.headers['password-to-decrypt']
-      )
+      const decryptedText = _d(incompleteTodos[0].text, passwordToDecrypt)
       if (decryptedText) {
         incompleteTodos[0].text = decryptedText
       }
@@ -470,9 +471,9 @@ export default class TodoController {
   async get(@Ctx() ctx: Context) {
     // Parameters
     const completed = ctx.query.completed === 'true'
-    const hash = decodeURI(ctx.query.hash || '')
-    const queryString = decodeURI(ctx.query.queryString || '')
-    const password = ctx.headers.password
+    const hash = decodeURI(first(ctx.query.hash) || '')
+    const queryString = decodeURI(first(ctx.query.queryString) || '')
+    const password = first(ctx.headers.password)
     // Find todos
     let todos = await getTodos(
       ctx.state.user,
@@ -497,7 +498,7 @@ export default class TodoController {
         )
       }
     } else {
-      const monthAndYear = ctx.request.query.today.substr(0, 7)
+      const monthAndYear = first(ctx.request.query.today).substr(0, 7)
       const monthAndYearMinusOne = monthAndYearPlus(monthAndYear, -1)
       const monthAndYearPlusOne = monthAndYearPlus(monthAndYear, 1)
       todos = todos.filter((todo) =>

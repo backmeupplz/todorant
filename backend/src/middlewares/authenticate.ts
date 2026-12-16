@@ -2,6 +2,7 @@ import { Context } from 'koa'
 import { DocumentType } from '@typegoose/typegoose'
 import { User, UserModel } from '@/models/user'
 import { errors } from '@/helpers/errors'
+import { first } from '@/helpers/first'
 import { isApiToken, userOfApiToken } from '@/models/apiToken'
 import { report } from '@/helpers/report'
 import { verify } from '@/helpers/jwt'
@@ -11,7 +12,7 @@ export async function authenticate(
   next: (...unknown) => Promise<unknown>
 ) {
   try {
-    const token = ctx.headers.token
+    const token = first(ctx.headers.token)
     if (!token) {
       return ctx.throw(403, errors.noTokenProvided)
     }

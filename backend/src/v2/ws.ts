@@ -1,6 +1,7 @@
 import * as WebSocket from 'ws'
 import { PROTOCOL, authenticate, socketTokenOf, spend } from '@/v2/auth'
 import { Server } from 'http'
+import { Socket } from 'net'
 import { hashApiToken, isApiToken } from '@/models/apiToken'
 import { invalid } from '@/v2/schema'
 import { pull, push } from '@/v2/sync'
@@ -39,6 +40,8 @@ export function attachWebSocket(server: Server) {
     if (!userId) return socket.end('HTTP/1.1 401 Unauthorized\r\n\r\n')
     if (socketsOf(userId) >= MAX_SOCKETS || !spend(userId, 1))
       return socket.end('HTTP/1.1 429 Too Many Requests\r\n\r\n')
+    // An http.Server always upgrades a net.Socket; @types/node only promises a Duplex
+    if (!(socket instanceof Socket)) return socket.destroy()
     wss.handleUpgrade(request, socket, head, (ws) => {
       register(userId, ws)
       if (isApiToken(token)) registerToken(hashApiToken(token), ws)

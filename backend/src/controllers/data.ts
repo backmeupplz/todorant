@@ -4,6 +4,7 @@ import { _d } from '@/helpers/encryption'
 import { admins } from '@/helpers/telegram/admins'
 import { authenticate } from '@/middlewares/authenticate'
 import { bot, report } from '@/helpers/report'
+import { first } from '@/helpers/first'
 import { getTodos } from '@/controllers/todo'
 import { path } from 'temp'
 import { unlinkSync, writeFileSync } from 'fs'
@@ -34,7 +35,7 @@ export default class DataController {
   @Get('/')
   @Flow(authenticate)
   async get(@Ctx() ctx: Context) {
-    const password = ctx.headers.password
+    const password = first(ctx.headers.password)
     const incompleteTodos = await getTodos(ctx.state.user, false, '')
     const completeTodos = await getTodos(ctx.state.user, true, '')
     const allTodos = [...completeTodos, ...incompleteTodos]

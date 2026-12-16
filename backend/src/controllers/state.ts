@@ -2,6 +2,7 @@ import { Context } from 'koa'
 import { Controller, Ctx, Flow, Get } from 'koa-ts-controllers'
 import { authenticate } from '@/middlewares/authenticate'
 import { errors } from '@/helpers/errors'
+import { first } from '@/helpers/first'
 import { getTodos } from '@/controllers/todo'
 import { isTodoOld } from '@/helpers/isTodoOld'
 import { pick } from 'lodash'
@@ -17,8 +18,8 @@ export default class StateController {
 
 export async function getStateBody(ctx: Context) {
   // Parameters
-  const date = ctx.query.date
-  const time = ctx.query.time
+  const date = first(ctx.query.date)
+  const time = first(ctx.query.time)
   const startTimeOfDay = ctx.state.user.settings.startTimeOfDay
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     ctx.throw(403, errors.invalidFormat)

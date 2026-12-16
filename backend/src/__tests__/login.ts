@@ -1,4 +1,5 @@
 import * as request from 'supertest'
+import { Message } from 'telegraf/typings/telegram-types'
 import { QrLoginModel } from '@/models/QrLoginModel'
 import { Server } from 'http'
 import { User, UserModel, getOrCreateUser } from '@/models/user'
@@ -267,7 +268,7 @@ describe('Login endpoint', () => {
     const qrUuid = uuid()
     await new QrLoginModel({ uuid: qrUuid }).save()
     const tgChat = {
-      type: 'private',
+      type: 'private' as const,
       first_name: 'Default',
       last_name: 'Name',
     }
@@ -281,6 +282,7 @@ describe('Login endpoint', () => {
     })
     botSendMessageSpy.mockImplementation((id: number, text) => {
       return new Promise((resolve) => {
+        // telegraf 3.40 types Message as every kind of message at once, so a text message needs the cast
         return resolve({
           message_id: id,
           date: 3141529,
@@ -289,7 +291,7 @@ describe('Login endpoint', () => {
             ...tgChat,
           },
           text,
-        })
+        } as Message)
       })
     })
     const response = await request(server).post('/login/telegram_mobile').send({

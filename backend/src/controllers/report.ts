@@ -7,6 +7,7 @@ import { TodoModel } from '@/models/todo'
 import { User } from '@/models/user'
 import { _d } from '@/helpers/encryption'
 import { authenticate } from '@/middlewares/authenticate'
+import { first } from '@/helpers/first'
 
 @Controller('/report')
 export default class ReportController {
@@ -45,10 +46,10 @@ export default class ReportController {
 
 async function getReport(ctx: Context) {
   const user = ctx.state.user as DocumentType<User>
-  const hash = ctx.query.hash
-  const startDate = ctx.query.startDate || undefined
-  const endDate = ctx.query.endDate || undefined
-  const password = ctx.headers.password
+  const hash = first(ctx.query.hash)
+  const startDate = first(ctx.query.startDate) || undefined
+  const endDate = first(ctx.query.endDate) || undefined
+  const password = first(ctx.headers.password)
   let todos = await TodoModel.find({
     user: user._id,
     completed: true,
