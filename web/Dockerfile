@@ -7,7 +7,7 @@ COPY . .
 # vite doesn't type check, so tsc does. nginx's workers can only serve world-readable files, whatever the checkout's umask was
 RUN npx tsc -p . && npm run build && chmod -R a+rX dist
 
-FROM nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
+FROM nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=755 docker-entrypoint.sh /docker-entrypoint.d/40-todorant.sh
 COPY --from=build /web/dist /usr/share/nginx/html
