@@ -1,0 +1,38 @@
+# PR check for web/: builds the web image (type check, vite build, base image pulls) without pushing it,
+# so web PRs, Renovate's base image digest bumps included, get a status. docker.yml publishes it from main.
+name: Web
+on:
+  pull_request:
+    paths: [web/**, .forgejo/workflows/web.yml]
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    # The build runs on the runner's Docker-in-Docker, whose client certificate (secrets DIND_*) outsiders' PRs don't get
+    if: contains(fromJSON('["backmeupplz","renovate","claude","radiant"]'), github.event.pull_request.user.login)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DOCKER_HOST: tcp://172.31.250.2:2376
+      DOCKER_TLS_VERIFY: '1'
+      DOCKER_CERT_PATH: /tmp/dind-certs
+    steps:
+      - name: Write Docker-in-Docker client certificate
+        env:
+          DIND_CA: ${{ secrets.DIND_CA }}
+          DIND_CERT: ${{ secrets.DIND_CERT }}
+          DIND_KEY: ${{ secrets.DIND_KEY }}
+        run: |
+          mkdir -p "$DOCKER_CERT_PATH" && cd "$DOCKER_CERT_PATH"
+          printf '%s\n' "$DIND_CA" > ca.pem
+          printf '%s\n' "$DIND_CERT" > cert.pem
+          (umask 077 && printf '%s\n' "$DIND_KEY" > key.pem)
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: web
+      # The daemon's own BuildKit keeps its layer cache between runs (a fresh buildx builder spent ~2.5 min
+      # booting and pulling main's cache). Only the cache is kept: no image, nothing pushed.
+      - run: docker build --platform linux/amd64 --output type=cacheonly web

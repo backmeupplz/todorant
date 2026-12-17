@@ -4,8 +4,8 @@ WORKDIR /web
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# nginx's workers can only serve world-readable files, whatever the checkout's umask was
-RUN npm run build && chmod -R a+rX dist
+# vite doesn't type check, so tsc does. nginx's workers can only serve world-readable files, whatever the checkout's umask was
+RUN npx tsc -p . && npm run build && chmod -R a+rX dist
 
 FROM nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
 COPY nginx.conf /etc/nginx/conf.d/default.conf
