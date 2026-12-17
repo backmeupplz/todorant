@@ -63,7 +63,7 @@ jobs:
         with:
           registry: ghcr.io
           username: backmeupplz
-          password: ${{ secrets.GH_MIRROR_TOKEN }} # GitHub token with write:packages
+          password: ${{ secrets.GHCR_TOKEN }} # classic GitHub token with only write:packages
       - id: meta
         uses: docker/metadata-action@v5
         with:

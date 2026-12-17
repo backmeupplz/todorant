@@ -11,8 +11,8 @@
 # Run by hand (Actions → Release → Run workflow): dry-run builds everything and publishes nothing,
 # testflight-only uploads the iPhone build without submitting it, full is what a published release does.
 # Secrets: ANDROID_UPLOAD_KEYSTORE_BASE64, ANDROID_UPLOAD_PROPERTIES, PLAY_SERVICE_ACCOUNT_JSON, ASC_KEY_P8 (the .p8 key),
-# GITLAB_TOKEN (write_repository on the fdroiddata fork), GH_MIRROR_TOKEN (GitHub token with repo scope, for the GitHub
-# release). A step whose secret is missing is skipped with a warning.
+# GITLAB_TOKEN (write_repository on the fdroiddata fork), GH_MIRROR_TOKEN (fine-grained GitHub token,
+# Contents read/write on the mirror, for the GitHub release). A step whose secret is missing is skipped with a warning.
 # .github/scripts is shared with ABS+ and Mesh+: keep it identical there; this repo's values are the env below.
 name: Release
 on:
