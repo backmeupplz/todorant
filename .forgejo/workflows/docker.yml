@@ -7,10 +7,16 @@ on:
     tags: ['v*']
     paths: [backend/**, web/**, .forgejo/workflows/docker.yml]
   workflow_dispatch:
+    inputs:
+      no_cache:
+        description: Rebuild without the builder's cache (e.g. to pick up new Debian security fixes)
+        type: boolean
+        default: false
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    # Needs no Docker and never runs for a pull request: the home runners first
+    runs-on: linux-fast
     outputs:
       # Tags and manual runs build both
       images: ${{ steps.filter.outputs.changes || '["backend","web"]' }}
@@ -35,10 +41,11 @@ jobs:
     concurrency:
       group: docker-${{ matrix.image }}-${{ github.ref }}
       cancel-in-progress: true
+    # Stays on Hetzner: the home runners (linux-fast) give jobs no Docker daemon. Jobs have none of their own
+    # here either: the builds run on the runner's Docker-in-Docker, which only accepts TLS clients holding its
+    # client certificate (repo secrets DIND_*)
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # Jobs have no Docker daemon of their own: the builds run on the runner's Docker-in-Docker,
-    # which only accepts TLS clients holding its client certificate (repo secrets DIND_*)
     env:
       DOCKER_HOST: tcp://172.31.250.2:2376
       DOCKER_TLS_VERIFY: '1'
@@ -58,7 +65,14 @@ jobs:
       # No setup-qemu-action: every heavy RUN executes on the build platform (--platform=$BUILDPLATFORM).
       # The only emulated steps are in backend's final stage (`apt-get upgrade` for Debian security fixes,
       # `rm` of npm); the runner's binfmt sidecar registers qemu for them.
+      # One named builder stays up on the runner's Docker-in-Docker across runs (shared with agentboard's docker.yml),
+      # so base images, unchanged layers and the yarn cache mount stay there: a lockfile change reinstalls from
+      # packages already downloaded, and no job boots a new BuildKit (~40 s) or imports and exports a cache.
+      # To reset it: docker rm -f buildx_buildkit_release-builder0 && docker volume rm buildx_buildkit_release-builder0_state
       - uses: docker/setup-buildx-action@v3
+        with:
+          name: release-builder
+          cleanup: false
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -83,5 +97,4 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha,scope=${{ matrix.image }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+          no-cache: ${{ format('{0}', inputs.no_cache) == 'true' }}  # a bool or the string 'true', depending on the runner

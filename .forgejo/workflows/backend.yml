@@ -110,7 +110,8 @@ jobs:
           ulimit -n 8192 || ulimit -n "$(ulimit -Hn)"
           "$MONGOD" --dbpath "$(mktemp -d "$RUNNER_TEMP/mongo.XXXXXX")" --bind_ip 127.0.0.1 --port $port --quiet > "$RUNNER_TEMP/mongod.log" 2>&1 &
           mongod=$!
-          trap 'kill $mongod' EXIT
+          # Every background job, mongod included: a failed check doesn't wait for jest to run out against a stopped mongod
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
           yarn -s prettier --check src & prettier=$!
           yarn -s eslint --max-warnings 0 --ext ts src & eslint=$!
           yarn -s tsc --skipLibCheck --noEmit & tsc=$!

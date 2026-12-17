@@ -469,7 +469,11 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args[:1] == ["render"] and len(args) == 3:
         s = spec(args[1])
-        sets = [render(s, args[2])] + [render(s, os.path.join(args[2], x), x) for x in s["localized"]]
+        from concurrent.futures import ProcessPoolExecutor
+        # one process per locale's set (each render is single-threaded, ~180 MB), at most 8 at once
+        with ProcessPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
+            outs, locales = [args[2]] + [os.path.join(args[2], x) for x in s["localized"]], [None, *s["localized"]]
+            sets = list(pool.map(render, [s] * len(outs), outs, locales))
         print("\n".join(f for files in sets for fs in files.values() for f in fs))
     elif args[:1] == ["sync"]:
         sync("--dry-run" in args)
