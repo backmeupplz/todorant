@@ -129,4 +129,4 @@ Pushes to `main` deploy on their own once the checks pass: the backend to backen
 
 ## License
 
-Todorant is open source under the [Mozilla Public License 2.0](LICENSE). Questions, ideas and bug reports are welcome in [issues](https://github.com/backmeupplz/todorant/issues) or at n@borodutch.com.
+Todorant is open source under the [MIT License](LICENSE). Questions, ideas and bug reports are welcome in [issues](https://github.com/backmeupplz/todorant/issues) or at n@borodutch.com.
