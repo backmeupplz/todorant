@@ -293,7 +293,7 @@ export default class LoginController {
         id,
         user.telegramLanguage === 'ru'
           ? 'Кто-то пытается зайти через ваш Телеграм в Тудурант. Не нажимайте "Разрешить", если это не вы!'
-          : 'Somebody wants to login to your account on Todorant. Do no press "Allow" if it wasn\'t you!',
+          : 'Somebody wants to log in to your account on Todorant. Do not press "Allow" if it wasn\'t you!',
         {
           reply_markup: m.inlineKeyboard([
             m.callbackButton(

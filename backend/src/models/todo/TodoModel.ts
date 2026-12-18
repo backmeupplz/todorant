@@ -36,7 +36,7 @@ export async function createWMDBTodo(
   // If no client id nor server id
   if (!query.$or.length) {
     throw new Error(
-      'Server id or client id of todo was not specified. Please, try to re-login into your account.'
+      'Server id or client id of todo was not specified. Please try to log in to your account again.'
     )
   }
   const todoExist = !!(await TodoModel.findOne(query))

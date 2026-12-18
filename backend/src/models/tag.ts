@@ -118,7 +118,7 @@ export async function createWMDBTag(
   // If no client id nor server id
   if (!query.$or.length) {
     throw new Error(
-      'Server id or client id of tag was not specified. Please, try to re-login into your account.'
+      'Server id or client id of tag was not specified. Please try to log in to your account again.'
     )
   }
   const inMongo = await TagModel.findOne(query)
@@ -154,7 +154,7 @@ export async function updateWMDBTag(
   // If no client id nor server id
   if (!query.$or.length) {
     throw new Error(
-      'Server id or client id of tag was not specified. Please, try to re-login into your account.'
+      'Server id or client id of tag was not specified. Please try to log in to your account again.'
     )
   }
   const inMongo = await TagModel.findOne(query)

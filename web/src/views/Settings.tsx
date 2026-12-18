@@ -334,7 +334,7 @@ function Welcome({ close }: { close: () => void }) {
   )
 }
 
-/** The session token as a QR code that the mobile apps scan to log in ("Login with QR") */
+/** The session token as a QR code that the mobile apps scan to log in ("Log in with QR") */
 function Devices() {
   const token = session.value?.token
   return (

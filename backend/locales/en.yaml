@@ -9,9 +9,9 @@ help: |
   /timezone — set up timezone like <code>/timezone -8</code>
   /current — see the current task
   /zen — turn on zen mode
-  /login — login to todorant.com
+  /login — log in to todorant.com
   /language — change language
-  /qr — generate a QR code to login on mobile
+  /qr — generate a QR code to log in on mobile
 
   Find the commands examples at the end of this message. Cheers!
 
@@ -27,7 +27,7 @@ help: |
   /timezone 0
 language: 'Please, select the language.'
 language_selected: '@todorant_bot now speaks English.'
-login: 'Please, login to todorant.com using the button below.'
+login: 'Please log in to todorant.com using the button below.'
 zen_on: 'Welcome to the zen mode! Anything you send me will be handled as if you had <code>/todo</code> command prepended. So do not bother sending <code>/todo Clean fridge</code> or <code>/todo 2020 Watch all of the House MD</code>, just do <code>Clean fridge</code> and <code>2020 Watch all of the House MD</code>. Use /zen to turn this mode off.'
 zen_off: You turned off zen mode.
 timezone_help: |

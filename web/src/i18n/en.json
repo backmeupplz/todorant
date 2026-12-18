@@ -16,8 +16,8 @@
   "qr": {
     "code": "QR code",
     "description": {
-      "app_login": "Use this QR code to login on mobile devices. This picture is a password, do not share it with anyone!",
-      "web_login": "Login in the Todorant mobile app, then go to the Settings, then tap the \"Add devices\" button under the \"Account\" section, then scan this QR code to allow login to Todorant here. Remember: this QR code is only valid for 10 minutes!"
+      "app_login": "Use this QR code to log in on mobile devices. This picture is a password, do not share it with anyone!",
+      "web_login": "Log in to the Todorant mobile app, then go to the Settings, then tap the \"Add devices\" button under the \"Account\" section, then scan this QR code to allow login to Todorant here. Remember: this QR code is only valid for 10 minutes!"
     }
   },
   "breakdown": {
@@ -35,7 +35,7 @@
   },
   "loginMobile": {
     "telegram": {
-      "headline": "Please login with Telegram by entering your Telegram ID in a field below and hitting the \"Login\" button. You can get your Telegram ID by sending <code>/id</code> to the <a href=\"https://t.me/todorant_bot\" target=\"_blank\">@todorant_bot</a>. Or you can just send <code>/qr</code> to <a href=\"https://t.me/todorant_bot\" target=\"_blank\">@todorant_bot</a> and scan it in the QR login section!",
+      "headline": "Please log in with Telegram by entering your Telegram ID in a field below and hitting the \"Login\" button. You can get your Telegram ID by sending <code>/id</code> to the <a href=\"https://t.me/todorant_bot\" target=\"_blank\">@todorant_bot</a>. Or you can just send <code>/qr</code> to <a href=\"https://t.me/todorant_bot\" target=\"_blank\">@todorant_bot</a> and scan it in the QR login section!",
       "id": "123456789",
       "idHint": "Telegram ID",
       "loginButton": "Login",
@@ -76,8 +76,8 @@
       ]
     },
     "signIn": "Sign in",
-    "facebook": "Login with Facebook",
-    "google": "Login with Google",
+    "facebook": "Log in with Facebook",
+    "google": "Log in with Google",
     "privacy": "Privacy policy",
     "feedback": {
       "title": "What do the users say?",
@@ -130,11 +130,11 @@
       ]
     },
     "act": "Act!",
-    "apple": "Login with Apple",
+    "apple": "Log in with Apple",
     "crossplatform": {
       "title": "Truly cross-platform"
     },
-    "mobile": "Login with mobile app"
+    "mobile": "Log in with mobile app"
   },
   "menu": {
     "darkMode": {
@@ -161,7 +161,7 @@
     },
     "invalidForm": "Please, fill in the required fields",
     "report": "Could not load report",
-    "appleFirefox": "Unfortunately, there is <a href=\"https://bugzilla.mozilla.org/show_bug.cgi?id=1628361\">a bug</a> with Apple sign-in on Firefox. Until it is resolved, please, use other web browsers to login with Apple — and then merge it with other social accounts on Todorant. Sorry for the inconvenience.",
+    "appleFirefox": "Unfortunately, there is <a href=\"https://bugzilla.mozilla.org/show_bug.cgi?id=1628361\">a bug</a> with Apple sign-in on Firefox. Until it is resolved, please, use other web browsers to log in with Apple — and then merge it with other social accounts on Todorant. Sorry for the inconvenience.",
     "delegate": {
       "invalidToken": "Invite link is no longer valid"
     },
@@ -370,7 +370,7 @@
     "epicForeword": "Select the number of tasks that has to be completed with this hashtag. This will turn the hashtag into an epic. The epic progress will be displayed on the Current page."
   },
   "success": "Success!",
-  "notLogginedBody": "Please, login at ",
+  "notLogginedBody": "Please log in at ",
   "settingsActions": {
     "swipeActions": "Swipe actions"
   },
@@ -526,9 +526,9 @@
     "languageSelect": "Language",
     "level": "Level",
     "light": "Light",
-    "loginTelegram": "Login with Telegram",
+    "loginTelegram": "Log in with Telegram",
     "logout": "Logout",
-    "logoutText": "Would you like to logout?",
+    "logoutText": "Would you like to log out?",
     "nameLabel": "Name",
     "newTodosGoOnTop": "New todos go on top",
     "noTodosExistText": "Go on — create a few todos by clicking the plus button below!",

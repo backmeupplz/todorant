@@ -4,7 +4,7 @@ export function sendLogin(ctx: Context) {
   return ctx.reply(
     ctx.dbuser && ctx.i18n
       ? ctx.i18n.t('login')
-      : `Please, login to todorant.com with the button below first and then come back.
+      : `Please log in to todorant.com with the button below first and then come back.
 
 Пожалуйста, зайдите на todorant.com при помощи кнопки ниже, а потом возвращайтесь.`,
     {

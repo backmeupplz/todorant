@@ -103,7 +103,7 @@ fun LoginScreen(wall: Boolean) {
                 if (!custom) PasswordLogin(state)
                 if (BuildConfig.DEBUG) {
                     SettingsField(debugToken, { debugToken = it }, "Enter token here")
-                    PrimaryButton("Login with token", color = Color(0xFF483D8B), enabled = !state.loading) {
+                    PrimaryButton("Log in with token", color = Color(0xFF483D8B), enabled = !state.loading) {
                         state.login { Rest.loginToken(debugToken.trim()) }
                     }
                 }

@@ -1,0 +1,1 @@
+Uygulamanın İngilizce sürümündeki yazım ve ifade hatalarını düzelttik.

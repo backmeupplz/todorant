@@ -119,7 +119,7 @@ struct LoginScreen: View {
                 if !custom { PasswordLogin(state: state) }
                 #if DEBUG
                 TextField("Enter token here", text: $debugToken).textFieldStyle(.roundedBorder).autocorrectionDisabled().textInputAutocapitalization(.never)
-                PrimaryButton(text: "Login with token", color: Color(UIColor(rgb: 0x483D8B)), enabled: !state.loading) {
+                PrimaryButton(text: "Log in with token", color: Color(UIColor(rgb: 0x483D8B)), enabled: !state.loading) {
                     state.login { try await Rest.loginToken(debugToken.trimmingCharacters(in: .whitespacesAndNewlines)) }
                 }
                 #endif
