@@ -72,7 +72,7 @@ function page(shell, code, file) {
             name: 'Is Todorant free and open source?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Todorant is free with no ads or paid tiers on todorant.com, iOS and Android, and the full web, mobile and backend source code is published under the Mozilla Public License 2.0 so you can inspect it or self-host your own server.',
+              text: 'Yes. Todorant is free with no ads or paid tiers on todorant.com, iOS and Android, and the full web, mobile and backend source code is published under the MIT License so you can inspect it or self-host your own server.',
             },
           },
           {

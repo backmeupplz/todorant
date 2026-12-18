@@ -175,7 +175,7 @@ CurrentVersionCode: 7
 # metadata/com.todorant.yml on the fork's com.todorant branch, 2026-10-16
 TODORANT = """Categories:
   - Task
-License: MPL-2.0
+License: MIT
 AuthorName: borodutch
 WebSite: https://todorant.com
 SourceCode: https://github.com/backmeupplz/todorant

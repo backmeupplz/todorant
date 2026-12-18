@@ -48,7 +48,7 @@ Compared as of November 2026, from each app's own site:
 - **Sunsama** is a closed-source daily planner, paid after a 14-day trial, that pulls tasks from your calendar and other tools and walks you through planning each day. Todorant also asks you to plan every morning and every month, but it has no calendar or third-party integrations apart from its own Telegram bot.
 - **TickTick** is a closed-source task manager with calendar views, a habit tracker and a Pomodoro timer. Todorant has none of those, and is meant for people who want fewer choices rather than more tools.
 
-Todorant is free with no ads and no subscriptions, it is open source under the MPL-2.0, and its server and web app run on your own hardware from two Docker images, with the Android and iOS apps pointed at that server.
+Todorant is free with no ads and no subscriptions, it is open source under the MIT License, and its server and web app run on your own hardware from two Docker images, with the Android and iOS apps pointed at that server.
 
 ## FAQ
 
