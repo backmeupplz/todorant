@@ -6,7 +6,7 @@
 # pure-JS node_modules with no native addons, static docs) is the same for amd64 and arm64,
 # so a multi-arch build does this work once instead of again under qemu emulation.
 # If a dependency with a native addon is ever added, drop --platform from prod-deps.
-FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS deps
+FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS deps
 WORKDIR /app
 COPY package.json yarn.lock ./
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked yarn install --frozen-lockfile --ignore-engines --network-timeout 600000
@@ -17,17 +17,17 @@ COPY src src
 RUN yarn build-ts
 
 # Independent of deps, so both installs run in parallel
-FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS prod-deps
+FROM --platform=$BUILDPLATFORM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS prod-deps
 WORKDIR /app
 COPY package.json yarn.lock ./
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked yarn install --frozen-lockfile --ignore-engines --production --network-timeout 600000
 
-FROM --platform=$BUILDPLATFORM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS docs
+FROM --platform=$BUILDPLATFORM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS docs
 RUN pip install --no-cache-dir mkdocs-material==9.5.50
 COPY docs /docs
 RUN cd /docs && mkdocs build --quiet
 
-FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+FROM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
 WORKDIR /app
 ENV NODE_ENV=production
 # Debian security fixes land in bookworm-security days or weeks before a new base image ships them.
