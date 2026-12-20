@@ -8,7 +8,7 @@
 # no folder is skipped. Writes JPEGs to
 #   appstore/screenshots/<locale>/<n>.jpg                     iPhone 6.9" (1320x2868), uploaded by listings.py
 #   appstore/screenshots/<locale>/ipad-13/<n>.jpg              iPad 13" (2064x2752)
-#   appstore/screenshots/<locale>/duo-outer|duo-inner/<n>.jpg  iPhone Duo (1398x2034 and 2853x2007), kept in the repo
+#   appstore/screenshots/<locale>/duo-outer|duo-inner/<n>.jpg  iPhone Duo (1398x2034 and 2853x2007), uploaded by listings.py as one set
 #   fastlane/metadata/android/<Play code>/images/{phone,sevenInch,tenInch}Screenshots/<n>.jpg and featureGraphic.jpg
 # and prints a JSON report; exits 1 if any check fails. Shared with Quilcast's and ABS+'s scripts/shots/compose.py: the
 # checks and the Chrome runner below the frames are the same.
