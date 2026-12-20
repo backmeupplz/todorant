@@ -554,6 +554,11 @@
     "todos": "Tareas",
     "unEpic": "Restablecer épica",
     "unEpicConfirm": "¿Seguro que quieres restablecer la épica?",
-    "unencryptedTodos": "Tareas sin cifrar"
+    "unencryptedTodos": "Tareas sin cifrar",
+    "feedback": "Comentarios",
+    "sendFeedback": "Enviar comentarios…",
+    "feedbackCopied": "No se abrió ninguna app de correo, así que la dirección y los detalles se copiaron: pégalos en un correo.",
+    "feedbackNoMail": "¿No se abrió ningún correo? Copia la dirección y los detalles y pégalos en un correo.",
+    "feedbackCopy": "Copiar"
   }
 }

@@ -106,7 +106,7 @@
   "general": "Umum",
   "info": "Info",
   "supportLabel": "Dukungan",
-  "sendFeedback": "Kirim masukan",
+  "sendFeedback": "Kirim masukan…",
   "supportText": "Punya pertanyaan atau masukan? Kirimi aku email atau hubungi aku di Telegram!",
   "socketError": "Kesalahan koneksi: ",
   "connected": "Terhubung",
@@ -498,5 +498,7 @@
   "signIn": "Masuk",
   "signUp": "Buat akun",
   "passwordLength": "Kata sandi minimal 8 karakter",
-  "addDevicesConfirm": "Masuk ke akunmu di perangkat yang menampilkan kode QR ini? Lanjutkan hanya jika kamu sendiri yang membukanya di situs web Todorant."
+  "addDevicesConfirm": "Masuk ke akunmu di perangkat yang menampilkan kode QR ini? Lanjutkan hanya jika kamu sendiri yang membukanya di situs web Todorant.",
+  "feedback": "Masukan",
+  "feedbackCopied": "Tidak ada aplikasi email yang terbuka, jadi alamat dan detailnya sudah disalin: tempelkan ke email."
 }

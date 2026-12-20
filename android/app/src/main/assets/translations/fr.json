@@ -106,7 +106,7 @@
   "general": "Général",
   "info": "Infos",
   "supportLabel": "Assistance",
-  "sendFeedback": "Envoyer un avis",
+  "sendFeedback": "Envoyer un avis…",
   "supportText": "Des questions ou des retours ? Envoyez-moi un e-mail ou écrivez-moi sur Telegram !",
   "socketError": "Erreur de connexion : ",
   "connected": "Connecté",
@@ -498,5 +498,7 @@
   "signIn": "Se connecter",
   "signUp": "Créer un compte",
   "passwordLength": "Le mot de passe doit comporter au moins 8 caractères",
-  "addDevicesConfirm": "Connecter votre compte sur l'appareil qui affiche ce QR code ? Ne continuez que si vous l'avez ouvert vous-même sur le site de Todorant."
+  "addDevicesConfirm": "Connecter votre compte sur l'appareil qui affiche ce QR code ? Ne continuez que si vous l'avez ouvert vous-même sur le site de Todorant.",
+  "feedback": "Avis",
+  "feedbackCopied": "Aucune app de messagerie ne s'est ouverte, l'adresse et les détails ont donc été copiés : collez-les dans un e-mail."
 }

@@ -106,7 +106,7 @@
   "general": "一般",
   "info": "情報",
   "supportLabel": "サポート",
-  "sendFeedback": "フィードバックを送信",
+  "sendFeedback": "フィードバックを送信…",
   "supportText": "質問やフィードバックがありますか？メールか Telegram でお気軽にご連絡ください！",
   "socketError": "接続エラー：",
   "connected": "接続済み",
@@ -498,5 +498,7 @@
   "signIn": "サインイン",
   "signUp": "アカウントを作成",
   "passwordLength": "パスワードは8文字以上必要です",
-  "addDevicesConfirm": "この QR コードを表示しているデバイスで、あなたのアカウントにログインしますか？ご自身で Todorant のウェブサイトを開いた場合のみ続けてください。"
+  "addDevicesConfirm": "この QR コードを表示しているデバイスで、あなたのアカウントにログインしますか？ご自身で Todorant のウェブサイトを開いた場合のみ続けてください。",
+  "feedback": "フィードバック",
+  "feedbackCopied": "メールアプリが開かなかったため、宛先と詳細をコピーしました。メールに貼り付けてください。"
 }

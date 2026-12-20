@@ -81,7 +81,10 @@ h1, h2, h3, p { margin: 0; }
   height: calc(var(--tabbar) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
   background: var(--bg); border-top: 1px solid var(--divider);
 }
-.tabbar .logo, .tabbar .nav-info { display: none; }
+.tabbar .logo, .tabbar .nav-info, .tabbar .nav-feedback { display: none; }
+/* Narrow windows have Send feedback in the Current and Planning headers; wide ones in the nav bar, on every tab */
+.title-feedback { margin-inline-start: auto; }
+.title-feedback + .hero-btn { margin-inline-start: 0; }
 .tabbar a {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
   color: var(--tab-main); font: 500 11px var(--rounded); position: relative;
@@ -106,7 +109,9 @@ h1, h2, h3, p { margin: 0; }
   .tabbar a:hover { background: var(--hover); }
   .tabbar a.active { background: var(--pill); }
   .tabbar .badge { position: static; }
-  .tabbar .nav-info { display: inline-flex; margin-inline-start: 4px; color: var(--tab-main); }
+  .tabbar .nav-info, .tabbar .nav-feedback { display: inline-flex; margin-inline-start: 4px; color: var(--tab-main); }
+  .icon-btn.narrow-feedback { display: none; }
+  .title-feedback + .hero-btn { margin-inline-start: auto; }
   .fab { inset-inline-end: max(16px, calc(50% - var(--column) / 2 - 72px)); bottom: 28px; }
 }
 

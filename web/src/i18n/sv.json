@@ -554,6 +554,11 @@
     "todos": "Uppgifter",
     "unEpic": "Återställ epos",
     "unEpicConfirm": "Är du säker på att du vill återställa eposet",
-    "unencryptedTodos": "Okrypterade uppgifter"
+    "unencryptedTodos": "Okrypterade uppgifter",
+    "feedback": "Feedback",
+    "sendFeedback": "Skicka feedback…",
+    "feedbackCopied": "Ingen e-postapp öppnades, så adressen och detaljerna har kopierats: klistra in dem i ett mejl.",
+    "feedbackNoMail": "Öppnades inget mejl? Kopiera adressen och detaljerna och klistra in dem i ett mejl.",
+    "feedbackCopy": "Kopiera"
   }
 }

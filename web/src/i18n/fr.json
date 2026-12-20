@@ -554,6 +554,11 @@
     "todos": "Tâches",
     "unEpic": "Réinitialiser l'épopée",
     "unEpicConfirm": "Voulez-vous vraiment réinitialiser l'épopée",
-    "unencryptedTodos": "Tâches non chiffrées"
+    "unencryptedTodos": "Tâches non chiffrées",
+    "feedback": "Avis",
+    "sendFeedback": "Envoyer un avis…",
+    "feedbackCopied": "Aucune app de messagerie ne s'est ouverte, l'adresse et les détails ont donc été copiés : collez-les dans un e-mail.",
+    "feedbackNoMail": "Aucun e-mail ne s'est ouvert ? Copiez l'adresse et les détails, puis collez-les dans un e-mail.",
+    "feedbackCopy": "Copier"
   }
 }

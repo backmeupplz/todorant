@@ -554,6 +554,11 @@
     "todos": "Görevler",
     "unEpic": "Epiği sıfırla",
     "unEpicConfirm": "Epiği sıfırlamak istediğinden emin misin",
-    "unencryptedTodos": "Şifresiz görevler"
+    "unencryptedTodos": "Şifresiz görevler",
+    "feedback": "Geri bildirim",
+    "sendFeedback": "Geri bildirim gönder…",
+    "feedbackCopied": "Hiçbir e-posta uygulaması açılmadı, bu yüzden adres ve ayrıntılar kopyalandı: bunları bir e-postaya yapıştır.",
+    "feedbackNoMail": "E-posta açılmadı mı? Adresi ve ayrıntıları kopyala, sonra bir e-postaya yapıştır.",
+    "feedbackCopy": "Kopyala"
   }
 }

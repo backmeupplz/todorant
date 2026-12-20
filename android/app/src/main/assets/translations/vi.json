@@ -106,7 +106,7 @@
   "general": "Chung",
   "info": "Thông tin",
   "supportLabel": "Hỗ trợ",
-  "sendFeedback": "Gửi phản hồi",
+  "sendFeedback": "Gửi phản hồi…",
   "supportText": "Có câu hỏi hay góp ý? Gửi email hoặc nhắn mình qua Telegram nhé!",
   "socketError": "Lỗi kết nối: ",
   "connected": "Đã kết nối",
@@ -498,5 +498,7 @@
   "signIn": "Đăng nhập",
   "signUp": "Tạo tài khoản",
   "passwordLength": "Mật khẩu cần ít nhất 8 ký tự",
-  "addDevicesConfirm": "Đăng nhập tài khoản của bạn trên thiết bị đang hiển thị mã QR này? Chỉ tiếp tục nếu chính bạn đã mở mã này trên trang web Todorant."
+  "addDevicesConfirm": "Đăng nhập tài khoản của bạn trên thiết bị đang hiển thị mã QR này? Chỉ tiếp tục nếu chính bạn đã mở mã này trên trang web Todorant.",
+  "feedback": "Phản hồi",
+  "feedbackCopied": "Không có ứng dụng thư nào mở ra, nên địa chỉ và thông tin đã được sao chép: hãy dán vào email."
 }

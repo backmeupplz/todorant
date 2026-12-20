@@ -554,6 +554,11 @@
     "todos": "タスク",
     "unEpic": "エピックをリセット",
     "unEpicConfirm": "次のエピックをリセットしてもよろしいですか：",
-    "unencryptedTodos": "未暗号化タスク"
+    "unencryptedTodos": "未暗号化タスク",
+    "feedback": "フィードバック",
+    "sendFeedback": "フィードバックを送信…",
+    "feedbackCopied": "メールアプリが開かなかったため、宛先と詳細をコピーしました。メールに貼り付けてください。",
+    "feedbackNoMail": "メールが開きませんか？宛先と詳細をコピーして、メールに貼り付けてください。",
+    "feedbackCopy": "コピー"
   }
 }

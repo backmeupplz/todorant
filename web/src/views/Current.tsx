@@ -2,7 +2,7 @@ import { rev } from '../data/store'
 import { t } from '../i18n'
 import { todayTitle } from '../lib/time'
 import * as todos from '../logic/todos'
-import { HeroButton, IconButton, LargeTitle, Placeholder } from '../ui/kit'
+import { FeedbackButton, HeroButton, IconButton, LargeTitle, Placeholder } from '../ui/kit'
 import { CurrentCard } from '../ui/TodoCard'
 import { filterByTag } from '../ui/router'
 
@@ -17,6 +17,7 @@ export function Current() {
   return (
     <>
       <LargeTitle title={t('current')} info="m.infoCurrent">
+        <FeedbackButton class="narrow-feedback title-feedback" />
         <HeroButton />
       </LargeTitle>
       {todos.epics().map((e) => (

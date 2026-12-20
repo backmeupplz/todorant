@@ -1,0 +1,1 @@
+Şimdi ekranının üstünde artık bir geri bildirim düğmesi var: uygulama sürümü ve cihaz bilgisi önceden doldurulmuş bir e-posta açar.

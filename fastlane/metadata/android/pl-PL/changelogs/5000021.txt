@@ -1,0 +1,1 @@
+Na górze ekranu Bieżące jest teraz przycisk do wysyłania opinii: otwiera e-mail z wpisaną już wersją aplikacji i urządzeniem.

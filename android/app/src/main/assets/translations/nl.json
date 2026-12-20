@@ -106,7 +106,7 @@
   "general": "Algemeen",
   "info": "Info",
   "supportLabel": "Support",
-  "sendFeedback": "Feedback sturen",
+  "sendFeedback": "Feedback sturen…",
   "supportText": "Heb je vragen of feedback? Stuur me een e-mail of neem contact met me op via Telegram!",
   "socketError": "Verbindingsfout: ",
   "connected": "Verbonden",
@@ -498,5 +498,7 @@
   "signIn": "Inloggen",
   "signUp": "Account maken",
   "passwordLength": "Het wachtwoord moet minstens 8 tekens bevatten",
-  "addDevicesConfirm": "Inloggen op je account op het apparaat dat deze QR-code toont? Ga alleen door als je de code zelf op de website van Todorant hebt geopend."
+  "addDevicesConfirm": "Inloggen op je account op het apparaat dat deze QR-code toont? Ga alleen door als je de code zelf op de website van Todorant hebt geopend.",
+  "feedback": "Feedback",
+  "feedbackCopied": "Er ging geen mail-app open, dus het adres en de details zijn gekopieerd: plak ze in een e-mail."
 }

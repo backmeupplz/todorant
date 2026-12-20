@@ -567,6 +567,11 @@
     "todos": "Todos",
     "unEpic": "Reset epic",
     "unEpicConfirm": "Are you sure you want to reset the epic",
-    "unencryptedTodos": "Unencrypted tasks"
+    "unencryptedTodos": "Unencrypted tasks",
+    "feedback": "Feedback",
+    "sendFeedback": "Send feedback…",
+    "feedbackCopied": "No mail app opened, so the address and details are copied: paste them into an email.",
+    "feedbackNoMail": "No email opened? Copy the address and details, then paste them into an email.",
+    "feedbackCopy": "Copy"
   }
 }

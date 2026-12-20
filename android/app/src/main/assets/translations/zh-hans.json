@@ -106,7 +106,7 @@
   "general": "通用",
   "info": "信息",
   "supportLabel": "支持",
-  "sendFeedback": "发送反馈",
+  "sendFeedback": "发送反馈…",
   "supportText": "有问题或建议？给我发邮件，或者在 Telegram 上联系我吧！",
   "socketError": "连接错误：",
   "connected": "已连接",
@@ -498,5 +498,7 @@
   "signIn": "登录",
   "signUp": "创建账号",
   "passwordLength": "密码至少需要 8 个字符",
-  "addDevicesConfirm": "要在显示这个二维码的设备上登录你的账号吗？只有在你本人于 Todorant 网站上打开了它的情况下才继续。"
+  "addDevicesConfirm": "要在显示这个二维码的设备上登录你的账号吗？只有在你本人于 Todorant 网站上打开了它的情况下才继续。",
+  "feedback": "反馈",
+  "feedbackCopied": "没有打开邮件应用，地址和详细信息已复制，请粘贴到邮件中。"
 }

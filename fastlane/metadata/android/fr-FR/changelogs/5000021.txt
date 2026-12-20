@@ -1,0 +1,1 @@
+Un bouton pour envoyer un avis se trouve désormais en haut de l'écran En cours : il ouvre un e-mail où la version de l'app et l'appareil sont déjà indiqués.

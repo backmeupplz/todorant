@@ -1,0 +1,1 @@
+Agora há um botão para enviar feedback no topo do ecrã Atual: abre um email com a versão da app e o dispositivo já preenchidos.

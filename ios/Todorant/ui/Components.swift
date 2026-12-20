@@ -41,6 +41,14 @@ struct InfoButton: View {
     }
 }
 
+/// *Send feedback…* as a toolbar button, next to the (i) button
+struct FeedbackButton: View {
+    var body: some View {
+        Button(action: Ui.sendFeedback) { Image(systemName: "bubble.left").foregroundStyle(Colors.text).opacity(0.5) }
+            .buttonStyle(.plain).accessibilityLabel(t("sendFeedback"))
+    }
+}
+
 struct Divider: View {
     var color: Color = Colors.border
     var vertical: CGFloat = 6

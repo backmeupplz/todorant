@@ -1,0 +1,1 @@
+Kini ada tombol Kirim masukan di bagian atas layar Sekarang: tombol ini membuka email yang sudah berisi versi aplikasi dan perangkatmu.

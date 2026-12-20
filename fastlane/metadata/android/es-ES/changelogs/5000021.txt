@@ -1,0 +1,1 @@
+Ahora hay un botón para enviar comentarios en la parte superior de la pantalla Actual: abre un correo con la versión de la app y el dispositivo ya rellenados.

@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.todorant.App
 import com.todorant.BuildConfig
+import com.todorant.Feedback
 import com.todorant.R
 import com.todorant.data.Settings
 import com.todorant.t
@@ -98,18 +99,36 @@ object Ui {
         )
     )
 
-    fun toast(text: String) = App.scope.launch(Dispatchers.Main) { Toast.makeText(App.context, text, Toast.LENGTH_SHORT).show() }
+    fun toast(text: String, long: Boolean = false) = App.scope.launch(Dispatchers.Main) {
+        Toast.makeText(App.context, text, if (long) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
+    }
 
     fun support() = alert(
         t("supportLabel"), t("supportText"),
         listOf(
             t("cancel") to {},
-            "n@borodutch.com" to { openUrl("mailto:n@borodutch.com") },
+            Feedback.ADDRESS to { sendFeedback() },
             "@borodutch" to { openUrl("https://t.me/borodutch") },
         )
     )
 
-    fun sendFeedback() = openUrl("mailto:n@borodutch.com?subject=" + Uri.encode("Todorant ${BuildConfig.VERSION_NAME} (Android) feedback"))
+    /** The mail app with the feedback email filled in; with none, the address and details go on the clipboard and a toast says so */
+    fun sendFeedback() {
+        val mail = Feedback.mail(
+            "Android", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toString(), "Android ${android.os.Build.VERSION.RELEASE}",
+            // The model, never the name the person gave the device
+            "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}", com.todorant.I18n.current(),
+        )
+        val send = android.content.Intent(android.content.Intent.ACTION_SENDTO, Uri.parse(mail.url))
+            .putExtra(android.content.Intent.EXTRA_SUBJECT, mail.subject)
+            .putExtra(android.content.Intent.EXTRA_TEXT, mail.body)
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            App.context.startActivity(send)
+        } catch (_: android.content.ActivityNotFoundException) {
+            copy(mail.text, t("feedbackCopied"), long = true)
+        }
+    }
 
     fun info(message: String) = alert(t("infoTitle"), t(message), listOf(t("supportLabel") to { support() }, t("ok") to {}))
 
@@ -117,10 +136,10 @@ object Ui {
         App.context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
-    fun copy(text: String, toast: String = "\"$text\" ${t("copied")}") {
+    fun copy(text: String, toast: String = "\"$text\" ${t("copied")}", long: Boolean = false) {
         val clipboard = App.context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
         clipboard.setPrimaryClip(android.content.ClipData.newPlainText("text", text))
-        toast(toast)
+        toast(toast, long)
     }
 
     fun paste(): String {

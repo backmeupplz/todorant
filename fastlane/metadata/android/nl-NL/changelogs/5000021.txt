@@ -1,0 +1,1 @@
+Bovenaan het scherm Nu staat nu een knop om feedback te sturen: die opent een e-mail waarin de app-versie en het apparaat al zijn ingevuld.

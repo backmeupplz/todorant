@@ -554,6 +554,11 @@
     "todos": "Tarefas",
     "unEpic": "Redefinir épico",
     "unEpicConfirm": "Tem certeza de que quer redefinir o épico?",
-    "unencryptedTodos": "Tarefas não criptografadas"
+    "unencryptedTodos": "Tarefas não criptografadas",
+    "feedback": "Feedback",
+    "sendFeedback": "Enviar feedback…",
+    "feedbackCopied": "Nenhum app de e-mail abriu, então o endereço e os detalhes foram copiados: cole-os em um e-mail.",
+    "feedbackNoMail": "Nenhum e-mail abriu? Copie o endereço e os detalhes e cole-os em um e-mail.",
+    "feedbackCopy": "Copiar"
   }
 }

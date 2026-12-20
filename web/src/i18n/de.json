@@ -554,6 +554,11 @@
     "todos": "To-dos",
     "unEpic": "Epic zurücksetzen",
     "unEpicConfirm": "Möchtest du das Epic wirklich zurücksetzen",
-    "unencryptedTodos": "Unverschlüsselte Aufgaben"
+    "unencryptedTodos": "Unverschlüsselte Aufgaben",
+    "feedback": "Feedback",
+    "sendFeedback": "Feedback senden…",
+    "feedbackCopied": "Keine Mail-App hat sich geöffnet, daher wurden Adresse und Details kopiert: Füge sie in eine E-Mail ein.",
+    "feedbackNoMail": "Keine E-Mail geöffnet? Kopiere Adresse und Details und füge sie in eine E-Mail ein.",
+    "feedbackCopy": "Kopieren"
   }
 }

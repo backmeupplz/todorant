@@ -554,6 +554,11 @@
     "todos": "待辦事項",
     "unEpic": "重設史詩任務",
     "unEpicConfirm": "確定要重設這個史詩任務嗎",
-    "unencryptedTodos": "未加密的任務"
+    "unencryptedTodos": "未加密的任務",
+    "feedback": "意見回饋",
+    "sendFeedback": "傳送意見回饋…",
+    "feedbackCopied": "沒有開啟郵件 App，地址和詳細資訊已複製，請貼到電子郵件中。",
+    "feedbackNoMail": "沒有開啟郵件？複製地址和詳細資訊，然後貼到電子郵件中。",
+    "feedbackCopy": "複製"
   }
 }

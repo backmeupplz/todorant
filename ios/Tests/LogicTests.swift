@@ -310,4 +310,19 @@ final class LogicTests: XCTestCase {
         // Never a third
         XCTAssertFalse(ask(today: 1000, requests: 2, lastRequest: 130, lastVersion: 2, version: 9))
     }
+
+    /// The same email as Android's FeedbackTest
+    func testFeedbackMail() {
+        let mail = Feedback.mail(platform: "iPhone", version: "2.2.19", build: "5000021", system: "iOS 26.1", device: "iPhone17,1", language: "pt-br")
+        XCTAssertEqual(mail.subject, "Todorant feedback (iPhone 2.2.19)")
+        XCTAssertEqual(mail.body, "\n\n--\nApp: Todorant iPhone 2.2.19 (5000021)\nSystem: iOS 26.1\nDevice: iPhone17,1\nLanguage: pt-br\n")
+        XCTAssertEqual(mail.url, "mailto:n@borodutch.com?subject=Todorant%20feedback%20%28iPhone%202.2.19%29"
+            + "&body=%0D%0A%0D%0A--%0D%0AApp%3A%20Todorant%20iPhone%202.2.19%20%285000021%29%0D%0ASystem%3A%20iOS%2026.1"
+            + "%0D%0ADevice%3A%20iPhone17%2C1%0D%0ALanguage%3A%20pt-br%0D%0A")
+        XCTAssertEqual(mail.text, "To: n@borodutch.com\nSubject: Todorant feedback (iPhone 2.2.19)\n\n"
+            + "App: Todorant iPhone 2.2.19 (5000021)\nSystem: iOS 26.1\nDevice: iPhone17,1\nLanguage: pt-br\n")
+        let web = Feedback.mail(platform: "Web", version: "", build: "", system: "Chrome 131 on macOS", device: "", language: "zh-Hans")
+        XCTAssertEqual(web.subject, "Todorant feedback (Web)")
+        XCTAssertEqual(web.body, "\n\n--\nApp: Todorant Web\nSystem: Chrome 131 on macOS\nLanguage: zh-Hans\n")
+    }
 }

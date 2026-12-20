@@ -554,6 +554,11 @@
     "todos": "Tugas",
     "unEpic": "Reset epik",
     "unEpicConfirm": "Kamu yakin ingin mereset epik",
-    "unencryptedTodos": "Tugas tidak terenkripsi"
+    "unencryptedTodos": "Tugas tidak terenkripsi",
+    "feedback": "Masukan",
+    "sendFeedback": "Kirim masukan…",
+    "feedbackCopied": "Tidak ada aplikasi email yang terbuka, jadi alamat dan detailnya sudah disalin: tempelkan ke email.",
+    "feedbackNoMail": "Email tidak terbuka? Salin alamat dan detailnya, lalu tempelkan ke email.",
+    "feedbackCopy": "Salin"
   }
 }

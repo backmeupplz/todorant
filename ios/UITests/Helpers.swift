@@ -62,7 +62,11 @@ class TodorantUITest: XCTestCase {
         }
     }
 
-    func tab(_ name: String) { tap(app.tabBars.buttons[name].firstMatch) }
+    /// iPad draws the tabs as a top bar and the Duo's cover display as a rail, not a UITabBar (see Tour.tabAt)
+    func tab(_ name: String) {
+        let bar = app.tabBars.buttons[name].firstMatch
+        tap(bar.waitForExistence(timeout: 3) ? bar : app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ",")).firstMatch)
+    }
 
     /// Types a todo on the open add sheet, picks today and saves
     func addTodo(_ text: String, frog: Bool = false, day: String? = nil, save: Bool = true) {

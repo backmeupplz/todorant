@@ -1,0 +1,1 @@
+In cima alla schermata Corrente ora c'è un pulsante per inviare feedback: apre un'e-mail con la versione dell'app e il dispositivo già compilati.

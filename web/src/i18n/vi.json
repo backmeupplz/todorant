@@ -554,6 +554,11 @@
     "todos": "Việc cần làm",
     "unEpic": "Đặt lại epic",
     "unEpicConfirm": "Bạn có chắc muốn đặt lại epic",
-    "unencryptedTodos": "Việc chưa mã hóa"
+    "unencryptedTodos": "Việc chưa mã hóa",
+    "feedback": "Phản hồi",
+    "sendFeedback": "Gửi phản hồi…",
+    "feedbackCopied": "Không có ứng dụng thư nào mở ra, nên địa chỉ và thông tin đã được sao chép: hãy dán vào email.",
+    "feedbackNoMail": "Không mở được email? Hãy sao chép địa chỉ và thông tin, rồi dán vào email.",
+    "feedbackCopy": "Sao chép"
   }
 }

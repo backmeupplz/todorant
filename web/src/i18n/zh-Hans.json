@@ -554,6 +554,11 @@
     "todos": "待办",
     "unEpic": "重置史诗",
     "unEpicConfirm": "确定要重置史诗",
-    "unencryptedTodos": "未加密任务"
+    "unencryptedTodos": "未加密任务",
+    "feedback": "反馈",
+    "sendFeedback": "发送反馈…",
+    "feedbackCopied": "没有打开邮件应用，地址和详细信息已复制，请粘贴到邮件中。",
+    "feedbackNoMail": "没有打开邮件？复制地址和详细信息，然后粘贴到邮件中。",
+    "feedbackCopy": "复制"
   }
 }

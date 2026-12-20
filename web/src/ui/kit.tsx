@@ -2,7 +2,7 @@ import { signal, useSignal } from '../lib/state'
 import type { ComponentChildren, ComponentType, JSX } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { Icon, type IconName } from '../assets/icons'
-import { t } from '../i18n'
+import { language, t } from '../i18n'
 import { hero, prefs } from '../data/store'
 import { rank, shortNumber } from '../logic/hero'
 import { go } from './router'
@@ -83,10 +83,11 @@ export const alert = (title: ComponentChildren, text?: ComponentChildren) =>
 
 export const snack = signal<{ text: string; error?: boolean; action?: [string, () => void] } | null>(null)
 let snackTimer: ReturnType<typeof setTimeout> | undefined
-export function toast(text: string, error = false) {
-  snack.value = { text, error }
+/** A toast with an `action` stays longer, to read it and act */
+export function toast(text: string, error = false, action?: [string, () => void]) {
+  snack.value = { text, error, action }
   clearTimeout(snackTimer)
-  snackTimer = setTimeout(() => (snack.value = null), 4000)
+  snackTimer = setTimeout(() => (snack.value = null), action ? 8000 : 4000)
 }
 export const showError = (e: unknown) => toast(e instanceof Error ? e.message : t(String(e)), true)
 export function Snackbar() {
@@ -287,13 +288,58 @@ export const showInfo = (key: string) =>
     </DialogCard>
   ))
 export const InfoButton = ({ text }: { text: string }) => <IconButton icon="info" class="info-btn" title={t('m.infoTitle')} onClick={() => showInfo(text)} />
+/** *Send feedback…* in a header; `class` places it per layout */
+export const FeedbackButton = (p: { class?: string }) => <IconButton icon="feedback" class={`info-btn ${p.class ?? ''}`} title={t('m.sendFeedback')} onClick={sendFeedback} />
+
+/**
+ * *Send feedback…*: the email every app opens, word for word the same in the Android app (Feedback.kt) and the iOS app
+ * (`Feedback` in Ui.swift), whose tests pin it (their "Web" case is this one). The details are only the app, the browser, the system and the
+ * language, never the account, its email or a todo. The web app has no version of its own; its build is the commit todorant.com
+ * was built from.
+ */
+export const FEEDBACK_ADDRESS = 'n@borodutch.com'
+export function feedbackMail(build: string, system: string, language: string) {
+  const subject = 'Todorant feedback (Web)'
+  const details = [['App', `Todorant Web${build && ` (${build})`}`], ['System', system], ['Language', language]]
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}: ${v}\n`)
+    .join('')
+  const body = `\n\n--\n${details}`
+  // RFC 3986 unreserved characters only, as the apps encode: encodeURIComponent leaves !'()* alone
+  const enc = (s: string) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)
+  const url = `mailto:${FEEDBACK_ADDRESS}?subject=${enc(subject)}&body=${enc(body.replace(/\n/g, '\r\n'))}`
+  return { subject, body, url, text: `To: ${FEEDBACK_ADDRESS}\nSubject: ${subject}\n\n${details}` }
+}
+
+/** This browser and system, e.g. "Chrome 131 on macOS" */
+export function browserName(ua = navigator.userAgent) {
+  const browser = ([['Edge', /Edg(?:iOS|A)?\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome', /(?:Chrome|CriOS)\/(\d+)/], ['Safari', /Version\/(\d+)[.\d]* .*Safari/]] as const)
+    .map(([name, re]) => [name, ua.match(re)] as const)
+    .find(([, m]) => m)
+  const os = ([['Android', /Android/], ['iOS', /iPhone|iPad/], ['ChromeOS', /CrOS/], ['macOS', /Mac OS X/], ['Windows', /Windows/], ['Linux', /Linux/]] as const).find(([, re]) => re.test(ua))
+  return [browser && `${browser[0]} ${browser[1]![1]}`, os?.[0]].filter(Boolean).join(' on ')
+}
+
+/**
+ * Opens the feedback email in a new tab, so a web mail handler (Gmail) never replaces the app. A page can't tell whether
+ * a mail app took the link, so a toast always offers the address and details to copy instead.
+ */
+export function sendFeedback() {
+  const mail = feedbackMail(import.meta.env.VITE_VERSION ?? '', browserName(), language.value)
+  window.open(mail.url, '_blank', 'noopener')
+  toast(t('m.feedbackNoMail'), false, [
+    t('m.feedbackCopy'),
+    // Inside the tap: WebKit refuses a clipboard write outside a user gesture
+    () => navigator.clipboard.writeText(mail.text).then(() => toast(t('m.feedbackCopied')), () => toast(FEEDBACK_ADDRESS)),
+  ])
+}
 
 export const showSupport = () =>
   open((close) => (
     <DialogCard title={t('m.supportLabel')} actions={<Button text autofocus class="strong" onClick={close}>OK</Button>}>
       <p>{t('m.supportText')}</p>
       <div class="dialog-links">
-        <a class="table-row" href="mailto:n@borodutch.com"><span class="label">Email</span><span class="value">n@borodutch.com</span><Icon name="chevron_right" size={20} class="chevron" /></a>
+        <button type="button" class="table-row" onClick={() => (close(), sendFeedback())}><span class="label">Email</span><span class="value">{FEEDBACK_ADDRESS}</span><Icon name="chevron_right" size={20} class="chevron" /></button>
         <a class="table-row" href="https://t.me/borodutch" target="_blank" rel="noopener noreferrer"><span class="label">Telegram</span><span class="value">@borodutch</span><Icon name="chevron_right" size={20} class="chevron" /></a>
       </div>
     </DialogCard>

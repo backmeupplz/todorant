@@ -36,6 +36,28 @@ final class QA: TodorantUITest {
         shot("07-completed")
     }
 
+    /// Send feedback… from Current's toolbar and the login screen, signed out. The simulator has no Mail, so each tap ends
+    /// in the copy toast; no backend needed.
+    func testFeedback() {
+        launch()
+        let feedback = button("Send feedback…")
+        let toast = containing("No mail app opened")
+        wait(feedback)
+        shot("20-current")
+        tap(feedback)
+        wait(toast)
+        shot("21-current-copied")
+        // The next tap has to bring up a toast of its own
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: toast)
+        XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 10), .completed)
+        tab("Settings")
+        tap(button("Login"))
+        wait(app.textFields["email"])
+        scrollTap(feedback)
+        wait(toast)
+        shot("22-login-copied")
+    }
+
     /// Another device's edits arrive live; edits made while the server is down go out when it's back
     func testLiveAndOffline() {
         launch(token: env["TOKEN"])

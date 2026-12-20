@@ -69,7 +69,7 @@ struct PlanningScreen: View {
         .appList()
         .readableWidth()
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { PlanningHeader(completed: completed) }
+        .toolbar { PlanningHeader(completed: completed, feedback: planningRequired) }
         .overlay(alignment: .bottomTrailing) { PlusButton(enabled: !Onboarding.active) }
         .onChange(of: completed) { limit = PAGE }
     }
@@ -77,6 +77,8 @@ struct PlanningScreen: View {
 
 private struct PlanningHeader: ToolbarContent {
     let completed: Bool
+    /// Current's Send feedback button, while overdue todos hide Current (only then: it narrows the segmented control)
+    let feedback: Bool
 
     var body: some ToolbarContent {
         let state = AppState.shared
@@ -104,6 +106,9 @@ private struct PlanningHeader: ToolbarContent {
                 .frame(maxWidth: 280)
                 .onboardingTarget(OnboardingTarget.planningSegment)
             }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            if feedback && state.hash.isEmpty && !state.searchEnabled { FeedbackButton() }
         }
         ToolbarItem(placement: .topBarTrailing) {
             if !state.hash.isEmpty {

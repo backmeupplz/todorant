@@ -106,7 +106,7 @@
   "general": "General",
   "info": "Información",
   "supportLabel": "Soporte",
-  "sendFeedback": "Enviar comentarios",
+  "sendFeedback": "Enviar comentarios…",
   "supportText": "¿Tienes preguntas o retroalimentación? ¡Envíame un email o contáctame en Telegram!",
   "socketError": "Error de conexión: ",
   "connected": "Conectado",
@@ -498,5 +498,7 @@
   "signIn": "Iniciar sesión",
   "signUp": "Crear cuenta",
   "passwordLength": "La contraseña necesita al menos 8 caracteres",
-  "addDevicesConfirm": "¿Iniciar sesión con tu cuenta en el dispositivo que muestra este código QR? Continúa solo si lo abriste tú en el sitio web de Todorant."
+  "addDevicesConfirm": "¿Iniciar sesión con tu cuenta en el dispositivo que muestra este código QR? Continúa solo si lo abriste tú en el sitio web de Todorant.",
+  "feedback": "Comentarios",
+  "feedbackCopied": "No se abrió ninguna app de correo, así que la dirección y los detalles se copiaron: pégalos en un correo."
 }

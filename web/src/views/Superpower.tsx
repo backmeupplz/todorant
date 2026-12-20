@@ -8,7 +8,7 @@ import { t } from '../i18n'
 import { todayTitle } from '../lib/time'
 import * as todos from '../logic/todos'
 import { addTodo, breakdownTodo, completeTodo } from '../ui/actions'
-import { confirm, dialogOpen, lazy, showError } from '../ui/kit'
+import { confirm, dialogOpen, FeedbackButton, lazy, showError } from '../ui/kit'
 import { DelegationSkeleton, PlanningSkeleton, SettingsSkeleton, TAB_SKELETONS } from '../ui/skeletons'
 import { appRoute, go, query, type TabName } from '../ui/router'
 import { Current } from './Current'
@@ -98,6 +98,7 @@ export function Superpower() {
         <button type="button" class="icon-btn nav-info" title={t('howto.title')} aria-label={t('howto.title')} onClick={() => go('/settings/rules')}>
           <Icon name="info" size={24} />
         </button>
+        <FeedbackButton class="nav-feedback" />
       </nav>
       <main class="screen">
         <div key={`${tab}/${route.page ?? ''}/${ready.value}`} class="screen-in">

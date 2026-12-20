@@ -554,6 +554,11 @@
     "todos": "Attività",
     "unEpic": "Reimposta epic",
     "unEpicConfirm": "Vuoi davvero reimpostare l'epic",
-    "unencryptedTodos": "Attività non cifrate"
+    "unencryptedTodos": "Attività non cifrate",
+    "feedback": "Feedback",
+    "sendFeedback": "Invia feedback…",
+    "feedbackCopied": "Non si è aperta nessuna app di posta, quindi indirizzo e dettagli sono stati copiati: incollali in un'e-mail.",
+    "feedbackNoMail": "Non si è aperta nessuna e-mail? Copia indirizzo e dettagli, poi incollali in un'e-mail.",
+    "feedbackCopy": "Copia"
   }
 }

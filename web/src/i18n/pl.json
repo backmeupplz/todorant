@@ -554,6 +554,11 @@
     "todos": "Zadania",
     "unEpic": "Zresetuj epik",
     "unEpicConfirm": "Czy na pewno chcesz zresetować epik",
-    "unencryptedTodos": "Niezaszyfrowane zadania"
+    "unencryptedTodos": "Niezaszyfrowane zadania",
+    "feedback": "Opinia",
+    "sendFeedback": "Wyślij opinię…",
+    "feedbackCopied": "Nie otworzyła się żadna aplikacja pocztowa, więc adres i szczegóły zostały skopiowane: wklej je do e-maila.",
+    "feedbackNoMail": "Nie otworzył się e-mail? Skopiuj adres i szczegóły, a potem wklej je do e-maila.",
+    "feedbackCopy": "Kopiuj"
   }
 }

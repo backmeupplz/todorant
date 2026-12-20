@@ -34,6 +34,7 @@ import androidx.compose.material.icons.Icons as MaterialIcons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -112,6 +113,15 @@ fun MIcon(icon: ImageVector, color: Color = Colors.text, size: Dp = 24.dp, modif
 @Composable
 fun InfoButton(message: String, modifier: Modifier = Modifier) {
     TIcon("-Icon-1", 28.dp, Colors.text, modifier.padding(end = 12.dp).alpha(0.5f).clip(RoundedCornerShape(50)).clickable { Ui.info(message) })
+}
+
+/** *Send feedback…* as a header action, next to the (i) button */
+@Composable
+fun FeedbackButton(modifier: Modifier = Modifier) {
+    Icon(
+        MaterialIcons.Outlined.Feedback, t("sendFeedback"), tint = Colors.text,
+        modifier = modifier.padding(end = 12.dp).alpha(0.5f).clip(RoundedCornerShape(50)).clickable(onClick = Ui::sendFeedback).padding(2.dp).size(24.dp)
+    )
 }
 
 @Composable
@@ -238,6 +248,7 @@ fun LargeTitleScreen(
     title: String,
     infoTitle: String,
     showsHeroButton: Boolean = false,
+    showsFeedbackButton: Boolean = false,
     state: LazyListState = rememberLazyListState(),
     bottomPadding: Dp = 0.dp,
     infoModifier: Modifier = Modifier,
@@ -249,7 +260,10 @@ fun LargeTitleScreen(
             androidx.compose.animation.AnimatedVisibility(scrolled, enter = fadeIn(), exit = fadeOut()) {
                 Box(Modifier.fillMaxSize()) {
                     Text(title, color = Colors.text, fontSize = 17.sp, fontWeight = FontWeight.Medium, modifier = Modifier.align(Alignment.Center))
-                    InfoButton(infoTitle, Modifier.align(Alignment.CenterEnd))
+                    Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+                        if (showsFeedbackButton) FeedbackButton()
+                        InfoButton(infoTitle)
+                    }
                     HorizontalDivider(Modifier.align(Alignment.BottomCenter), 1.dp, if (Settings.isDark) Color(0x1AFFFFFF) else Color(0x1A000000))
                 }
             }
@@ -263,6 +277,7 @@ fun LargeTitleScreen(
                     )
                     InfoButton(infoTitle, infoModifier.padding(start = 12.dp))
                     Spacer(Modifier.weight(1f))
+                    if (showsFeedbackButton) FeedbackButton(Modifier.padding(end = 4.dp))
                     if (showsHeroButton && Settings.gamificationOn) HeroButton()
                 }
             }

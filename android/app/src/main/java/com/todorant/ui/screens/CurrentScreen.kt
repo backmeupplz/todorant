@@ -83,7 +83,7 @@ fun CurrentScreen() {
     }
 
     Box(Modifier.fillMaxSize()) {
-        LargeTitleScreen(t("current"), "infoCurrent", showsHeroButton = true, state = listState, bottomPadding = 100.dp) {
+        LargeTitleScreen(t("current"), "infoCurrent", showsHeroButton = true, showsFeedbackButton = true, state = listState, bottomPadding = 100.dp) {
             if (epics.isNotEmpty()) item("epicsTop") { Box(Modifier.padding(top = 16.dp)) }
             for (epic in epics) {
                 item(epicKey(epic)) {

@@ -8,7 +8,7 @@ import { ellipsize } from '../lib/text'
 import { isOld } from '../lib/time'
 import { allForDay, fixOrder, overdueCount, planning, suggestions, tagColor, titleOf } from '../logic/todos'
 import { addTodo, breakdownTodo, completeTodo } from '../ui/actions'
-import { dialogOpen, IconButton, InfoButton, Placeholder, Segmented } from '../ui/kit'
+import { dialogOpen, FeedbackButton, IconButton, InfoButton, Placeholder, Segmented } from '../ui/kit'
 import { hashTags, setHashTags } from '../ui/router'
 import { TodoCard } from '../ui/TodoCard'
 import { Calendar, canMove, dayLabel, isPast, pointerDrag, type Mode, type Section } from './Calendar'
@@ -250,7 +250,11 @@ export function Planning() {
         ) : (
           <>
             {/* The same controls in list and calendar mode, so nothing shifts when switching */}
-            <div class="side">{!m && <IconButton icon="search" size={22} title={`${t('m.search')} (Ctrl+Shift+F)`} onClick={toggleSearch} />}</div>
+            <div class="side">
+              {!m && <IconButton icon="search" size={22} title={`${t('m.search')} (Ctrl+Shift+F)`} onClick={toggleSearch} />}
+              {/* Planning is the first tab while overdue todos hide Current */}
+              {!m && <FeedbackButton class="narrow-feedback" />}
+            </div>
             <Segmented
               label={t('m.planning')}
               options={[t('m.planning'), t('m.completed')]}

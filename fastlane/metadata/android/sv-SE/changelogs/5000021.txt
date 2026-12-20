@@ -1,0 +1,1 @@
+Högst upp på skärmen Aktuellt finns nu en knapp för att skicka feedback: den öppnar ett mejl där appens version och enheten redan är ifyllda.

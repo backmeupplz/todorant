@@ -106,7 +106,7 @@
   "general": "Allmänt",
   "info": "Info",
   "supportLabel": "Support",
-  "sendFeedback": "Skicka feedback",
+  "sendFeedback": "Skicka feedback…",
   "supportText": "Har du frågor eller feedback? Skicka ett mejl till mig eller hör av dig på Telegram!",
   "socketError": "Anslutningsfel: ",
   "connected": "Ansluten",
@@ -498,5 +498,7 @@
   "signIn": "Logga in",
   "signUp": "Skapa konto",
   "passwordLength": "Lösenordet måste ha minst 8 tecken",
-  "addDevicesConfirm": "Logga in på ditt konto på enheten som visar den här QR-koden? Fortsätt bara om du själv har öppnat den på Todorants webbplats."
+  "addDevicesConfirm": "Logga in på ditt konto på enheten som visar den här QR-koden? Fortsätt bara om du själv har öppnat den på Todorants webbplats.",
+  "feedback": "Feedback",
+  "feedbackCopied": "Ingen e-postapp öppnades, så adressen och detaljerna har kopierats: klistra in dem i ett mejl."
 }

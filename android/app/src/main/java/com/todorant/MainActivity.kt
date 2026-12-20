@@ -20,6 +20,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material.icons.Icons as MaterialIcons
+import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
@@ -67,6 +70,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -201,6 +205,8 @@ private fun Root(intent: Intent?, onIntentHandled: () -> Unit) {
     CompositionLocalProvider(LocalTagColors provides tagColors, LocalLayoutDirection provides direction) {
         BoxWithConstraints(Modifier.fillMaxSize().background(Colors.background)) {
             val layout = windowLayout(maxWidth, maxHeight, Onboarding.active)
+            // A landscape phone's rail has no room below the tabs; Current's header keeps its Feedback button there
+            val railFeedback = maxHeight >= 480.dp
             val editor = Nav.editor
             val inline = editor != null && layout.editorColumn > 0.dp
             SideEffect { Nav.editorInline = layout.editorColumn > 0.dp }
@@ -218,7 +224,7 @@ private fun Root(intent: Intent?, onIntentHandled: () -> Unit) {
             val hidden = if (editorAbove) Modifier.clearAndSetSemantics {}.focusProperties { onEnter = { cancelFocusChange() } }.focusGroup() else Modifier
             Row(Modifier.fillMaxSize().padding(end = if (inline) layout.editorColumn else 0.dp).then(hidden)) {
                 if (layout.rail && tabBar) {
-                    Rail(tabs, route, delegatedToMe > 0)
+                    Rail(tabs, route, delegatedToMe > 0, feedback = railFeedback)
                     VerticalDivider(thickness = 0.5.dp, color = Colors.border)
                 }
                 Column(Modifier.weight(1f)) {
@@ -287,7 +293,7 @@ private fun BottomBar(tabs: List<String>, route: String?, delegatedToMe: Boolean
 
 /** The tabs on wide windows: a navigation rail down the start side */
 @Composable
-private fun Rail(tabs: List<String>, route: String?, delegatedToMe: Boolean) {
+private fun Rail(tabs: List<String>, route: String?, delegatedToMe: Boolean, feedback: Boolean) {
     Column(
         Modifier.fillMaxHeight().width(80.dp).background(Colors.background)
             .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
@@ -295,6 +301,25 @@ private fun Rail(tabs: List<String>, route: String?, delegatedToMe: Boolean) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         for (tab in tabs) TabItem(tab, route, delegatedToMe, Modifier.fillMaxWidth().padding(vertical = 6.dp))
+        // *Send feedback…* at the rail's foot, as the phone layout has it in the Current screen's header
+        if (feedback) {
+            Spacer(Modifier.weight(1f))
+            RailFeedback()
+        }
+    }
+}
+
+@Composable
+private fun RailFeedback() {
+    Column(
+        Modifier.fillMaxWidth().clickable(onClick = Ui::sendFeedback).padding(top = 6.dp, bottom = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(MaterialIcons.Outlined.Feedback, null, Modifier.size(28.dp), tint = Color.Gray)
+        Text(
+            t("feedback"), fontSize = 10.sp, fontFamily = Fonts.textRegular, color = Color.Gray, maxLines = 1,
+            overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp),
+        )
     }
 }
 

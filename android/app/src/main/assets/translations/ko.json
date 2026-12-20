@@ -106,7 +106,7 @@
   "general": "일반",
   "info": "정보",
   "supportLabel": "지원",
-  "sendFeedback": "피드백 보내기",
+  "sendFeedback": "피드백 보내기…",
   "supportText": "질문이나 피드백이 있나요? 이메일이나 텔레그램으로 연락 주세요!",
   "socketError": "연결 오류: ",
   "connected": "연결됨",
@@ -498,5 +498,7 @@
   "signIn": "로그인",
   "signUp": "계정 만들기",
   "passwordLength": "비밀번호는 8자 이상이어야 해요",
-  "addDevicesConfirm": "이 QR 코드를 띄운 기기에서 내 계정에 로그인할까요? Todorant 웹사이트에서 직접 연 경우에만 계속하세요."
+  "addDevicesConfirm": "이 QR 코드를 띄운 기기에서 내 계정에 로그인할까요? Todorant 웹사이트에서 직접 연 경우에만 계속하세요.",
+  "feedback": "피드백",
+  "feedbackCopied": "메일 앱이 열리지 않아 주소와 세부 정보를 복사했습니다. 이메일에 붙여 넣으세요."
 }

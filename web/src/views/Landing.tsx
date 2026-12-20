@@ -8,7 +8,7 @@ import { language, t, tRaw } from '../i18n'
 import { ui } from '../site'
 import { LangNav } from '../ui/LangNav'
 import { qr } from '../lib/qr'
-import { DialogCard, Button, Spinner, open, showError } from '../ui/kit'
+import { DialogCard, Button, Spinner, open, sendFeedback, showError } from '../ui/kit'
 import { base, go, path, query } from '../ui/router'
 import './Landing.css'
 
@@ -168,6 +168,8 @@ function openSignIn() {
           </button>
         ))}
         {!customServer() && <><hr />{email}</>}
+        {/* Signing in is where people get stuck */}
+        <button type="button" class="btn btn-text signin-feedback" onClick={sendFeedback}>{t('m.sendFeedback')}</button>
       </div>
     )
   })

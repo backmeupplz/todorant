@@ -1,0 +1,1 @@
+A Send feedback button now sits at the top of the Current screen: it opens an email with the app version and device already filled in.

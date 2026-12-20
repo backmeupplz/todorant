@@ -554,6 +554,11 @@
     "todos": "할 일",
     "unEpic": "에픽 초기화",
     "unEpicConfirm": "에픽을 초기화할까요:",
-    "unencryptedTodos": "암호화되지 않은 할 일"
+    "unencryptedTodos": "암호화되지 않은 할 일",
+    "feedback": "피드백",
+    "sendFeedback": "피드백 보내기…",
+    "feedbackCopied": "메일 앱이 열리지 않아 주소와 세부 정보를 복사했습니다. 이메일에 붙여 넣으세요.",
+    "feedbackNoMail": "이메일이 열리지 않았나요? 주소와 세부 정보를 복사해 이메일에 붙여 넣으세요.",
+    "feedbackCopy": "복사"
   }
 }

@@ -56,37 +56,83 @@ final class Ui {
                         buttons: options.enumerated().map { i, o in (o, { onPick(i) }) }, destructive: destructive, sheet: true))
     }
 
-    static func toast(_ text: String) {
+    /// `long`: a sentence to read and act on, like Send feedback's fallback
+    static func toast(_ text: String, long: Bool = false) {
         DispatchQueue.main.async {
             shared.toastText = text
             shared.toastWork?.cancel()
             let work = DispatchWorkItem { shared.toastText = nil }
             shared.toastWork = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: work)
+            DispatchQueue.main.asyncAfter(deadline: .now() + (long ? 5 : 2), execute: work)
         }
     }
 
     static func support() {
         alert(t("supportLabel"), t("supportText"), [
             (t("cancel"), {}),
-            ("n@borodutch.com", { openUrl("mailto:n@borodutch.com") }),
+            (Feedback.address, sendFeedback),
             ("@borodutch", { openUrl("https://t.me/borodutch") }),
         ])
     }
 
+    /// The mail app with the feedback email filled in; where nothing opens mailto: (no Mail, the simulator), the address
+    /// and details go on the clipboard and a toast says so
     static func sendFeedback() {
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
-        let subject = "Todorant \(version) (iOS) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        openUrl("mailto:n@borodutch.com?subject=\(subject)")
+        let info = Bundle.main.infoDictionary
+        let device = UIDevice.current
+        let mail = Feedback.mail(
+            platform: device.userInterfaceIdiom == .pad ? "iPad" : "iPhone", version: info?["CFBundleShortVersionString"] as? String ?? "",
+            build: info?["CFBundleVersion"] as? String ?? "", system: "\(device.systemName) \(device.systemVersion)",
+            device: Feedback.hardware, language: I18n.current)
+        guard let url = URL(string: mail.url) else { return }
+        UIApplication.shared.open(url) { ok in
+            if !ok { copy(mail.text, toast: t("feedbackCopied"), long: true) }
+        }
     }
 
     static func info(_ message: String) { alert(t("infoTitle"), t(message), [(t("supportLabel"), { support() }), (t("ok"), {})]) }
 
     static func openUrl(_ url: String) { URL(string: url).map { UIApplication.shared.open($0) } }
 
-    static func copy(_ text: String, toast: String? = nil) {
+    static func copy(_ text: String, toast: String? = nil, long: Bool = false) {
         UIPasteboard.general.string = text
-        Ui.toast(toast ?? "\"\(text)\" \(t("copied"))")
+        Ui.toast(toast ?? "\"\(text)\" \(t("copied"))", long: long)
+    }
+}
+
+/// *Send feedback…*: the email every app opens, word for word the same in the Android app (Feedback.kt) and the web app
+/// (`feedbackMail` in web/src/ui/kit.tsx). LogicTests and Android's FeedbackTest pin the same text, the web's case included. The details are only the app, the system, the device model and
+/// the language, never the account, its email or a todo.
+enum Feedback {
+    /// todorant.com's footer and the Support dialog give this address
+    static let address = "n@borodutch.com"
+
+    /// `body`: two empty lines to write in, then `--` and the details; `text`: what's copied when no mail app opens
+    struct Mail { let subject, body, url, text: String }
+
+    /// Empty fields are left out of the details
+    static func mail(platform: String, version: String, build: String, system: String, device: String, language: String) -> Mail {
+        let v = version.isEmpty ? "" : " \(version)"
+        let subject = "Todorant feedback (\(platform)\(v))"
+        let app = "Todorant \(platform)\(v)" + (build.isEmpty ? "" : " (\(build))")
+        let details = [("App", app), ("System", system), ("Device", device), ("Language", language)]
+            .filter { !$0.1.isEmpty }.map { "\($0.0): \($0.1)\n" }.joined()
+        let body = "\n\n--\n\(details)"
+        let url = "mailto:\(address)?subject=\(encode(subject))&body=\(encode(body.replacingOccurrences(of: "\n", with: "\r\n")))"
+        return Mail(subject: subject, body: body, url: url, text: "To: \(address)\nSubject: \(subject)\n\n\(details)")
+    }
+
+    /// Percent-encodes all but RFC 3986's unreserved characters, as mailto: needs
+    private static func encode(_ s: String) -> String {
+        s.addingPercentEncoding(withAllowedCharacters: CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")) ?? s
+    }
+
+    /// The model (`iPhone17,1`), never the name the person gave the device
+    static var hardware: String {
+        if let sim = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return sim }
+        var u = utsname()
+        uname(&u)
+        return withUnsafeBytes(of: &u.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
     }
 }
 

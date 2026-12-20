@@ -1,0 +1,1 @@
+Oben auf dem Bildschirm „Aktuell“ gibt es jetzt einen Feedback-Knopf: Er öffnet eine E-Mail, in der App-Version und Gerät schon eingetragen sind.

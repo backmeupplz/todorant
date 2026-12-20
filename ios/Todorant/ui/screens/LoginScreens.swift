@@ -124,6 +124,9 @@ struct LoginScreen: View {
                 }
                 #endif
                 ServerSetting(link: true).padding(8)
+                // Signing in is where people get stuck
+                Button(t("sendFeedback"), action: Ui.sendFeedback)
+                    .buttonStyle(.plain).font(Fonts.text(14)).foregroundStyle(Colors.text.opacity(0.5)).padding(8)
             }
             .padding(16)
             .frame(maxWidth: 520)

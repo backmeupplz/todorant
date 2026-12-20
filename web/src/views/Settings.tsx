@@ -17,7 +17,7 @@ import { RANKS, rank } from '../logic/hero'
 import { isMine, liveTags, renameTag, unreadable } from '../logic/todos'
 import {
   Button, Caption, confirm, DialogCard, Field, HeroButton, IconButton, InfoButton, LargeTitle, open, SectionDivider, showError,
-  showSupport, Spinner, Switch, TableRow, toast, TopBar,
+  sendFeedback, showSupport, Spinner, Switch, TableRow, toast, TopBar,
 } from '../ui/kit'
 import { go } from '../ui/router'
 import { Report } from './Report'
@@ -178,6 +178,7 @@ function List() {
       <TableRow label={t('m.termsOfUse')} href="/terms" />
       <TableRow label={t('m.privacyPolicy')} href="/privacy" />
       <TableRow label={t('m.supportLabel')} onClick={showSupport} />
+      <TableRow label={t('m.sendFeedback')} onClick={sendFeedback} />
       {VERSION && <TableRow label={<span class="muted">v{VERSION}</span>} />}
     </div>
   )

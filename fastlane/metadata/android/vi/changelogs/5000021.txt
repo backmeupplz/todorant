@@ -1,0 +1,1 @@
+Giờ đây có nút Gửi phản hồi ở đầu màn hình Hiện tại: nút này mở một email đã điền sẵn phiên bản ứng dụng và thiết bị.

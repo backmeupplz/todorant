@@ -113,6 +113,11 @@ fun LoginScreen(wall: Boolean) {
                         modifier = Modifier.fillMaxWidth().clickable(onClick = open).padding(8.dp),
                     )
                 }
+                // Signing in is where people get stuck
+                Text(
+                    t("sendFeedback"), color = Colors.text.copy(alpha = 0.5f), fontSize = 14.sp, textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().clickable(onClick = Ui::sendFeedback).padding(8.dp),
+                )
             }
         }
         if (state.appleOpen) AppleSignIn(

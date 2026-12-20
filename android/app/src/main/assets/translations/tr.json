@@ -106,7 +106,7 @@
   "general": "Genel",
   "info": "Bilgi",
   "supportLabel": "Destek",
-  "sendFeedback": "Geri bildirim gönder",
+  "sendFeedback": "Geri bildirim gönder…",
   "supportText": "Sorun ya da geri bildirimin mi var? Bana e-posta gönder ya da Telegram'dan yaz!",
   "socketError": "Bağlantı hatası: ",
   "connected": "Bağlı",
@@ -498,5 +498,7 @@
   "signIn": "Giriş yap",
   "signUp": "Hesap oluştur",
   "passwordLength": "Parola en az 8 karakter olmalı",
-  "addDevicesConfirm": "Bu QR kodu gösteren cihazda hesabına giriş yapılsın mı? Yalnızca kodu Todorant web sitesinde kendin açtıysan devam et."
+  "addDevicesConfirm": "Bu QR kodu gösteren cihazda hesabına giriş yapılsın mı? Yalnızca kodu Todorant web sitesinde kendin açtıysan devam et.",
+  "feedback": "Geri bildirim",
+  "feedbackCopied": "Hiçbir e-posta uygulaması açılmadı, bu yüzden adres ve ayrıntılar kopyalandı: bunları bir e-postaya yapıştır."
 }

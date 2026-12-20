@@ -52,6 +52,7 @@ import com.todorant.logic.isolate
 import com.todorant.t
 import com.todorant.ui.CardType
 import com.todorant.ui.Colors
+import com.todorant.ui.FeedbackButton
 import com.todorant.ui.InfoButton
 import com.todorant.ui.MIcon
 import com.todorant.ui.MonthCalendar
@@ -132,7 +133,7 @@ fun PlanningScreen() {
 
     Box(Modifier.fillMaxSize().background(Colors.background)) {
         Column(Modifier.fillMaxSize()) {
-            PlanningHeader(completed)
+            PlanningHeader(completed, feedback = planningRequired)
             if (planningRequired && !completed) {
                 Text(t("planningText"), color = Color.White, modifier = Modifier.fillMaxWidth().background(Color(0xFF1E90FF)).padding(12.dp))
             }
@@ -171,7 +172,7 @@ fun PlanningScreen() {
 }
 
 @Composable
-private fun PlanningHeader(completed: Boolean) {
+private fun PlanningHeader(completed: Boolean, feedback: Boolean) {
     val locked = Onboarding.active
     Row(
         Modifier.background(Colors.background).headerBar(),
@@ -198,6 +199,8 @@ private fun PlanningHeader(completed: Boolean) {
                 else -> PlanningSegment(completed)
             }
         }
+        // Current's Send feedback button, while overdue todos hide Current (only then: it narrows the segmented control)
+        if (feedback && AppState.hash.isEmpty() && !AppState.searchEnabled) FeedbackButton(Modifier.padding(start = 8.dp))
         Box(Modifier.width(56.dp), contentAlignment = Alignment.CenterEnd) {
             when {
                 AppState.hash.isNotEmpty() -> MIcon(

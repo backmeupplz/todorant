@@ -554,6 +554,11 @@
     "todos": "Taken",
     "unEpic": "Epic resetten",
     "unEpicConfirm": "Wil je deze epic echt resetten:",
-    "unencryptedTodos": "Onversleutelde taken"
+    "unencryptedTodos": "Onversleutelde taken",
+    "feedback": "Feedback",
+    "sendFeedback": "Feedback sturen…",
+    "feedbackCopied": "Er ging geen mail-app open, dus het adres en de details zijn gekopieerd: plak ze in een e-mail.",
+    "feedbackNoMail": "Geen e-mail geopend? Kopieer het adres en de details en plak ze in een e-mail.",
+    "feedbackCopy": "Kopiëren"
   }
 }
