@@ -263,6 +263,7 @@ final class LogicTests: XCTestCase {
 
     func testImportsUnsyncedWatermelonRecords() {
         let path = NSTemporaryDirectory() + "watermelon-\(UUID().uuidString).db"
+        defer { try? FileManager.default.removeItem(atPath: path) }
         var old: OpaquePointer?
         sqlite3_open(path, &old)
         for sql in [
