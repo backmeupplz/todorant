@@ -5,7 +5,8 @@
     "terms": "Умови користування",
     "language": "Мова",
     "binding": "Ця сторінка є перекладом <a href=\"{en}\">англійського тексту</a>. У разі розбіжностей чинним вважається англійський текст.",
-    "eisenhower": "Матриця Ейзенхауера"
+    "eisenhower": "Матриця Ейзенхауера",
+    "plaintext": "Також від Borodutch Labs: <a href=\"https://getplaintext.org/uk/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> — наш постквантовий менеджер паролів із відкритим кодом, сервер якого зберігає лише шифротекст. На власному сервері він безкоштовний, а в Plaintext Cloud коштує 3,49 $ на рік."
   },
   "meta": {
     "home": {

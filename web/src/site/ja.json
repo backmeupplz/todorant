@@ -5,7 +5,8 @@
     "terms": "利用規約",
     "language": "言語",
     "binding": "このページは<a href=\"{en}\">英語版</a>を翻訳したものです。内容に相違がある場合は、英語版が優先されます。",
-    "eisenhower": "アイゼンハワー・マトリクス"
+    "eisenhower": "アイゼンハワー・マトリクス",
+    "plaintext": "Borodutch Labsの別のアプリ：<a href=\"https://getplaintext.org/ja/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a>は、サーバーには暗号文しか保存されない、私たちが開発するオープンソースのポスト量子パスワードマネージャーです。セルフホストなら無料、Plaintext Cloudなら年3.49ドルで使えます。"
   },
   "meta": {
     "home": {

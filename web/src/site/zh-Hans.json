@@ -5,7 +5,8 @@
     "terms": "使用条款",
     "language": "语言",
     "binding": "本页是<a href=\"{en}\">英文原文</a>的译文。如两者有出入，以英文原文为准。",
-    "eisenhower": "艾森豪威尔矩阵"
+    "eisenhower": "艾森豪威尔矩阵",
+    "plaintext": "同样来自 Borodutch Labs：<a href=\"https://getplaintext.org/zh-hans/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> 是我们开源的后量子密码管理器，服务器只存储密文。自托管免费，使用 Plaintext Cloud 每年 3.49 美元。"
   },
   "meta": {
     "home": {

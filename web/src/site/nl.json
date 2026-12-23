@@ -5,7 +5,8 @@
     "terms": "Gebruiksvoorwaarden",
     "language": "Taal",
     "binding": "Deze pagina is een vertaling van de <a href=\"{en}\">Engelse tekst</a>. Als de twee van elkaar verschillen, is de Engelse tekst bindend.",
-    "eisenhower": "Eisenhower-matrix"
+    "eisenhower": "Eisenhower-matrix",
+    "plaintext": "Ook van Borodutch Labs: <a href=\"https://getplaintext.org/nl/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> is onze opensource post-kwantum wachtwoordmanager waarbij de server alleen versleutelde tekst bewaart. Zelf hosten is gratis, Plaintext Cloud kost $ 3,49 per jaar."
   },
   "meta": {
     "home": {

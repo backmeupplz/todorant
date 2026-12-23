@@ -5,7 +5,8 @@
     "terms": "इस्तेमाल की शर्तें",
     "language": "भाषा",
     "binding": "यह पेज <a href=\"{en}\">अंग्रेज़ी पाठ</a> का अनुवाद है। दोनों में कोई अंतर होने पर अंग्रेज़ी पाठ ही मान्य होगा।",
-    "eisenhower": "आइज़नहावर मैट्रिक्स"
+    "eisenhower": "आइज़नहावर मैट्रिक्स",
+    "plaintext": "Borodutch Labs की ओर से एक और ऐप: <a href=\"https://getplaintext.org/hi/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> हमारा ओपन-सोर्स, पोस्ट-क्वांटम पासवर्ड मैनेजर है, जिसमें सर्वर सिर्फ़ सिफ़रटेक्स्ट स्टोर करता है। सेल्फ़-होस्ट करने पर यह मुफ़्त है, और Plaintext Cloud पर इसकी कीमत $3.49 प्रति वर्ष है।"
   },
   "meta": {
     "home": {

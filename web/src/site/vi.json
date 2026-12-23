@@ -5,7 +5,8 @@
     "terms": "Điều khoản sử dụng",
     "language": "Ngôn ngữ",
     "binding": "Trang này là bản dịch của <a href=\"{en}\">văn bản tiếng Anh</a>. Nếu hai bản có điểm khác nhau, văn bản tiếng Anh là bản có giá trị ràng buộc.",
-    "eisenhower": "Ma trận Eisenhower"
+    "eisenhower": "Ma trận Eisenhower",
+    "plaintext": "Cũng từ Borodutch Labs: <a href=\"https://getplaintext.org/vi/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> là trình quản lý mật khẩu hậu lượng tử, mã nguồn mở của chúng tôi, nơi máy chủ chỉ lưu trữ bản mã, miễn phí khi tự vận hành hoặc 3,49 USD một năm trên Plaintext Cloud."
   },
   "meta": {
     "home": {

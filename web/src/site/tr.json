@@ -5,7 +5,8 @@
     "terms": "Kullanım koşulları",
     "language": "Dil",
     "binding": "Bu sayfa, <a href=\"{en}\">İngilizce metnin</a> çevirisidir. İkisi arasında fark olursa İngilizce metin esas alınır.",
-    "eisenhower": "Eisenhower matrisi"
+    "eisenhower": "Eisenhower matrisi",
+    "plaintext": "Yine Borodutch Labs’tan: <a href=\"https://getplaintext.org/tr/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a>, sunucunun yalnızca şifreli metin sakladığı açık kaynaklı, kuantum sonrası parola yöneticimiz. Kendi sunucunuzda ücretsiz, Plaintext Cloud’da ise yılda 3,49 $."
   },
   "meta": {
     "home": {

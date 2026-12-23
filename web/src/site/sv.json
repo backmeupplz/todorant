@@ -5,7 +5,8 @@
     "terms": "Användarvillkor",
     "language": "Språk",
     "binding": "Den här sidan är en översättning av den <a href=\"{en}\">engelska texten</a>. Om de två versionerna skiljer sig åt är det den engelska texten som gäller.",
-    "eisenhower": "Eisenhowermatris"
+    "eisenhower": "Eisenhowermatris",
+    "plaintext": "Även från Borodutch Labs: <a href=\"https://getplaintext.org/sv/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> är vår lösenordshanterare med öppen källkod och postkvantkryptografi, där servern bara lagrar chiffertext, gratis på egen server eller 3,49 $ om året på Plaintext Cloud."
   },
   "meta": {
     "home": {

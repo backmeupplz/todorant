@@ -46,6 +46,7 @@
 .landing-footer p { margin: 0; max-width: 520px; }
 /* The light theme's #808080 is 3.85:1 on the page; small footer text needs 4.5:1 (dark mode already passes) */
 :root:not(.dark) .landing-footer { --muted: #737373; }
+.landing-footer p.sister { flex: 0 0 100%; max-width: none; }
 .landing-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .landing-footer a { color: var(--muted); }
 /* The language links: every language of the page, in its own name, on its own row */

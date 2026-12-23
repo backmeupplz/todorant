@@ -5,7 +5,8 @@
   "terms": "Terms of use",
   "language": "Language",
   "binding": "This page is a translation of the <a href=\"{en}\">English text</a>. If the two differ, the English text is the binding one.",
-  "eisenhower": "Eisenhower matrix"
+  "eisenhower": "Eisenhower matrix",
+  "plaintext": "Also from Borodutch Labs: <a href=\"https://getplaintext.org/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> is our open-source, post-quantum password manager where the server only stores ciphertext, free to self-host or $3.49 a year on Plaintext Cloud."
  },
  "meta": {
   "home": {

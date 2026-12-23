@@ -84,6 +84,7 @@ export function Landing() {
             {t(`menu.darkMode.${isDark() ? 'on' : 'off'}`)}
           </button>
         </nav>
+        <p class="sister" dangerouslySetInnerHTML={{ __html: ui.value.plaintext }} />
         <LangNav file="" />
       </footer>
     </div>

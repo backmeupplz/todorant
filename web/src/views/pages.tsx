@@ -6,6 +6,7 @@ import { t } from '../i18n'
 import { Spinner, alert, confirm, lazy, toast } from '../ui/kit'
 import { ChartsSkeleton } from '../ui/skeletons'
 import { go } from '../ui/router'
+import { ui } from '../site'
 import { LangNav } from '../ui/LangNav'
 import { link } from './Landing'
 import { DeleteAccount, HowItWorks, Privacy, Terms } from './static'
@@ -42,7 +43,7 @@ export function Pages({ path }: { path: string }) {
         </div>
       </header>
       <main class="container page">{body}</main>
-      {TRANSLATED.includes(path) && <footer class="container page"><LangNav file={path.slice(1)} /></footer>}
+      {TRANSLATED.includes(path) && <footer class="container page"><p class="sister" dangerouslySetInnerHTML={{ __html: ui.value.plaintext }} /><LangNav file={path.slice(1)} /></footer>}
     </>
   )
 }

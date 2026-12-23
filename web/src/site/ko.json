@@ -5,7 +5,8 @@
     "terms": "이용약관",
     "language": "언어",
     "binding": "이 페이지는 <a href=\"{en}\">영어 원문</a>을 번역한 것입니다. 두 내용이 서로 다를 경우 영어 원문이 우선합니다.",
-    "eisenhower": "아이젠하워 매트릭스"
+    "eisenhower": "아이젠하워 매트릭스",
+    "plaintext": "Borodutch Labs의 다른 앱: <a href=\"https://getplaintext.org/ko/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a>는 저희가 만든 오픈 소스 포스트 양자 비밀번호 관리자로, 서버에는 암호문만 저장돼요. 직접 호스팅하면 무료, Plaintext Cloud는 연 $3.49예요."
   },
   "meta": {
     "home": {

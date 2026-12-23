@@ -5,7 +5,8 @@
     "terms": "Warunki korzystania",
     "language": "Język",
     "binding": "Ta strona jest tłumaczeniem <a href=\"{en}\">tekstu angielskiego</a>. W razie rozbieżności wiążący jest tekst angielski.",
-    "eisenhower": "Macierz Eisenhowera"
+    "eisenhower": "Macierz Eisenhowera",
+    "plaintext": "Także od Borodutch Labs: <a href=\"https://getplaintext.org/pl/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> to nasz postkwantowy menedżer haseł o otwartym kodzie, w którym serwer przechowuje wyłącznie szyfrogram, darmowy na własnym serwerze albo za 3,49 $ rocznie w Plaintext Cloud."
   },
   "meta": {
     "home": {

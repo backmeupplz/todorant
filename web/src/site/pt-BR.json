@@ -5,7 +5,8 @@
     "terms": "Termos de uso",
     "language": "Idioma",
     "binding": "Esta página é uma tradução do <a href=\"{en}\">texto em inglês</a>. Se houver divergência entre os dois, prevalece o texto em inglês.",
-    "eisenhower": "Matriz de Eisenhower"
+    "eisenhower": "Matriz de Eisenhower",
+    "plaintext": "Também da Borodutch Labs: o <a href=\"https://getplaintext.org/pt-br/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> é o nosso gerenciador de senhas pós-quântico e de código aberto em que o servidor só armazena texto cifrado, gratuito no seu próprio servidor ou por US$ 3,49 por ano no Plaintext Cloud."
   },
   "meta": {
     "home": {

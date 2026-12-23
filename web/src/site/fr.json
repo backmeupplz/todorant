@@ -5,7 +5,8 @@
     "terms": "Conditions d'utilisation",
     "language": "Langue",
     "binding": "Cette page est une traduction du <a href=\"{en}\">texte anglais</a>. En cas de divergence entre les deux, le texte anglais fait foi.",
-    "eisenhower": "Matrice d'Eisenhower"
+    "eisenhower": "Matrice d'Eisenhower",
+    "plaintext": "Également chez Borodutch Labs : <a href=\"https://getplaintext.org/fr/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> est notre gestionnaire de mots de passe open source et post-quantique dont le serveur ne stocke que du texte chiffré, gratuit en auto-hébergement ou à 3,49 $ par an sur Plaintext Cloud."
   },
   "meta": {
     "home": {

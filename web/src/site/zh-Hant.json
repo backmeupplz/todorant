@@ -5,7 +5,8 @@
     "terms": "使用條款",
     "language": "語言",
     "binding": "本頁內容翻譯自<a href=\"{en}\">英文版</a>。若兩者有出入，一律以英文版為準。",
-    "eisenhower": "艾森豪矩陣"
+    "eisenhower": "艾森豪矩陣",
+    "plaintext": "同樣來自 Borodutch Labs：<a href=\"https://getplaintext.org/zh-hant/\" style=\"color:inherit;text-decoration:underline\">Plaintext</a> 是我們開放原始碼的後量子密碼管理工具，伺服器只儲存密文。自架免費，使用 Plaintext Cloud 每年 3.49 美元。"
   },
   "meta": {
     "home": {
