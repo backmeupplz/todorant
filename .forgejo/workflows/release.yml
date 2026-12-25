@@ -118,7 +118,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_MIRROR_TOKEN }}
           RELEASE_TITLE: ${{ github.event.release.name }}
           RELEASE_NOTES: ${{ github.event.release.body }}
-          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           cp android/app/build/outputs/apk/play/release/app-play-release.apk "todorant-$VERSION.apk"
           cp android/app/build/outputs/apk/fdroid/release/app-fdroid-release.apk "todorant-fdroid-$VERSION.apk"
