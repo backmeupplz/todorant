@@ -88,7 +88,7 @@
     "lodash": "^4.17.20",
     "module-alias": "^2.2.2",
     "mongodb": "~7.9.0",
-    "mongoose": "~9.12.3",
+    "mongoose": "~9.13.0",
     "nodemailer": "^10.2.1",
     "qrcode": "1.5.4",
     "rand-token": "^1.0.1",
